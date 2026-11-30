@@ -1,0 +1,33 @@
+name: Temporary survey parser verification
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-survey-parse.yml
+      - scripts/odm_checkpoint_shortlist.py
+permissions:
+  contents: read
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Validate parser against USGS archive without uploading it
+        run: |
+          python3 - <<'PY'
+          import hashlib, io, json, sys, urllib.request, zipfile
+          sys.path.insert(0, 'scripts')
+          from odm_checkpoint_shortlist import parse_survey
+          url = 'https://coastal.er.usgs.gov/data-release/doi-P91TH157/data/2017-2018_MadeiraBeachFL_GCPs.zip'
+          with urllib.request.urlopen(url, timeout=60) as r:
+              data = r.read(2_000_001)
+          if len(data) > 2_000_000 or hashlib.sha256(data).hexdigest() != '5a1517c4348a13db80722ca4781d2d8f3226c00970b344be91abdd96880e9a32':
+              raise ValueError('archive size or digest mismatch')
+          with zipfile.ZipFile(io.BytesIO(data)) as z:
+              points = parse_survey(z.read('20170816_GCPs.txt').decode('utf-8-sig'))
+          checks = [p for p in points if p['role'] == 'checkpoint' and abs(p['z']) <= .25]
+          report = {'points': len(points), 'near_zero_checks': len(checks)}
+          print('::notice::SURVEY_PARSE ' + json.dumps(report), flush=True)
+          if len(points) != 52 or len(checks) != 6:
+              raise ValueError('unexpected survey counts')
+          PY
