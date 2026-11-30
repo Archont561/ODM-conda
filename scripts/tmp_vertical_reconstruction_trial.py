@@ -71,9 +71,9 @@ with tempfile.TemporaryDirectory(prefix='z-', dir='/tmp') as tmp:
   runenv=env2.copy();runenv.update({'ODM_CONDA_LOCAL_PREFIX':str(prefix),'PROJ_DATA':str(prefix/'share/proj'),'PROJ_LIB':str(prefix/'share/proj'),'PROJ_NETWORK':'OFF','PATH':str(prefix/'bin')+os.pathsep+os.defpath})
   trial=subprocess.run([str(prefix/'bin/python'),'-s','-E',str(ROOT/'scripts/odm_vertical_reconstruction_fixture.py'),'--prefix',str(prefix),'--dataset',str(dataset),'--work',str(root/'experiment')],env=runenv,text=True,capture_output=True)
   for line in trial.stdout.splitlines():
-   if line.startswith(('SAFE_VERTICAL_FAILURE ', 'SAFE_VERTICAL_CONFIG ')):print('::notice::'+line,flush=True)
+   if line.startswith(('SAFE_VERTICAL_FAILURE ', 'SAFE_VERTICAL_CONFIG ', 'SAFE_VERTICAL_COVERAGE ')):print('::notice::'+line,flush=True)
   if trial.returncode:
-   known=('unexpected pinned dataset contents','failed to set synthetic camera altitude','unexpected GCP/GPS/altitude configuration','held-out point entered installed GCP copy or controls missing','missing single-band DSM','unexpected DSM horizontal CRS','insufficient jointly covered withheld locations','Synthetic ODM reconstruction failed')
+   known=('unexpected pinned dataset contents','failed to set synthetic camera altitude','unexpected GCP/GPS/altitude configuration','held-out point entered installed GCP copy or controls missing','missing single-band DSM','unexpected DSM horizontal CRS','insufficient jointly covered sample locations','Synthetic ODM reconstruction failed')
    print('::error::VERTICAL_FIXTURE_FAILURE '+json.dumps({'returncode':trial.returncode,'recognized':[k for k in known if k in trial.stderr]}),flush=True)
    raise ScaffoldError('Synthetic vertical fixture did not complete')
   report=next(line.split('VERTICAL_PIPELINE_REPORT ',1)[1] for line in trial.stdout.splitlines() if 'VERTICAL_PIPELINE_REPORT ' in line)

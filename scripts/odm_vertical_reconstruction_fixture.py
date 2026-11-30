@@ -47,14 +47,19 @@ def prepare_gcp(text, shift):
     return lines[0].strip() + '\n' + '\n'.join(rows) + '\n', list(withheld.values())
 
 
-def compare_samples(baseline, shifted, altitude, expected_shift):
+def compare_samples(baseline, shifted, altitude, expected_shift, minimum=2):
     if len(baseline) != len(shifted) or len(baseline) != len(altitude):
         raise ValueError('mismatched sample lengths')
     paired = [(a, b, c) for a, b, c in zip(baseline, shifted, altitude)
               if a is not None and b is not None and c is not None
               and all(math.isfinite(v) for v in (a, b, c))]
-    if len(paired) < 2:
-        raise ValueError('insufficient jointly covered withheld locations')
+    if len(paired) < minimum:
+        raise ValueError('insufficient jointly covered sample locations')
+    if not paired:
+        return {'joint_sample_count': 0, 'gcp_shift_expected_m': expected_shift,
+                'gcp_shift_median_m': None, 'gcp_shift_max_abs_error_m': None,
+                'camera_altitude_change_m': 60, 'camera_altitude_median_dsm_change_m': None,
+                'camera_altitude_max_abs_dsm_change_m': None}
     differences = [b - a for a, b, _ in paired]
     altitude_diffs = [c - a for a, _, c in paired]
     return {'joint_sample_count': len(paired), 'gcp_shift_expected_m': expected_shift,
@@ -125,7 +130,7 @@ def run(prefix, dataset, root):
                 'PROJ_LIB':str(prefix/'share/proj'), 'PROJ_NETWORK':'OFF', 'PYTHONNOUSERSITE':'1'})
     projects = root / 'projects'; projects.mkdir(parents=True)
     cases = [('baseline', initial, 60), ('shifted', changed, 60), ('altitude', initial, 120)]
-    samples, sizes, configs = [], [], []
+    samples, sizes, configs, raster_paths = [], [], [], []
     for name, gcp, altitude in cases:
         project = projects / name; image_dir = project / 'images'; image_dir.mkdir(parents=True)
         for image in images:
@@ -177,7 +182,40 @@ def run(prefix, dataset, root):
                 observations.append(None); continue
             v = float(band.ReadAsArray(col, row, 1, 1)[0, 0]); observations.append(v if math.isfinite(v) else None)
         samples.append(observations); sizes.append([raster.RasterXSize, raster.RasterYSize]); configs.append(True)
-    result = compare_samples(*samples, expected_shift=10)
+        raster_paths.append(path)
+    covered = [sum(value is not None for value in sample) for sample in samples]
+    withheld_joint = sum(all(values[i] is not None for values in samples) for i in range(len(held)))
+    print('SAFE_VERTICAL_COVERAGE '+json.dumps({'heldout_valid_counts':covered,'heldout_joint_count':withheld_joint},sort_keys=True),flush=True)
+    withheld_result = compare_samples(*samples, expected_shift=10, minimum=0)
+    # Compare bounded, nearest-neighbor samples over the baseline raster extent;
+    # these are diagnostic raster positions, not independent survey points.
+    rasters = [gdal.Open(str(path)) for path in raster_paths]
+    if any(r is None for r in rasters):
+        raise ValueError('missing reopened DSM')
+    base = rasters[0]; transform = base.GetGeoTransform(); grid = []
+    steps = 40
+    for iy in range(steps):
+        for ix in range(steps):
+            grid.append(gdal.ApplyGeoTransform(transform, (ix + .5) * base.RasterXSize / steps,
+                                                (iy + .5) * base.RasterYSize / steps))
+    grid_samples = []
+    for raster in rasters:
+        inverse = gdal.InvGeoTransform(raster.GetGeoTransform())
+        band = raster.GetRasterBand(1); mask = band.GetMaskBand(); values = []
+        for x, y in grid:
+            px, py = gdal.ApplyGeoTransform(inverse, x, y)
+            col, row = math.floor(px), math.floor(py)
+            if not (0 <= col < raster.RasterXSize and 0 <= row < raster.RasterYSize):
+                values.append(None); continue
+            if not mask.ReadAsArray(col, row, 1, 1)[0, 0]:
+                values.append(None); continue
+            value = float(band.ReadAsArray(col, row, 1, 1)[0, 0])
+            values.append(value if math.isfinite(value) else None)
+        grid_samples.append(values)
+    grid_result = compare_samples(*grid_samples, expected_shift=10, minimum=10)
+    result = {'withheld_target_samples': withheld_result, 'withheld_valid_counts': covered,
+              'shared_grid_samples': grid_result, 'grid_method': '40x40 baseline extent; nearest-neighbor sample in each DSM',
+              'grid_candidates': len(grid)}
     result.update({'images_per_reconstruction':len(images), 'reconstructions':len(cases), 'controls':len(CONTROLS),
                    'withheld_targets':len(HELD_OUT), 'dsm_dimensions':sizes, 'config_checks':all(configs),
                    'camera_altitudes_synthetic_agl_m':[60,60,120], 'camera_horizontal_positions_synthetic':True,

@@ -43,3 +43,12 @@ def test_config_accepts_yaml_booleans_before_and_after_serialization():
     assert check_config('bundle_use_gcp: true\nbundle_use_gps: false\nuse_altitude_tag: true\n')
     with pytest.raises(ValueError, match='configuration'):
         check_config('bundle_use_gcp: true\nbundle_use_gps: true\nuse_altitude_tag: true\n')
+
+
+def test_missing_withheld_samples_are_reported_without_inventing_values():
+    result = compare_samples([None, None], [2, None], [3, None], 10, minimum=0)
+    assert result['joint_sample_count'] == 0
+    assert result['gcp_shift_median_m'] is None
+    assert result['camera_altitude_max_abs_dsm_change_m'] is None
+    with pytest.raises(ValueError, match='insufficient'):
+        compare_samples([None, None], [2, None], [3, None], 10)
