@@ -1,0 +1,37 @@
+name: Temporary vertical trial failure classification
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-vertical-diagnose.yml
+permissions:
+  actions: read
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Report non-data failure category
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, re, subprocess
+          log=subprocess.check_output(['gh','api','repos/Archont561/ODM-conda/actions/jobs/141729381118/logs'],text=True)
+          known=['unexpected COPR GCP header or shift','invalid GCP observation','invalid GCP coordinate',
+            'expected finite observations and placeholder zero heights','inconsistent withheld target position',
+            'missing control or withheld labels','withheld targets changed','unexpected pinned dataset contents',
+            'unexpected synthetic camera location','failed to set synthetic camera altitude',
+            'unexpected GCP/GPS/altitude configuration','held-out point entered installed GCP copy or controls missing',
+            'missing single-band DSM','unexpected DSM horizontal CRS','insufficient jointly covered withheld locations',
+            'mismatched sample lengths','dataset revision mismatch','Relocated inventory differs',
+            'Unexpected rebuilt baseline package set','Expected one ODM package','Installed package identity mismatch']
+          result={'recognized': [s for s in known if s in log], 'exception_types': [], 'called_processes': []}
+          for line in log.splitlines():
+              m=re.search(r'\b(ModuleNotFoundError|ImportError|FileNotFoundError|PermissionError|AttributeError|ValueError|CalledProcessError|ScaffoldError|TypeError|AssertionError):',line)
+              if m:result['exception_types'].append(m.group(1))
+              if 'CalledProcessError:' in line:
+                  for label in ['odm_vertical_reconstruction_fixture.py','odm-dense-research','exiftool','git','rattler-build','pixi']:
+                      if label in line:result['called_processes'].append(label)
+          print('::notice::SAFE_FAILURE '+json.dumps(result,sort_keys=True),flush=True)
+          PY
