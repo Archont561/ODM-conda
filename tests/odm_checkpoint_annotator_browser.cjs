@@ -11,7 +11,7 @@ const assert=require('node:assert/strict');
   const manifest={crs:'EPSG:6346',groups:{one:[image],two:[image]},targets:[{label:'test',role:'checkpoint',x:1,y:2,z:.021,observations:[]}]};
   await page.locator('#manifest').setInputFiles({name:'manifest.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(manifest))});
   await page.getByText('Manifest loaded. Select matching local JPEG files.').waitFor();
-  await page.locator('#files').setInputFiles('/tmp/synthetic.jpg');
+  await page.locator('#files').setInputFiles(process.env.CHECKPOINT_SYNTHETIC_JPEG || '/tmp/synthetic.jpg');
   await page.locator('#photo').waitFor({state:'visible'});
   await page.waitForFunction(() => document.querySelector('#status').textContent.startsWith('Viewing'));
   await page.locator('#zoom').evaluate(e=>{e.value='1';e.dispatchEvent(new Event('input'))});

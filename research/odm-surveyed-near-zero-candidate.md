@@ -191,7 +191,11 @@ local storage, outside the repository.
    image hashes, and datum transformation provenance separately.
 
 The coordinate-mapping and EXIF orientation code is tested with synthetic
-examples. A simulated DOM interaction was exercised with mocked image decoding
-and layout; this is not a real-browser end-to-end test, nor a measurement of
+examples. Hosted run [46377605069](https://github.com/Archont561/ODM-conda/actions/runs/46377605069)
+opened the page as a local file in headless Chrome, loaded a synthetic JPEG and
+manifest, clicked a pixel and verified the exported observation. The browser
+harness is `tests/odm_checkpoint_annotator_browser.cjs`; it needs an installed
+Chrome, `playwright-core` 1.56.1, and a synthetic 80×60 JPEG, with paths set by
+`CHROME_PATH` and `CHECKPOINT_SYNTHETIC_JPEG`. This is not a measurement of
 operator click accuracy. No real Madeira targets have yet been annotated or
 validated here.
