@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src blob:">
+<title>Offline checkpoint annotator</title>
+<style>
+body{font:16px system-ui,sans-serif;max-width:1200px;margin:24px auto;padding:0 18px;color:#20252b}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}label{display:flex;flex-direction:column;gap:5px}button,select,input{font:inherit;padding:6px}button{cursor:pointer}#status{white-space:pre-wrap;color:#8c2600;font-weight:600}.viewport{max-height:65vh;overflow:auto;border:1px solid #aaa;background:#ddd}.picture{position:relative;display:inline-block;line-height:0}.picture img{display:block;max-width:none;image-orientation:none;cursor:crosshair}.marker{position:absolute;border:2px solid red;border-radius:50%;width:16px;height:16px;transform:translate(-50%,-50%);pointer-events:none}.info{line-height:1.45}code{background:#eee;padding:2px 4px}
+</style>
+</head>
+<body>
+<h1>Offline checkpoint annotator</h1>
+<p class="info">Open a private preflight manifest, then choose its JPEG files. Select a target and image, zoom and click the target center. Export the edited manifest locally. No images or coordinates are transmitted. Confirm target identity independently; proximity is not visibility. Checkpoints must stay withheld from ODM reconstruction and alignment.</p>
+<div class="controls"><label>Manifest JSON <input id="manifest" type="file" accept="application/json,.json"></label><label>JPEG files <input id="files" type="file" accept="image/jpeg,.jpg,.jpeg" multiple></label><label>Target <select id="target"></select></label><label>Image <select id="image"></select></label><label>Zoom <input id="zoom" type="range" min="0.1" max="2" value="0.3" step="0.1"></label></div>
+<div class="controls"><button id="remove" type="button">Remove observation</button><button id="export" type="button">Export manifest</button></div>
+<p id="status" role="status">Load a manifest and matching images. Existing observations are preserved.</p>
+<div class="viewport"><div class="picture"><img id="photo" alt="Selected survey image"><span id="marker" class="marker" hidden></span></div></div>
+<script src="annotator.js"></script>
+</body>
+</html>

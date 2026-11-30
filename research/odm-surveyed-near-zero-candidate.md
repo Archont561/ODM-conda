@@ -148,3 +148,50 @@ After manually assembling the two image groups and recording image-pixel
 observations, run the earlier preflight; review actual ODM inputs to ensure the
 checkpoint remains withheld. Camera AGL heights and GEOID12B handling remain
 unresolved for the eventual absolute-elevation comparison.
+
+## Offline pixel annotation
+
+The repository includes an offline browser editor at
+`research/checkpoint-annotator/index.html` and a starter-manifest builder. They
+help record human observations; neither identifies targets automatically.
+Keep the shortlist, group selection, JPEGs, manifest and GCP output in private
+local storage, outside the repository.
+
+1. Inspect the shortlist and manually choose candidate images for two submodels.
+   Create a private JSON mapping group names to arrays of shortlisted image
+   basenames, for example `{"first":["a.jpg","b.jpg"],"second":["b.jpg","c.jpg"]}`.
+   This example is synthetic and says nothing about real overlap. Groups may
+   share images, so they are not automatically independent reconstructions.
+2. Build an **unannotated** starter, specifying the CRS only after reviewing the
+   survey and ODM version:
+
+   ```sh
+   pixi run --frozen python scripts/odm_checkpoint_manifest.py \
+     /private/checkpoint-shortlist.json /private/groups.json \
+     /private/starter.json --crs 'EPSG:6346+5703(GEOID12B)'
+   ```
+
+   All nearby controls are included as candidates, not assumed visible; the
+   selected survey checkpoint remains a checkpoint. The starter is created with
+   mode 0600 and will fail preflight until sufficient observations are recorded.
+3. Open `research/checkpoint-annotator/index.html` locally in a browser; load
+   the starter JSON and selected matching JPEGs. Select a target and image,
+   zoom, and click the visually identified target center. Export the edited
+   manifest to private storage. Each target must be identified independently;
+   GPS proximity alone cannot distinguish it from another feature. The editor
+   reads files locally and its content-security policy denies network resources.
+   It rejects JPEG EXIF orientation other than 1, malformed orientation, and
+   image dimensions inconsistent with the manifest, to avoid recording pixels
+   in a rotated display. If a private copy needs orientation normalization,
+   reverify its dimensions, image identity, and all coordinates before use.
+4. Run `odm_checkpoint_preflight.py` on the exported file and inspect the real
+   ODM inputs and outputs. The preflight produces control observations only;
+   it does not enforce the checkpoint holdout in any other processing stage.
+   Record target identification, point/pixel uncertainty, actual image groups,
+   image hashes, and datum transformation provenance separately.
+
+The coordinate-mapping and EXIF orientation code is tested with synthetic
+examples. A simulated DOM interaction was exercised with mocked image decoding
+and layout; this is not a real-browser end-to-end test, nor a measurement of
+operator click accuracy. No real Madeira targets have yet been annotated or
+validated here.
