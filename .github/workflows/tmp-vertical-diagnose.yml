@@ -17,7 +17,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, re, subprocess
-          p=subprocess.run(['gh','api','repos/Archont561/ODM-conda/actions/jobs/141729381118/logs'],text=True,capture_output=True)
+          p=subprocess.run(['gh','api','--allow-escape-sequences','repos/Archont561/ODM-conda/actions/jobs/141729381118/logs'],text=True,capture_output=True)
           if p.returncode:
               print('::error::LOG_FETCH ' + json.dumps({'exit':p.returncode,'error':p.stderr.strip()[-300:]}),flush=True)
               raise SystemExit(1)
