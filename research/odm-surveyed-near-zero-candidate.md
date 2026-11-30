@@ -111,3 +111,40 @@ image groups, withheld coordinates and reconstruction outputs independently.
 Shared images or controls also mean the submodels are not statistically
 independent measurements. Source point labels remain unverified until visually
 matched with the photographs.
+
+## Private image shortlisting
+
+`scripts/odm_checkpoint_shortlist.py` makes a local proximity report from the
+**August 2017** survey text and extracted matching JPEGs. The parser was checked
+against the published, SHA-256-verified GCP archive in hosted run
+[46375488645](https://github.com/Archont561/ODM-conda/actions/runs/46375488645):
+52 points and six near-zero checks; no survey data were uploaded. A synthetic
+local integration also exercised EXIF extraction and GDAL transformation.
+
+In the repository's restored `odm-dev` environment, use, for example:
+
+```sh
+pixi run -e odm-dev --frozen python scripts/odm_checkpoint_shortlist.py \
+  /private/20170816_GCPs.txt /private/august-images CHECK_LABEL \
+  /private/checkpoint-shortlist.json
+```
+
+Replace `CHECK_LABEL` with an actual survey **check point** label. The script
+uses ExifTool and GDAL locally, with PROJ network access disabled. It transforms
+camera longitude/latitude from WGS84 to NAD83(2011) UTM 17N (EPSG:6346)
+for approximate horizontal ranking only; this transformation's accuracy has
+not been validated for the survey. It does not use image altitudes or transform
+survey elevations. The defaults shortlist camera centers within 60 m of each
+point and controls within 100 m of the chosen check; change them with
+`--radius` and `--control-radius`. The new JSON file is created exclusively
+with mode 0600 and contains survey coordinates: keep it outside the repository
+and do not upload it. The script assumes, but does not authenticate, the input
+survey's origin, date or vertical datum.
+
+Open candidate images locally and independently confirm target identity and
+pixel positions. The shortlist is **not** proof that any point is visible,
+that the images overlap, or that either submodel observes the checkpoint.
+After manually assembling the two image groups and recording image-pixel
+observations, run the earlier preflight; review actual ODM inputs to ensure the
+checkpoint remains withheld. Camera AGL heights and GEOID12B handling remain
+unresolved for the eventual absolute-elevation comparison.

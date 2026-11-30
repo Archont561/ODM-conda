@@ -117,7 +117,7 @@ def run_local(survey_path, image_dir, label, radius, control_radius):
         raise ValueError('no images with usable horizontal GPS and dimensions')
     result = shortlist(survey, images, label, radius, control_radius)
     result.update({'survey_horizontal_crs': 'EPSG:6346', 'image_horizontal_crs': 'EPSG:4326',
-                   'survey_vertical_datum': 'NAVD88 (GEOID12B; not transformed)',
+                   'survey_vertical_datum_assumption': 'NAVD88 (GEOID12B; not validated or transformed)',
                    'image_altitudes_used': False, 'gps_images': len(images), 'skipped_images': skipped,
                    'radius_m': radius, 'control_radius_m': control_radius})
     return result
