@@ -66,3 +66,48 @@ properties; neither supplies this independent validation. Their direct-app
 split invocation bypasses restrictions in the private research launcher and is
 not supported production behavior. Release, licensing, ABI and owner approval
 gates remain unchanged.
+
+## All-image proximity index and annotation preflight
+
+Hosted run [46372890427](https://github.com/Archont561/ODM-conda/actions/runs/46372890427)
+read bounded JPEG headers (122,209,292 range bytes) and found GPS in all
+466 images. The six near-zero check points each had 16–23 camera centers
+within 30 m and 49–73 within 60 m; each had four or five surveyed controls
+within 100 m. These are horizontal distance counts, **not observed image
+footprints**: geotag error, camera orientation, occlusion and target type can
+make them misleading. No target has been identified, and no checkpoint has
+been verified in two submodels. A transient ZIP-read failure occurred on an
+initial attempt; the successful retry completed the index. No source data or
+imagery were uploaded.
+
+For manually established observations, `scripts/odm_checkpoint_preflight.py`
+checks the internal consistency of a private JSON manifest and writes a new ODM
+GCP file containing **only control points**. Its manifest has:
+
+* `crs`: explicitly specified ODM CRS string (for example,
+  `EPSG:6346+5703(GEOID12B)` for the documented survey; verify the exact ODM
+  version, grid availability, and transformation behavior before use);
+* `groups`: mapping of group names to arrays of image objects with `name`,
+  `width`, and `height`; the same image can belong to both groups;
+* `targets`: array of objects with unique `label`, `role` (`control` or
+  `checkpoint`), finite surveyed `x`, `y`, `z`, and `observations` containing
+  `{ "image": "...jpg", "px": 10, "py": 20 }` objects. Pixel coordinates
+  are zero-based and must lie within the corresponding image dimensions.
+
+Run `python scripts/odm_checkpoint_preflight.py private-manifest.json
+private-gcp.txt`. It requires two or more groups, three controls and one
+checkpoint per group, each observed in at least two group images. Those are
+minimum consistency guards, not a guarantee of suitable geometry or accuracy.
+It rejects repeated target labels/positions, invalid numbers, duplicate image
+observations, and inconsistent image dimensions; it does not overwrite output.
+The input manifest and generated file are private research inputs, not fixtures
+or permission to upload survey data. Record observation uncertainty, target
+identity, transform/grid provenance and hashes independently.
+
+This preflight **does not** inspect images, check file hashes, validate the CRS,
+correct AGL heights, execute ODM, guarantee image coverage, or prevent a separate
+pipeline stage from using checkpoint coordinates. Verify actual configuration,
+image groups, withheld coordinates and reconstruction outputs independently.
+Shared images or controls also mean the submodels are not statistically
+independent measurements. Source point labels remain unverified until visually
+matched with the photographs.
