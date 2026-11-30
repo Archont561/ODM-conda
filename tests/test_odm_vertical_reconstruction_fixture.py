@@ -52,3 +52,12 @@ def test_missing_withheld_samples_are_reported_without_inventing_values():
     assert result['camera_altitude_max_abs_dsm_change_m'] is None
     with pytest.raises(ValueError, match='insufficient'):
         compare_samples([None, None], [2, None], [3, None], 10)
+
+
+def test_repeat_control_requires_four_way_shared_coverage():
+    from odm_vertical_reconstruction_fixture import compare_with_repeat
+    result = compare_with_repeat([1,2,3], [11,12,13], [1.2,2.3,3.4], [1.1,None,3.2], 10)
+    assert result['joint_sample_count'] == 2
+    assert result['gcp_shift_median_m'] == 10
+    assert result['baseline_repeat_median_dsm_change_m'] == pytest.approx(.15)
+    assert result['camera_altitude_median_dsm_change_m'] == pytest.approx(.3)

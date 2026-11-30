@@ -72,6 +72,20 @@ def compare_samples(baseline, shifted, altitude, expected_shift, minimum=2):
 
 
 
+
+def compare_with_repeat(baseline, shifted, altitude, repeat, expected_shift, minimum=2):
+    if not (len(baseline) == len(shifted) == len(altitude) == len(repeat)):
+        raise ValueError('mismatched sample lengths')
+    mask = [all(v is not None and math.isfinite(v) for v in row)
+            for row in zip(baseline, shifted, altitude, repeat)]
+    common = [[value for value, keep in zip(values, mask) if keep]
+              for values in (baseline, shifted, altitude, repeat)]
+    result = compare_samples(*common[:3], expected_shift=expected_shift, minimum=minimum)
+    delta = [b - a for a, b in zip(common[0], common[3])]
+    result['baseline_repeat_median_dsm_change_m'] = statistics.median(delta) if delta else None
+    result['baseline_repeat_max_abs_dsm_change_m'] = max(map(abs, delta)) if delta else None
+    return result
+
 def check_config(text):
     import yaml
     config = yaml.safe_load(text)
@@ -129,7 +143,7 @@ def run(prefix, dataset, root):
     env.update({'PATH':str(prefix/'bin')+os.pathsep+os.defpath, 'PROJ_DATA':str(prefix/'share/proj'),
                 'PROJ_LIB':str(prefix/'share/proj'), 'PROJ_NETWORK':'OFF', 'PYTHONNOUSERSITE':'1'})
     projects = root / 'projects'; projects.mkdir(parents=True)
-    cases = [('baseline', initial, 60), ('shifted', changed, 60), ('altitude', initial, 120)]
+    cases = [('baseline', initial, 60), ('shifted', changed, 60), ('altitude', initial, 120), ('repeat', initial, 60)]
     samples, sizes, configs, raster_paths = [], [], [], []
     for name, gcp, altitude in cases:
         project = projects / name; image_dir = project / 'images'; image_dir.mkdir(parents=True)
@@ -186,7 +200,7 @@ def run(prefix, dataset, root):
     covered = [sum(value is not None for value in sample) for sample in samples]
     withheld_joint = sum(all(values[i] is not None for values in samples) for i in range(len(held)))
     print('SAFE_VERTICAL_COVERAGE '+json.dumps({'heldout_valid_counts':covered,'heldout_joint_count':withheld_joint},sort_keys=True),flush=True)
-    withheld_result = compare_samples(*samples, expected_shift=10, minimum=0)
+    withheld_result = compare_with_repeat(*samples, expected_shift=10, minimum=0)
     # Compare bounded, nearest-neighbor samples over the baseline raster extent;
     # these are diagnostic raster positions, not independent survey points.
     rasters = [gdal.Open(str(path)) for path in raster_paths]
@@ -212,13 +226,13 @@ def run(prefix, dataset, root):
             value = float(band.ReadAsArray(col, row, 1, 1)[0, 0])
             values.append(value if math.isfinite(value) else None)
         grid_samples.append(values)
-    grid_result = compare_samples(*grid_samples, expected_shift=10, minimum=10)
+    grid_result = compare_with_repeat(*grid_samples, expected_shift=10, minimum=10)
     result = {'withheld_target_samples': withheld_result, 'withheld_valid_counts': covered,
               'shared_grid_samples': grid_result, 'grid_method': '40x40 baseline extent; nearest-neighbor sample in each DSM',
               'grid_candidates': len(grid)}
     result.update({'images_per_reconstruction':len(images), 'reconstructions':len(cases), 'controls':len(CONTROLS),
                    'withheld_targets':len(HELD_OUT), 'dsm_dimensions':sizes, 'config_checks':all(configs),
-                   'camera_altitudes_synthetic_agl_m':[60,60,120], 'camera_horizontal_positions_synthetic':True,
+                   'camera_altitudes_synthetic_agl_m':[60,60,120,60], 'camera_horizontal_positions_synthetic':True,
                    'gcp_source_heights_all_zero':True, 'installed_research_launcher':True,
                    'scope':'synthetic GCP shift and artificial camera metadata; withheld coordinates are not independently surveyed elevations; no GEOID12B transform or measured zero'})
     return result
