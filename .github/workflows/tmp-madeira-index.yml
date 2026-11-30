@@ -1,0 +1,16 @@
+name: Temporary coastal image metadata indexing
+on:
+  push:
+    paths:
+      - scripts/tmp_madeira_index.py
+      - .github/workflows/tmp-madeira-index.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - run: python3 -m pip install --user pillow==11.3.0 pyproj==3.7.2
+      - run: python3 scripts/tmp_madeira_index.py
