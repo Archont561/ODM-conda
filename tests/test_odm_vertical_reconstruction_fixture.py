@@ -17,7 +17,7 @@ def test_withheld_points_never_written_and_shift_applies_only_to_controls():
     assert all(label not in output for label in HELD_OUT)
     assert len(output.splitlines()) == 19
     assert all(float(line.split()[2]) == 10 for line in output.splitlines()[1:])
-    with pytest.raises(ValueError, match='placeholder zero'):
+    with pytest.raises(ValueError, match='zero-valued source heights'):
         prepare_gcp(source().replace(' 0 10 20 ', ' 1 10 20 '), 0)
 
 
@@ -28,3 +28,10 @@ def test_compare_excludes_invalid_and_reports_not_assumes_sensitivity():
     assert result['camera_altitude_max_abs_dsm_change_m'] == pytest.approx(.02)
     with pytest.raises(ValueError, match='insufficient'):
         compare_samples([1, math.nan], [11, 12], [1, 2], 10)
+
+
+def test_safe_log_classification_does_not_expose_raw_data():
+    from odm_vertical_reconstruction_fixture import classify_log
+    result = classify_log('OpenSfM error 12345 secret-point no valid reconstruction', 'baseline', 1)
+    assert result['signals']['opensfm'] and result['signals']['missing_reconstruction']
+    assert 'secret-point' not in str(result) and '12345' not in str(result)

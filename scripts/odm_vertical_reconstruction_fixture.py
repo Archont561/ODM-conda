@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Synthetic GCP/AGL sensitivity trial on a private copy of the COPR images.
 
-COPR GCP Z values are zero placeholders; this cannot validate natural zero,
-vertical datum accuracy, or independent surveyed elevation measurements.
+COPR GCP Z values are zero-valued and lack established vertical-survey
+provenance here; they cannot validate natural zero or independent elevations.
 """
 import argparse
 import json
@@ -32,7 +32,7 @@ def prepare_gcp(text, shift):
         except ValueError as exc:
             raise ValueError('invalid GCP coordinate') from exc
         if not all(math.isfinite(v) for v in (x, y, z, px, py)) or z != 0:
-            raise ValueError('expected finite observations and placeholder zero heights')
+            raise ValueError('expected finite observations and zero-valued source heights')
         if label in HELD_OUT:
             xy = (x, y)
             if label in withheld and withheld[label] != xy:
@@ -64,6 +64,26 @@ def compare_samples(baseline, shifted, altitude, expected_shift):
             'camera_altitude_median_dsm_change_m': statistics.median(altitude_diffs),
             'camera_altitude_max_abs_dsm_change_m': max(abs(d) for d in altitude_diffs)}
 
+
+
+def classify_log(text, case, code):
+    # Never emit raw application logs: they can contain source GCP coordinates.
+    lower = text.lower()
+    markers = {
+        'opensfm': ('opensfm',), 'dense': ('densifypointcloud', 'openmvs'),
+        'dem': ('odm_dem',), 'orthophoto': ('odm_orthophoto',),
+        'missing_reconstruction': ('no valid reconstruction', 'not enough images',
+                                   'could not reconstruct', 'no reconstruction'),
+        'gcp_issue': ('gcp file does not', 'no valid gcp', 'could not project gcp',
+                      'failed to align', 'no ground control'),
+        'resource_issue': ('out of memory', 'memoryerror', 'no space left', 'killed'),
+        'dependency_issue': ('modulenotfounderror', 'no such file or directory',
+                             'cannot open shared object', 'command not found'),
+        'no_points': ('empty point cloud', 'no points', 'no dense point cloud'),
+        'exception': ('traceback (most recent call last)', 'exception:', '[error]'),
+    }
+    return {'case': case, 'exit_code': code,
+            'signals': {key: any(term in lower for term in terms) for key, terms in markers.items()}}
 
 def run(prefix, dataset, root):
     from osgeo import gdal, osr
@@ -109,10 +129,15 @@ def run(prefix, dataset, root):
             raise ValueError('failed to set synthetic camera altitude')
         cmd = [str(prefix/'bin/odm-dense-research'), '--gcp', str(gcp_path), '--dsm',
                '--pc-quality', 'lowest', '--feature-quality', 'low', '--max-concurrency', '2',
+               '--matcher-neighbors', '40',
                '--skip-3dmodel', '--skip-report', '--dem-resolution', '20', '--orthophoto-resolution', '20',
                '--project-path', str(projects), name]
         with log.open('ab') as stream:
-            subprocess.run(cmd, env=env, stdout=stream, stderr=subprocess.STDOUT, check=True)
+            process = subprocess.run(cmd, env=env, stdout=stream, stderr=subprocess.STDOUT, check=False)
+        if process.returncode:
+            failure = classify_log(log.read_text(errors='replace'), name, process.returncode)
+            print('SAFE_VERTICAL_FAILURE ' + json.dumps(failure, sort_keys=True), flush=True)
+            raise RuntimeError('Synthetic ODM reconstruction failed; safe diagnostic emitted')
         config = (project/'opensfm/config.yaml').read_text()
         if 'bundle_use_gcp: yes' not in config or 'bundle_use_gps: no' not in config or 'use_altitude_tag: yes' not in config:
             raise ValueError('unexpected GCP/GPS/altitude configuration')
@@ -143,7 +168,7 @@ def run(prefix, dataset, root):
     result.update({'images_per_reconstruction':len(images), 'reconstructions':len(cases), 'controls':len(CONTROLS),
                    'withheld_targets':len(HELD_OUT), 'dsm_dimensions':sizes, 'config_checks':all(configs),
                    'camera_altitudes_synthetic_agl_m':[60,60,120], 'camera_horizontal_positions_synthetic':True,
-                   'gcp_heights_are_zero_placeholders':True, 'installed_research_launcher':True,
+                   'gcp_source_heights_all_zero':True, 'installed_research_launcher':True,
                    'scope':'synthetic GCP shift and artificial camera metadata; withheld coordinates are not independently surveyed elevations; no GEOID12B transform or measured zero'})
     return result
 

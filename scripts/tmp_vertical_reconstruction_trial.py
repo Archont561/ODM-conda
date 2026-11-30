@@ -69,7 +69,13 @@ with tempfile.TemporaryDirectory(prefix='z-', dir='/tmp') as tmp:
   dataset=root/'copr';run(['git','init',str(dataset)]);run(['git','-C',str(dataset),'fetch','--depth=1','https://github.com/OpenDroneMap/odm_data_copr.git','97cd18478ca1885f5713a11bf98d4bf96308b399']);run(['git','-C',str(dataset),'checkout','--detach','FETCH_HEAD'])
   if subprocess.check_output(['git','-C',str(dataset),'rev-parse','HEAD'],text=True).strip()!='97cd18478ca1885f5713a11bf98d4bf96308b399':raise ScaffoldError('dataset revision mismatch')
   runenv=env2.copy();runenv.update({'ODM_CONDA_LOCAL_PREFIX':str(prefix),'PROJ_DATA':str(prefix/'share/proj'),'PROJ_LIB':str(prefix/'share/proj'),'PROJ_NETWORK':'OFF','PATH':str(prefix/'bin')+os.pathsep+os.defpath})
-  out=subprocess.check_output([str(prefix/'bin/python'),'-s','-E',str(ROOT/'scripts/odm_vertical_reconstruction_fixture.py'),'--prefix',str(prefix),'--dataset',str(dataset),'--work',str(root/'experiment')],env=runenv,text=True)
-  report=next(line.split('VERTICAL_PIPELINE_REPORT ',1)[1] for line in out.splitlines() if 'VERTICAL_PIPELINE_REPORT ' in line)
+  trial=subprocess.run([str(prefix/'bin/python'),'-s','-E',str(ROOT/'scripts/odm_vertical_reconstruction_fixture.py'),'--prefix',str(prefix),'--dataset',str(dataset),'--work',str(root/'experiment')],env=runenv,text=True,capture_output=True)
+  for line in trial.stdout.splitlines():
+   if line.startswith('SAFE_VERTICAL_FAILURE '):print('::notice::'+line,flush=True)
+  if trial.returncode:
+   known=('unexpected pinned dataset contents','failed to set synthetic camera altitude','unexpected GCP/GPS/altitude configuration','held-out point entered installed GCP copy or controls missing','missing single-band DSM','unexpected DSM horizontal CRS','insufficient jointly covered withheld locations','Synthetic ODM reconstruction failed')
+   print('::error::VERTICAL_FIXTURE_FAILURE '+json.dumps({'returncode':trial.returncode,'recognized':[k for k in known if k in trial.stderr]}),flush=True)
+   raise ScaffoldError('Synthetic vertical fixture did not complete')
+  report=next(line.split('VERTICAL_PIPELINE_REPORT ',1)[1] for line in trial.stdout.splitlines() if 'VERTICAL_PIPELINE_REPORT ' in line)
   print('::notice::VERTICAL_PIPELINE '+report,flush=True)
   print('::notice::REPLAY_REPORT '+json.dumps({'count':len(identities),'lock_sha256':sha256(project/'pixi.lock'),'odm_package':odm.name,'odm_sha256':sha256(odm),'no_binary_overlay':True,'no_source_overlay':True},sort_keys=True),flush=True)
