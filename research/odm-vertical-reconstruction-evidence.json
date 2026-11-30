@@ -1,0 +1,97 @@
+{
+  "coverage_check": {
+    "heldout_joint_count": 0,
+    "heldout_valid_counts": [
+      0,
+      1,
+      0
+    ]
+  },
+  "dataset": {
+    "gcp_file_sha256": "563e58bd4f154ec6920d9b7e24566e9a879a6fac2c57452692cf7ff736e606f9",
+    "license_claim": "CC BY-SA 4.0, credited to Michele M. Tobias and Alex Mandel; rights authority not independently established",
+    "repository": "https://github.com/OpenDroneMap/odm_data_copr",
+    "revision": "97cd18478ca1885f5713a11bf98d4bf96308b399",
+    "source_ground_heights": "all source GCP heights are zero; independent vertical measurement, datum and uncertainty not established"
+  },
+  "limitations": [
+    "Not a surveyed vertical accuracy or measured natural zero test.",
+    "No checkpoint location was valid in all three DSMs.",
+    "Independent reconstructions can differ; no successful repeated-baseline control is available, so causal attribution is not established.",
+    "Camera positions and AGL values were artificially assigned, not real drone telemetry.",
+    "No geoid transformation was applied in the reconstruction trial.",
+    "Single-scene research launcher runs; 3D model and report were skipped.",
+    "No imagery, research dataset, generated rasters, or binaries uploaded."
+  ],
+  "repeated_baseline_attempt": {
+    "case": "repeat",
+    "cause": "not established",
+    "exit_status": 139,
+    "repeatability_result_available": false,
+    "run": "https://github.com/Archont561/ODM-conda/actions/runs/46399203752"
+  },
+  "replay": {
+    "count": 437,
+    "lock_sha256": "f4648da8c10228a3340837dac951b2c5938042bdc25c908405b85152c86762b4",
+    "no_binary_overlay": true,
+    "no_source_overlay": true,
+    "odm_package": "odm-dense-research-3.6.2-research_cpu_split_b0f4dca_6.conda",
+    "odm_sha256": "afebd1e7fb067c49c1f09f3b78b8b7dcd97e5197b1967469c2bcb8813d2716fe"
+  },
+  "run": "https://github.com/Archont561/ODM-conda/actions/runs/46394925655",
+  "trial": {
+    "camera_altitudes_synthetic_agl_m": [
+      60,
+      60,
+      120
+    ],
+    "camera_horizontal_positions_synthetic": true,
+    "config_checks": true,
+    "controls": 6,
+    "dsm_dimensions": [
+      [
+        76,
+        129
+      ],
+      [
+        169,
+        169
+      ],
+      [
+        116,
+        120
+      ]
+    ],
+    "gcp_source_heights_all_zero": true,
+    "grid_candidates": 1600,
+    "grid_method": "40x40 baseline extent; nearest-neighbor sample in each DSM",
+    "images_per_reconstruction": 41,
+    "installed_research_launcher": true,
+    "reconstructions": 3,
+    "scope": "synthetic GCP shift and artificial camera metadata; withheld coordinates are not independently surveyed elevations; no GEOID12B transform or measured zero",
+    "shared_grid_samples": {
+      "camera_altitude_change_m": 60,
+      "camera_altitude_max_abs_dsm_change_m": 5.5361974239349365,
+      "camera_altitude_median_dsm_change_m": -1.2539790868759155,
+      "gcp_shift_expected_m": 10,
+      "gcp_shift_max_abs_error_m": 12.380198240280151,
+      "gcp_shift_median_m": 8.542520523071289,
+      "joint_sample_count": 545
+    },
+    "withheld_target_samples": {
+      "camera_altitude_change_m": 60,
+      "camera_altitude_max_abs_dsm_change_m": null,
+      "camera_altitude_median_dsm_change_m": null,
+      "gcp_shift_expected_m": 10,
+      "gcp_shift_max_abs_error_m": null,
+      "gcp_shift_median_m": null,
+      "joint_sample_count": 0
+    },
+    "withheld_targets": 2,
+    "withheld_valid_counts": [
+      0,
+      1,
+      0
+    ]
+  }
+}
