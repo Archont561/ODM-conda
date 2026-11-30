@@ -17,7 +17,11 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, re, subprocess
-          log=subprocess.check_output(['gh','api','repos/Archont561/ODM-conda/actions/jobs/141729381118/logs'],text=True)
+          p=subprocess.run(['gh','api','repos/Archont561/ODM-conda/actions/jobs/141729381118/logs'],text=True,capture_output=True)
+          if p.returncode:
+              print('::error::LOG_FETCH ' + json.dumps({'exit':p.returncode,'error':p.stderr.strip()[-300:]}),flush=True)
+              raise SystemExit(1)
+          log=p.stdout
           known=['unexpected COPR GCP header or shift','invalid GCP observation','invalid GCP coordinate',
             'expected finite observations and placeholder zero heights','inconsistent withheld target position',
             'missing control or withheld labels','withheld targets changed','unexpected pinned dataset contents',
