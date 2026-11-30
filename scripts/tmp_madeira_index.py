@@ -29,6 +29,7 @@ class RangeFile(io.RawIOBase):
 req=urllib.request.Request(base+'2017-2018_MadeiraBeachFL_GCPs.zip',headers={'User-Agent':'ODM-conda research'})
 with urllib.request.urlopen(req,timeout=90) as r: data=r.read(2_000_001)
 if len(data)>2_000_000: raise ValueError('oversized GCP archive')
+print('::notice::ARCHIVE_RESPONSE '+json.dumps({'bytes':len(data),'magic':data[:4].hex()}),flush=True)
 checks=[]; controls=[]; kind=None
 with zipfile.ZipFile(io.BytesIO(data)) as z:
  for line in z.read('20170816_GCPs.txt').decode('utf-8-sig').splitlines():
@@ -47,6 +48,7 @@ if len(checks)!=6 or len(controls)<3:raise ValueError('unexpected survey')
 remote=RangeFile(image_url,7555083495)
 transform=Transformer.from_crs('EPSG:4326','EPSG:26917',always_xy=True)
 def degrees(v):return float(v[0])+float(v[1])/60+float(v[2])/3600
+remote.seek(0,2); print('::notice::REMOTE_TAIL '+json.dumps({'size':remote.tell(),'tail':remote.read(0).hex()}),flush=True)
 with zipfile.ZipFile(remote) as z:
  images=[i for i in z.infolist() if i.filename.lower().endswith(('.jpg','.jpeg')) and not i.is_dir()]
  # Read a capped prefix of each member, not full image or archive.
