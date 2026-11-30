@@ -35,3 +35,11 @@ def test_safe_log_classification_does_not_expose_raw_data():
     result = classify_log('OpenSfM error 12345 secret-point no valid reconstruction', 'baseline', 1)
     assert result['signals']['opensfm'] and result['signals']['missing_reconstruction']
     assert 'secret-point' not in str(result) and '12345' not in str(result)
+
+
+def test_config_accepts_yaml_booleans_before_and_after_serialization():
+    from odm_vertical_reconstruction_fixture import check_config
+    assert check_config('bundle_use_gcp: yes\nbundle_use_gps: no\nuse_altitude_tag: yes\n')
+    assert check_config('bundle_use_gcp: true\nbundle_use_gps: false\nuse_altitude_tag: true\n')
+    with pytest.raises(ValueError, match='configuration'):
+        check_config('bundle_use_gcp: true\nbundle_use_gps: true\nuse_altitude_tag: true\n')

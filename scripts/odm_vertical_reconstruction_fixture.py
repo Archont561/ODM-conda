@@ -66,6 +66,20 @@ def compare_samples(baseline, shifted, altitude, expected_shift):
 
 
 
+
+def check_config(text):
+    import yaml
+    config = yaml.safe_load(text)
+    if not isinstance(config, dict):
+        raise ValueError('unexpected GCP/GPS/altitude configuration')
+    flags = {'bundle_use_gcp': config.get('bundle_use_gcp'),
+             'bundle_use_gps': config.get('bundle_use_gps'),
+             'use_altitude_tag': config.get('use_altitude_tag')}
+    if flags != {'bundle_use_gcp': True, 'bundle_use_gps': False, 'use_altitude_tag': True}:
+        print('SAFE_VERTICAL_CONFIG ' + json.dumps({key: str(value) for key, value in flags.items()}, sort_keys=True), flush=True)
+        raise ValueError('unexpected GCP/GPS/altitude configuration')
+    return True
+
 def classify_log(text, case, code):
     # Never emit raw application logs: they can contain source GCP coordinates.
     lower = text.lower()
@@ -139,8 +153,7 @@ def run(prefix, dataset, root):
             print('SAFE_VERTICAL_FAILURE ' + json.dumps(failure, sort_keys=True), flush=True)
             raise RuntimeError('Synthetic ODM reconstruction failed; safe diagnostic emitted')
         config = (project/'opensfm/config.yaml').read_text()
-        if 'bundle_use_gcp: yes' not in config or 'bundle_use_gps: no' not in config or 'use_altitude_tag: yes' not in config:
-            raise ValueError('unexpected GCP/GPS/altitude configuration')
+        check_config(config)
         used = (project/'odm_georeferencing/gcp_list_utm.txt').read_text().splitlines()[1:]
         used_labels = {line.split()[6] for line in used if len(line.split()) >= 7}
         if used_labels != CONTROLS or used_labels & HELD_OUT:
