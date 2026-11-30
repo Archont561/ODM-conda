@@ -4,6 +4,7 @@ on:
     paths:
       - .github/workflows/tmp-vertical-reconstruction.yml
       - scripts/tmp_vertical_reconstruction_trial.py
+      - scripts/odm_vertical_reconstruction_fixture.py
 permissions:
   contents: read
 jobs:
