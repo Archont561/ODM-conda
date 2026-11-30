@@ -1,0 +1,27 @@
+name: Temporary installed ODM datum probe
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-installed-datum.yml
+      - scripts/tmp_installed_datum_trial.py
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94
+        with:
+          pixi-version: v0.82.0
+          locked: true
+          environments: default agent-tools
+      - name: Rebuild, replay, and probe installed GCP handling
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          pixi run python scripts/tmp_installed_datum_trial.py 2>&1 | tee /tmp/odm-installed-datum.log
