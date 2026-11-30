@@ -1,0 +1,30 @@
+import math
+import pytest
+from odm_vertical_reconstruction_fixture import CONTROLS, HELD_OUT, compare_samples, prepare_gcp
+
+
+def source():
+    rows = ['+proj=utm +zone=11 +datum=WGS84']
+    for i, label in enumerate(sorted(CONTROLS | HELD_OUT)):
+        for name in ('a.jpg', 'b.jpg', 'c.jpg'):
+            rows.append(f'{100+i} {200+i} 0 10 20 {name} {label}')
+    return '\n'.join(rows)
+
+
+def test_withheld_points_never_written_and_shift_applies_only_to_controls():
+    output, positions = prepare_gcp(source(), 10)
+    assert len(positions) == 2
+    assert all(label not in output for label in HELD_OUT)
+    assert len(output.splitlines()) == 19
+    assert all(float(line.split()[2]) == 10 for line in output.splitlines()[1:])
+    with pytest.raises(ValueError, match='placeholder zero'):
+        prepare_gcp(source().replace(' 0 10 20 ', ' 1 10 20 '), 0)
+
+
+def test_compare_excludes_invalid_and_reports_not_assumes_sensitivity():
+    result = compare_samples([1, 2, None], [11, 12.1, 3], [1.02, 1.98, 4], 10)
+    assert result['joint_sample_count'] == 2
+    assert result['gcp_shift_median_m'] == pytest.approx(10.05)
+    assert result['camera_altitude_max_abs_dsm_change_m'] == pytest.approx(.02)
+    with pytest.raises(ValueError, match='insufficient'):
+        compare_samples([1, math.nan], [11, 12], [1, 2], 10)

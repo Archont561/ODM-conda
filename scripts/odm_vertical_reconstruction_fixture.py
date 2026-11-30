@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""Synthetic GCP/AGL sensitivity trial on a private copy of the COPR images.
+
+COPR GCP Z values are zero placeholders; this cannot validate natural zero,
+vertical datum accuracy, or independent surveyed elevation measurements.
+"""
+import argparse
+import json
+import math
+import os
+import shutil
+import statistics
+import subprocess
+from pathlib import Path
+
+CONTROLS = frozenset(f'gcp{i:02}' for i in range(3, 9))
+HELD_OUT = frozenset(('gcp02', 'gcp09'))
+
+
+def prepare_gcp(text, shift):
+    lines = text.strip().splitlines()
+    if not lines or '+zone=11' not in lines[0] or not math.isfinite(shift):
+        raise ValueError('unexpected COPR GCP header or shift')
+    rows, withheld, labels = [], {}, set()
+    for line in lines[1:]:
+        fields = line.split()
+        if len(fields) < 7:
+            raise ValueError('invalid GCP observation')
+        label = fields[6]
+        try:
+            x, y, z, px, py = (float(f) for f in fields[:5])
+        except ValueError as exc:
+            raise ValueError('invalid GCP coordinate') from exc
+        if not all(math.isfinite(v) for v in (x, y, z, px, py)) or z != 0:
+            raise ValueError('expected finite observations and placeholder zero heights')
+        if label in HELD_OUT:
+            xy = (x, y)
+            if label in withheld and withheld[label] != xy:
+                raise ValueError('inconsistent withheld target position')
+            withheld[label] = xy
+        elif label in CONTROLS:
+            labels.add(label)
+            fields[2] = str(shift)
+            rows.append(' '.join(fields))
+    if labels != CONTROLS or set(withheld) != HELD_OUT:
+        raise ValueError('missing control or withheld labels')
+    return lines[0].strip() + '\n' + '\n'.join(rows) + '\n', list(withheld.values())
+
+
+def compare_samples(baseline, shifted, altitude, expected_shift):
+    if len(baseline) != len(shifted) or len(baseline) != len(altitude):
+        raise ValueError('mismatched sample lengths')
+    paired = [(a, b, c) for a, b, c in zip(baseline, shifted, altitude)
+              if a is not None and b is not None and c is not None
+              and all(math.isfinite(v) for v in (a, b, c))]
+    if len(paired) < 2:
+        raise ValueError('insufficient jointly covered withheld locations')
+    differences = [b - a for a, b, _ in paired]
+    altitude_diffs = [c - a for a, _, c in paired]
+    return {'joint_sample_count': len(paired), 'gcp_shift_expected_m': expected_shift,
+            'gcp_shift_median_m': statistics.median(differences),
+            'gcp_shift_max_abs_error_m': max(abs(d - expected_shift) for d in differences),
+            'camera_altitude_change_m': 60,
+            'camera_altitude_median_dsm_change_m': statistics.median(altitude_diffs),
+            'camera_altitude_max_abs_dsm_change_m': max(abs(d) for d in altitude_diffs)}
+
+
+def run(prefix, dataset, root):
+    from osgeo import gdal, osr
+    from osgeo import gdal_array  # noqa: F401 - verifies installed raster bindings
+    gdal.UseExceptions()
+    text = (dataset / 'gcp_list.txt').read_text()
+    initial, held = prepare_gcp(text, 0)
+    changed, held2 = prepare_gcp(text, 10)
+    if held != held2:
+        raise ValueError('withheld targets changed')
+    images = sorted((dataset / 'images').glob('*.jpg'))
+    if len(images) != 41 or len(held) != 2:
+        raise ValueError('unexpected pinned dataset contents')
+    src = osr.SpatialReference(); src.ImportFromEPSG(32611); src.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
+    dst = osr.SpatialReference(); dst.ImportFromEPSG(4326); dst.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
+    # Camera geotags come only from control locations, never withheld coordinates.
+    control_rows = [line.split() for line in initial.splitlines()[1:]]
+    camera_x = statistics.median(float(row[0]) for row in control_rows)
+    camera_y = statistics.median(float(row[1]) for row in control_rows)
+    lon, lat, _ = osr.CoordinateTransformation(src, dst).TransformPoint(camera_x, camera_y, 0)
+    if not (-180 < lon < 0 and 0 < lat < 90):
+        raise ValueError('unexpected synthetic camera location')
+    env = os.environ.copy()
+    env.update({'PATH':str(prefix/'bin')+os.pathsep+os.defpath, 'PROJ_DATA':str(prefix/'share/proj'),
+                'PROJ_LIB':str(prefix/'share/proj'), 'PROJ_NETWORK':'OFF', 'PYTHONNOUSERSITE':'1'})
+    projects = root / 'projects'; projects.mkdir(parents=True)
+    cases = [('baseline', initial, 60), ('shifted', changed, 60), ('altitude', initial, 120)]
+    samples, sizes, configs = [], [], []
+    for name, gcp, altitude in cases:
+        project = projects / name; image_dir = project / 'images'; image_dir.mkdir(parents=True)
+        for image in images:
+            shutil.copy2(image, image_dir / image.name)
+        gcp_path = project / 'controls.txt'; gcp_path.write_text(gcp)
+        log = root / (name + '.log')
+        gps = [str(prefix/'bin/exiftool'), '-overwrite_original', '-n', f'-GPSLatitude={lat}', '-GPSLatitudeRef=N',
+               f'-GPSLongitude={-lon}', '-GPSLongitudeRef=W', f'-GPSAltitude={altitude}', '-GPSAltitudeRef=0',
+               '-ext', 'jpg', str(image_dir)]
+        with log.open('wb') as stream:
+            subprocess.run(gps, env=env, stdout=stream, stderr=subprocess.STDOUT, check=True)
+        info = json.loads(subprocess.check_output([str(prefix/'bin/exiftool'), '-json', '-n', '-GPSAltitude',
+                                                   str(image_dir/images[0].name)], env=env, text=True))
+        if abs(info[0].get('GPSAltitude', -1) - altitude) > 1e-6:
+            raise ValueError('failed to set synthetic camera altitude')
+        cmd = [str(prefix/'bin/odm-dense-research'), '--gcp', str(gcp_path), '--dsm',
+               '--pc-quality', 'lowest', '--feature-quality', 'low', '--max-concurrency', '2',
+               '--skip-3dmodel', '--skip-report', '--dem-resolution', '20', '--orthophoto-resolution', '20',
+               '--project-path', str(projects), name]
+        with log.open('ab') as stream:
+            subprocess.run(cmd, env=env, stdout=stream, stderr=subprocess.STDOUT, check=True)
+        config = (project/'opensfm/config.yaml').read_text()
+        if 'bundle_use_gcp: yes' not in config or 'bundle_use_gps: no' not in config or 'use_altitude_tag: yes' not in config:
+            raise ValueError('unexpected GCP/GPS/altitude configuration')
+        used = (project/'odm_georeferencing/gcp_list_utm.txt').read_text().splitlines()[1:]
+        used_labels = {line.split()[6] for line in used if len(line.split()) >= 7}
+        if used_labels != CONTROLS or used_labels & HELD_OUT:
+            raise ValueError('held-out point entered installed GCP copy or controls missing')
+        path = project/'odm_dem/dsm.tif'
+        raster = gdal.Open(str(path));
+        if raster is None or raster.RasterCount != 1:
+            raise ValueError('missing single-band DSM')
+        srs = osr.SpatialReference(); srs.ImportFromWkt(raster.GetProjection())
+        srs.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
+        if not srs.IsSame(src):
+            raise ValueError('unexpected DSM horizontal CRS')
+        inverse = gdal.InvGeoTransform(raster.GetGeoTransform())
+        band = raster.GetRasterBand(1); mask = band.GetMaskBand(); observations = []
+        for x, y in held:
+            px, py = gdal.ApplyGeoTransform(inverse, x, y)
+            col, row = math.floor(px), math.floor(py)
+            if not (0 <= col < raster.RasterXSize and 0 <= row < raster.RasterYSize):
+                observations.append(None); continue
+            if not mask.ReadAsArray(col, row, 1, 1)[0, 0]:
+                observations.append(None); continue
+            v = float(band.ReadAsArray(col, row, 1, 1)[0, 0]); observations.append(v if math.isfinite(v) else None)
+        samples.append(observations); sizes.append([raster.RasterXSize, raster.RasterYSize]); configs.append(True)
+    result = compare_samples(*samples, expected_shift=10)
+    result.update({'images_per_reconstruction':len(images), 'reconstructions':len(cases), 'controls':len(CONTROLS),
+                   'withheld_targets':len(HELD_OUT), 'dsm_dimensions':sizes, 'config_checks':all(configs),
+                   'camera_altitudes_synthetic_agl_m':[60,60,120], 'camera_horizontal_positions_synthetic':True,
+                   'gcp_heights_are_zero_placeholders':True, 'installed_research_launcher':True,
+                   'scope':'synthetic GCP shift and artificial camera metadata; withheld coordinates are not independently surveyed elevations; no GEOID12B transform or measured zero'})
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--prefix', type=Path, required=True)
+    parser.add_argument('--dataset', type=Path, required=True)
+    parser.add_argument('--work', type=Path, required=True)
+    args = parser.parse_args()
+    result = run(args.prefix.resolve(), args.dataset.resolve(), args.work.resolve())
+    print('VERTICAL_PIPELINE_REPORT '+json.dumps(result, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()
