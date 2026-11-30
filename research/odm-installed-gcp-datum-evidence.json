@@ -1,0 +1,38 @@
+{
+  "data_policy": "Synthetic coordinates only; grid downloaded to ephemeral runner, no artifact uploaded.",
+  "installed_probe": {
+    "checks": {
+      "compound_z_unchanged": true,
+      "explicit_grid_shift_m": -24.340631771,
+      "preconverted_z_preserved": true
+    },
+    "compound_output_header": "WGS84 UTM 17N",
+    "compound_output_z_m": 0.021,
+    "compound_proj4": "+proj=utm +zone=17 +ellps=GRS80 +units=m +no_defs",
+    "gdal_version": "GDAL 3.12.2 \"Chicoutimi\", released 2026/02/03",
+    "geoid_header_rejected": true,
+    "grid_ellipsoidal_m": -24.319631771,
+    "grid_sha256": "954b4959720955ba781a015b8001017ce0c3c0895953991fc731594d58db4af1",
+    "orthometric_input_m": 0.021,
+    "preconverted_output_header": "WGS84 UTM 17N",
+    "preconverted_output_z_m": -24.319631771,
+    "pyproj_proj_version": "9.7.1",
+    "pyproj_version": "3.7.2",
+    "scope": "installed GCP parser and UTM-copy on synthetic coordinates with explicit external GEOID12B calculation; not a reconstruction, WGS84 ellipsoidal equivalence, or vertical accuracy validation"
+  },
+  "limitations": [
+    "Not a full ODM reconstruction or measured ground checkpoint.",
+    "NAD83(2011) ellipsoidal height is not automatically identical to WGS84 ellipsoidal height.",
+    "Control observations, target identity, camera AGL heights and downstream output datum are not validated.",
+    "Direct installed module probe, not supported launcher behavior."
+  ],
+  "replay": {
+    "count": 437,
+    "lock_sha256": "f982ede5aaa4104c7da76593bbca8c577988477ebe9e052fb50459271773bfd8",
+    "no_binary_overlay": true,
+    "no_source_overlay": true,
+    "odm_package": "odm-dense-research-3.6.2-research_cpu_split_b0f4dca_6.conda",
+    "odm_sha256": "1d00839eadc247996f452f16c6e3a530d5ecc8f1d88ca51c7493f0c7f88030ff"
+  },
+  "run": "https://github.com/Archont561/ODM-conda/actions/runs/46379580522"
+}

@@ -241,3 +241,35 @@ verify that the chosen code is horizontal or that height values are valid.
 Do not feed NAVD88 heights as though they were ellipsoidal merely to make the
 header pass. A validated, explicit height handling strategy, package-level
 verification, and actual held-out imagery measurements are still required.
+
+## Installed ODM GCP datum probe
+
+Hosted run [46379580522](https://github.com/Archont561/ODM-conda/actions/runs/46379580522)
+rebuilt the private CPU research stack and replayed **437 package identities**
+in a relocated prefix, without source or binary overlays. Its installed ODM
+`GCPFile.create_utm_copy` and CRS parser were exercised on a synthetic point,
+not on survey images. The exact package/lock hashes and versions are recorded
+in [odm-installed-gcp-datum-evidence.json](odm-installed-gcp-datum-evidence.json).
+The public-domain geoid grid stayed in the ephemeral runner; no artifacts were
+uploaded.
+
+* The installed parser rejected `EPSG:6346+5703(GEOID12B)`. A bare
+  `EPSG:6346+5703` GCP was converted to `WGS84 UTM 17N` with the synthetic
+  0.021 m Z unchanged, and its intermediate PROJ4 representation lacked
+  NAVD88 identity and a geoid grid. This confirms the source-level concern for
+  this tested package and environment.
+* An **explicit external GEOID12B calculation** changed the same synthetic
+  NAD83(2011)/NAVD88 height from 0.021 m to -24.319631771 m in NAD83(2011)
+  ellipsoidal height. When passed under a horizontal `EPSG:6346` header, the
+  installed GCP UTM-copy preserved that numerical Z. This only demonstrates
+  numeric preservation in that step, not that the resulting GCPs are valid
+  for an ODM reconstruction or that their vertical datum is encoded.
+
+In particular, NAD83(2011) ellipsoidal and WGS84 ellipsoidal heights must not be
+assumed identical for centimetre-level comparison; camera EXIF elevations are
+AGL; the actual reconstruction, output datum and independent checkpoints remain
+untested. An explicit grid conversion alone is **not** approval to use these
+inputs as absolute WGS84 ground truth. Verify the full datum chain, camera
+handling and downstream outputs in an installed pipeline before such a claim.
+The test invokes an installed module directly; it does not validate the
+restricted launcher or any production release.
