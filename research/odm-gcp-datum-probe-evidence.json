@@ -1,0 +1,22 @@
+{
+  "compound_import": "PROJ4",
+  "compound_proj4": "+proj=utm +zone=17 +ellps=GRS80 +units=m +vunits=m +no_defs +type=crs",
+  "compound_proj4_output_z_m": 0.021,
+  "explicit_geoid_output_z_m": -24.319631771,
+  "explicit_roundtrip_max_error_m": 3.1679985113441944e-05,
+  "gdal_version": "GDAL 3.12.2 \"Chicoutimi\", released 2026/02/03",
+  "geoid_qualified_header_rejected": true,
+  "grid_sha256": "954b4959720955ba781a015b8001017ce0c3c0895953991fc731594d58db4af1",
+  "horizontal_output_z_m": 0.021,
+  "nearest_geoid_grid_value_m": -24.3404998779297,
+  "pyproj_proj_version": "9.5.1",
+  "pyproj_version": "3.7.2",
+  "scope": "synthetic source-level parser probe with stub OSR and native CLI transforms; not installed ODM or full pipeline",
+  "single_epsg_import": "EPSG",
+  "source_location_sha256": "36fc1fb3488fcf85a221a5971e912344d2fd55aea0ec50b263ec00b72e3b6e34",
+  "synthetic_input": [
+    322968.0,
+    3076010.0,
+    0.021
+  ]
+}
