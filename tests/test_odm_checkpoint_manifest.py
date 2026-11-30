@@ -13,7 +13,7 @@ def report():
 
 
 def test_starter_contains_unannotated_targets_and_requires_preflight():
-    m = make_manifest(report(), {'one': ['a.jpg', 'b.jpg'], 'two': ['b.jpg', 'c.jpg']}, 'EPSG:6346+5703(GEOID12B)')
+    m = make_manifest(report(), {'one': ['a.jpg', 'b.jpg'], 'two': ['b.jpg', 'c.jpg']}, 'EPSG:6346')
     assert [p['role'] for p in m['targets']] == ['checkpoint', 'control', 'control', 'control']
     assert all(not p['observations'] for p in m['targets'])
     with pytest.raises(ValueError, match='withheld checkpoint'):
@@ -33,5 +33,11 @@ def test_reject_invalid_groups_and_targets():
     bad = copy.deepcopy(report()); bad['nearby_controls'][0]['survey']['role'] = 'checkpoint'
     with pytest.raises(ValueError, match='role'):
         make_manifest(bad, groups, 'EPSG:6346')
-    with pytest.raises(ValueError, match='explicit'):
+    with pytest.raises(ValueError, match='simple ODM EPSG'):
         make_manifest(report(), groups, 'arbitrary')
+
+
+@pytest.mark.parametrize('crs', ['EPSG:6346+5703', 'EPSG:6346+5703(GEOID12B)'])
+def test_starter_rejects_unverified_compound_vertical_headers(crs):
+    with pytest.raises(ValueError, match='compound/geoid'):
+        make_manifest(report(), {'one': ['a.jpg', 'b.jpg'], 'two': ['b.jpg', 'c.jpg']}, crs)

@@ -84,9 +84,10 @@ For manually established observations, `scripts/odm_checkpoint_preflight.py`
 checks the internal consistency of a private JSON manifest and writes a new ODM
 GCP file containing **only control points**. Its manifest has:
 
-* `crs`: explicitly specified ODM CRS string (for example,
-  `EPSG:6346+5703(GEOID12B)` for the documented survey; verify the exact ODM
-  version, grid availability, and transformation behavior before use);
+* `crs`: a simple horizontal EPSG CRS (e.g. `EPSG:6346` for the documented
+  survey). It does not encode or validate a vertical datum. The pinned ODM
+  version does not safely handle compound or geoid-qualified headers; the
+  preflight rejects them. See the datum probe below before any experiment;
 * `groups`: mapping of group names to arrays of image objects with `name`,
   `width`, and `height`; the same image can belong to both groups;
 * `targets`: array of objects with unique `label`, `role` (`control` or
@@ -162,13 +163,14 @@ local storage, outside the repository.
    basenames, for example `{"first":["a.jpg","b.jpg"],"second":["b.jpg","c.jpg"]}`.
    This example is synthetic and says nothing about real overlap. Groups may
    share images, so they are not automatically independent reconstructions.
-2. Build an **unannotated** starter, specifying the CRS only after reviewing the
-   survey and ODM version:
+2. Build an **unannotated** starter, specifying the horizontal CRS only after
+   reviewing the survey and ODM version. This does **not** resolve vertical
+   datum or make the generated GCP file safe for an absolute-height test:
 
    ```sh
    pixi run --frozen python scripts/odm_checkpoint_manifest.py \
      /private/checkpoint-shortlist.json /private/groups.json \
-     /private/starter.json --crs 'EPSG:6346+5703(GEOID12B)'
+     /private/starter.json --crs 'EPSG:6346'
    ```
 
    All nearby controls are included as candidates, not assumed visible; the
@@ -199,3 +201,43 @@ Chrome, `playwright-core` 1.56.1, and a synthetic 80×60 JPEG, with paths set by
 `CHROME_PATH` and `CHECKPOINT_SYNTHETIC_JPEG`. This is not a measurement of
 operator click accuracy. No real Madeira targets have yet been annotated or
 validated here.
+
+## Pinned ODM vertical-datum probe: do not use compound GCP headers
+
+The pinned ODM source at commit `47f41f1f2d09f7c15dff33dd3c15ab29c8a97d45`
+was inspected and probed with a **synthetic** coordinate. This found a concrete
+problem with the compound-header example previously suggested here:
+
+* Its `parse_srs_header` rejects `EPSG:6346+5703(GEOID12B)`. The unqualified
+  `EPSG:6346+5703` parses, but `proj_srs_convert` sees no single EPSG code and
+  converts it to PROJ4, which in this probe reduces the compound definition to
+  a horizontal UTM projection plus vertical units, without a geoid grid or
+  NAVD88 datum identity. `create_utm_copy` subsequently transforms to a
+  **horizontal** WGS84 UTM CRS. A syntactically accepted header therefore is
+  not evidence of a vertical transformation. The preflight and starter now
+  reject compound/geoid-qualified headers rather than imply they are safe.
+* With pyproj 3.7.2/PROJ 9.5.1 and GDAL 3.12.2/PROJ 9.7.1, the simplified
+  source-CRS conversion left a synthetic 0.021 m Z unchanged. A separately
+  specified GEOID12B grid operation on the same synthetic point yielded
+  -24.319631771 m ellipsoidal height and round-tripped within 0.000032 m.
+  These are test calculations, **not** a measured ground point or an ODM
+  reconstruction. The discrepancy demonstrates why an implicit/ballpark
+  conversion cannot be treated as validated vertical georeferencing.
+* The public-domain NOAA GEOID12B CONUS grid was obtained as PROJ-data Git blob
+  `1ac5aa8d81ae9866187be575fb725422c2c998bf`, SHA-256
+  `954b4959720955ba781a015b8001017ce0c3c0895953991fc731594d58db4af1`;
+  see [PROJ-data grid description](https://github.com/OSGeo/PROJ-data/blob/cdab44864a36a9f3c3e90a36637c5d8a86e624c6/us_noaa/us_noaa_README.txt)
+  and [EPSG operation 6326](https://epsg.io/6326). The grid itself is not
+  committed. Evidence and exact software versions are in
+  [odm-gcp-datum-probe-evidence.json](odm-gcp-datum-probe-evidence.json).
+
+The reproducible `scripts/odm_gcp_datum_probe.py` requires the pinned ODM
+source, the checksum-verified grid in a PROJ data directory, pyproj, and GDAL
+and PROJ executables; it performs no downloads. It executes the actual ODM
+parser and CRS-import selection using a stub OSR object and then exercises
+GDAL/PROJ command-line transforms. It is **not** an installed-package or full
+pipeline test. The simple EPSG preflight check is syntactic only: it does not
+verify that the chosen code is horizontal or that height values are valid.
+Do not feed NAVD88 heights as though they were ellipsoidal merely to make the
+header pass. A validated, explicit height handling strategy, package-level
+verification, and actual held-out imagery measurements are still required.

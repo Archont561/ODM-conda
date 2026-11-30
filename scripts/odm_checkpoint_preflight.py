@@ -11,7 +11,9 @@ import re
 from pathlib import Path
 
 TOKEN = re.compile(r'^[A-Za-z0-9_.+-]+$')
-CRS = re.compile(r'^EPSG:[0-9]+(?:\+[0-9]+(?:\([A-Za-z0-9_-]+\))?)?$')
+# Pinned ODM strips compound vertical metadata through its PROJ4 conversion.
+# Refuse compound and geoid-qualified headers until a validated path exists.
+CRS = re.compile(r'^EPSG:[0-9]+$')
 
 
 def number(value):
@@ -29,7 +31,7 @@ def token(value):
 def validate(manifest):
     crs = manifest.get('crs')
     if not isinstance(crs, str) or not CRS.fullmatch(crs):
-        raise ValueError('supply explicit EPSG CRS, optionally with vertical CRS and geoid')
+        raise ValueError('supply a simple EPSG code; compound/geoid headers are not supported by pinned ODM')
     groups = manifest.get('groups')
     if not isinstance(groups, dict) or len(groups) < 2:
         raise ValueError('at least two named groups are required')
@@ -104,7 +106,7 @@ def main():
     with args.gcp_output.open('x', encoding='utf-8') as output:
         output.write(content)
     print(json.dumps({'group_target_counts': counts, 'checkpoints_emitted': 0,
-                      'warning': 'manual visibility, vertical datum and actual holdout must be verified'}, sort_keys=True))
+                      'warning': 'simple EPSG syntax only; horizontal CRS suitability and vertical datum are not validated; manual visibility and actual holdout must be verified'}, sort_keys=True))
 
 
 if __name__ == '__main__':

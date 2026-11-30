@@ -10,7 +10,7 @@ def sample():
         targets.append({'label': f'p{i}', 'role': 'control' if i < 3 else 'checkpoint',
                         'x': i, 'y': i + 3, 'z': 0.021,
                         'observations': [{'image': n, 'px': 20, 'py': 30} for n in ('a.jpg', 'b.jpg', 'c.jpg')]})
-    return {'crs': 'EPSG:6346+5703(GEOID12B)', 'groups': {'one': images[:2], 'two': images[1:]}, 'targets': targets}
+    return {'crs': 'EPSG:6346', 'groups': {'one': images[:2], 'two': images[1:]}, 'targets': targets}
 
 
 def test_checkpoints_never_enter_gcp_file():
@@ -27,7 +27,9 @@ def test_checkpoints_never_enter_gcp_file():
     (lambda m: m['targets'][0].update(z=float('nan')), 'finite'),
     (lambda m: m['targets'][3].update(observations=[]), 'withheld checkpoint'),
     (lambda m: m['groups']['two'].__setitem__(0, {'name': 'b.jpg', 'width': 101, 'height': 80}), 'inconsistent dimensions'),
-    (lambda m: m.update(crs='unknown'), 'explicit EPSG'),
+    (lambda m: m.update(crs='unknown'), 'simple EPSG'),
+    (lambda m: m.update(crs='EPSG:6346+5703'), 'compound/geoid'),
+    (lambda m: m.update(crs='EPSG:6346+5703(GEOID12B)'), 'compound/geoid'),
     (lambda m: m['targets'][0]['observations'][0].update(image='../a.jpg'), 'safe single tokens'),
 ])
 def test_rejects_inconsistent_manifests(change, match):
