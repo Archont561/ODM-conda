@@ -1,0 +1,140 @@
+{
+  "dataset_revision": "97cd18478ca1885f5713a11bf98d4bf96308b399",
+  "fixture_revision": "a112368",
+  "limitations": [
+    "Prior 5.532 m maximum came from a separate four-run experiment; this does not identify its individual pixels or explain that specific outlier.",
+    "Nearest-neighbor differences include reconstruction and registration effects; pixel resolution equality does not prove grid origin or alignment equality.",
+    "Mask-edge and 3x3 relief examine the baseline raster only, on a bounded common sample; they do not establish a causal mechanism.",
+    "Four reconstructions of one dataset are not a statistically representative distribution.",
+    "The prior exit 139 did not recur. strace signal classification is not a native stack trace, and does not establish the cause of past failures.",
+    "Synthetic co-located GPS/altitudes and zero-valued control heights are not verified surveyed elevations or datum validation.",
+    "No imagery, dataset, raster, model, binary, raw log, or signal trace uploaded."
+  ],
+  "replay": {
+    "count": 437,
+    "lock_sha256": "7fc6971cc1ecc66ab8ef9b15221276048e50dad7f452389a99d7bc04d262dc2a",
+    "no_binary_overlay": true,
+    "no_source_overlay": true,
+    "odm_package": "odm-dense-research-3.6.2-research_cpu_split_b0f4dca_6.conda",
+    "odm_sha256": "2d8c17d795f3b5b1c8e37f279900895200c833896ae315e3ecab771651190291"
+  },
+  "run": "https://github.com/Archont561/ODM-conda/actions/runs/46900636333",
+  "trial": {
+    "attempted": 4,
+    "byte_identical_image_inputs": true,
+    "completed_reconstructions": 4,
+    "controls": 4,
+    "coverage": [
+      {
+        "masked": 0,
+        "nonfinite": 0,
+        "outside_extent": 0,
+        "valid": 4
+      },
+      {
+        "masked": 0,
+        "nonfinite": 0,
+        "outside_extent": 0,
+        "valid": 4
+      },
+      {
+        "masked": 1,
+        "nonfinite": 0,
+        "outside_extent": 0,
+        "valid": 3
+      },
+      {
+        "masked": 0,
+        "nonfinite": 0,
+        "outside_extent": 0,
+        "valid": 4
+      }
+    ],
+    "failures": [],
+    "grid_candidates": 1600,
+    "grid_joint_count": 704,
+    "grid_max_abs_pooled_difference_m": 2.2503366470336914,
+    "grid_median_pooled_difference_m": -0.03500000108033419,
+    "grid_pooled_difference_count": 2112,
+    "heldout": 4,
+    "heldout_joint_by_category": {
+      "center": 2,
+      "edge": 1
+    },
+    "per_case_valid_by_category": [
+      {
+        "center": 2,
+        "edge": 2
+      },
+      {
+        "center": 2,
+        "edge": 2
+      },
+      {
+        "center": 2,
+        "edge": 1
+      },
+      {
+        "center": 2,
+        "edge": 2
+      }
+    ],
+    "per_run_grid_differences": [
+      {
+        "count": 704,
+        "max_abs_m": 1.2569999694824219,
+        "max_sample_baseline_relief_3x3_m": 0.3819999694824219,
+        "median_m": -0.09651565551757812,
+        "over_1m_count": 19,
+        "over_1m_near_mask_edge_count": 0,
+        "p95_abs_m": 0.879000186920166
+      },
+      {
+        "count": 704,
+        "max_abs_m": 0.829470157623291,
+        "max_sample_baseline_relief_3x3_m": 0.11862945556640625,
+        "median_m": -0.041500091552734375,
+        "over_1m_count": 0,
+        "over_1m_near_mask_edge_count": 0,
+        "p95_abs_m": 0.29580211639404297
+      },
+      {
+        "count": 704,
+        "max_abs_m": 2.2503366470336914,
+        "max_sample_baseline_relief_3x3_m": 0.4283170700073242,
+        "median_m": -0.013000011444091797,
+        "over_1m_count": 8,
+        "over_1m_near_mask_edge_count": 0,
+        "p95_abs_m": 0.21818113327026367
+      }
+    ],
+    "pixel_transform_terms": [
+      [
+        0.19999999999993112,
+        0.0,
+        0.0,
+        -0.2
+      ],
+      [
+        0.19999999999996407,
+        0.0,
+        0.0,
+        -0.199999999999064
+      ],
+      [
+        0.2000000000001172,
+        0.0,
+        0.0,
+        -0.20000000000105833
+      ],
+      [
+        0.20000000000010332,
+        0.0,
+        0.0,
+        -0.2
+      ]
+    ],
+    "scope": "separate executions; synthetic camera GPS, four fixed controls, four withheld coverage probes; no measured elevations or datum validation",
+    "signal_tracing_enabled": true
+  }
+}
