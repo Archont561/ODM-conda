@@ -12,6 +12,7 @@ import shutil
 import statistics
 import subprocess
 from pathlib import Path
+from odm_vertical_reconstruction_fixture import check_config, classify_log
 
 # Move held-out points toward the center; retain six other observed controls.
 CONTROLS = frozenset(('gcp02', 'gcp03', 'gcp04', 'gcp07', 'gcp08', 'gcp09'))
@@ -46,64 +47,6 @@ def prepare_gcp(text, shift):
     if labels != CONTROLS or set(withheld) != HELD_OUT:
         raise ValueError('missing control or withheld labels')
     return lines[0].strip() + '\n' + '\n'.join(rows) + '\n', list(withheld.values())
-
-
-def compare_samples(baseline, shifted, altitude, expected_shift, minimum=2):
-    if len(baseline) != len(shifted) or len(baseline) != len(altitude):
-        raise ValueError('mismatched sample lengths')
-    paired = [(a, b, c) for a, b, c in zip(baseline, shifted, altitude)
-              if a is not None and b is not None and c is not None
-              and all(math.isfinite(v) for v in (a, b, c))]
-    if len(paired) < minimum:
-        raise ValueError('insufficient jointly covered sample locations')
-    if not paired:
-        return {'joint_sample_count': 0, 'gcp_shift_expected_m': expected_shift,
-                'gcp_shift_median_m': None, 'gcp_shift_max_abs_error_m': None,
-                'camera_altitude_change_m': 60, 'camera_altitude_median_dsm_change_m': None,
-                'camera_altitude_max_abs_dsm_change_m': None}
-    differences = [b - a for a, b, _ in paired]
-    altitude_diffs = [c - a for a, _, c in paired]
-    return {'joint_sample_count': len(paired), 'gcp_shift_expected_m': expected_shift,
-            'gcp_shift_median_m': statistics.median(differences),
-            'gcp_shift_max_abs_error_m': max(abs(d - expected_shift) for d in differences),
-            'camera_altitude_change_m': 60,
-            'camera_altitude_median_dsm_change_m': statistics.median(altitude_diffs),
-            'camera_altitude_max_abs_dsm_change_m': max(abs(d) for d in altitude_diffs)}
-
-
-
-
-def check_config(text):
-    import yaml
-    config = yaml.safe_load(text)
-    if not isinstance(config, dict):
-        raise ValueError('unexpected GCP/GPS/altitude configuration')
-    flags = {'bundle_use_gcp': config.get('bundle_use_gcp'),
-             'bundle_use_gps': config.get('bundle_use_gps'),
-             'use_altitude_tag': config.get('use_altitude_tag')}
-    if flags != {'bundle_use_gcp': True, 'bundle_use_gps': False, 'use_altitude_tag': True}:
-        print('SAFE_VERTICAL_CONFIG ' + json.dumps({key: str(value) for key, value in flags.items()}, sort_keys=True), flush=True)
-        raise ValueError('unexpected GCP/GPS/altitude configuration')
-    return True
-
-def classify_log(text, case, code):
-    # Never emit raw application logs: they can contain source GCP coordinates.
-    lower = text.lower()
-    markers = {
-        'opensfm': ('opensfm',), 'dense': ('densifypointcloud', 'openmvs'),
-        'dem': ('odm_dem',), 'orthophoto': ('odm_orthophoto',),
-        'missing_reconstruction': ('no valid reconstruction', 'not enough images',
-                                   'could not reconstruct', 'no reconstruction'),
-        'gcp_issue': ('gcp file does not', 'no valid gcp', 'could not project gcp',
-                      'failed to align', 'no ground control'),
-        'resource_issue': ('out of memory', 'memoryerror', 'no space left', 'killed'),
-        'dependency_issue': ('modulenotfounderror', 'no such file or directory',
-                             'cannot open shared object', 'command not found'),
-        'no_points': ('empty point cloud', 'no points', 'no dense point cloud'),
-        'exception': ('traceback (most recent call last)', 'exception:', '[error]'),
-    }
-    return {'case': case, 'exit_code': code,
-            'signals': {key: any(term in lower for term in terms) for key, terms in markers.items()}}
 
 
 def classify_last_stage(text):
@@ -221,7 +164,7 @@ def run(prefix, dataset, root):
             'heldout_joint_count': jointly_covered, 'grid_candidates': 1600, 'grid_joint_count': len(values),
             'grid_median_repeat_difference_m': statistics.median(values) if values else None,
             'grid_max_abs_repeat_difference_m': max(map(abs,values)) if values else None,
-            'scope': 'two independent executions with identical inputs; source elevations not validated, no surveyed checkpoint accuracy or geoid transform'}
+            'scope': 'two separate executions with the same nominal settings and controls; source elevations not validated, no surveyed checkpoint accuracy or geoid transform'}
 
 
 def main():
