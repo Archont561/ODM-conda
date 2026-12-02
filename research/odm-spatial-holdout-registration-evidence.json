@@ -1,0 +1,72 @@
+{
+  "attempted": 4,
+  "completed_reconstructions": 4,
+  "coverage_valid_per_run": [
+    4,
+    4,
+    4,
+    4
+  ],
+  "dataset_revision": "97cd18478ca1885f5713a11bf98d4bf96308b399",
+  "fixture_revision": "9e4ae1b",
+  "grid_joint_count": 793,
+  "incomplete_pair_count": 1,
+  "limitation": "GitHub truncated the combined annotation; third holdout result is unavailable. Raw hosted log download failed and private rasters were not retained.",
+  "per_pair_holdout_complete": [
+    {
+      "candidate_count": 25,
+      "selected_shift_pixels": [
+        0,
+        0
+      ],
+      "test_count": 238,
+      "test_selected_shift": {
+        "max_abs_residual_m": 0.3188908100128174,
+        "median_abs_residual_m": 0.04815173149108887,
+        "over_1m_count": 0,
+        "p95_abs_residual_m": 0.18998312950134277,
+        "training_bias_m": 0.04198312759399414
+      },
+      "test_zero_shift": {
+        "max_abs_residual_m": 0.3188908100128174,
+        "median_abs_residual_m": 0.04815173149108887,
+        "over_1m_count": 0,
+        "p95_abs_residual_m": 0.18998312950134277,
+        "training_bias_m": 0.04198312759399414
+      },
+      "train_count": 278
+    },
+    {
+      "candidate_count": 25,
+      "selected_shift_pixels": [
+        0,
+        0
+      ],
+      "test_count": 232,
+      "test_selected_shift": {
+        "max_abs_residual_m": 0.5439069271087646,
+        "median_abs_residual_m": 0.0520000085234642,
+        "over_1m_count": 0,
+        "p95_abs_residual_m": 0.27774643898010254,
+        "training_bias_m": -0.029999971389770508
+      },
+      "test_zero_shift": {
+        "max_abs_residual_m": 0.5439069271087646,
+        "median_abs_residual_m": 0.0520000085234642,
+        "over_1m_count": 0,
+        "p95_abs_residual_m": 0.27774643898010254,
+        "training_bias_m": -0.029999971389770508
+      },
+      "train_count": 271
+    }
+  ],
+  "replay": {
+    "count": 437,
+    "lock_sha256": "9d2e19357df151a2c230c932731cdc4e17ba55cc15bc011fb7167aa6a31b357a",
+    "no_binary_overlay": true,
+    "no_source_overlay": true,
+    "odm_package": "odm-dense-research-3.6.2-research_cpu_split_b0f4dca_6.conda",
+    "odm_sha256": "0d6ce7b075423d3cfedf7f40e4dda9afff5a9bb205d7a0670109ec27f14757da"
+  },
+  "run": "https://github.com/Archont561/ODM-conda/actions/runs/46922312934"
+}

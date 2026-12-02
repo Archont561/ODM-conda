@@ -122,10 +122,43 @@ def select_shift(candidate_differences):
             'zero_shift': scores[(0,0)], 'best_shift': scores[best]}
 
 
+
+def spatial_partition(ix, iy):
+    """Alternating 10x10 grid blocks, separated by excluded boundary rows/columns."""
+    if not (0 <= ix < 40 and 0 <= iy < 40):
+        raise ValueError('grid index out of range')
+    if ix % 10 in (0, 9) or iy % 10 in (0, 9):
+        return None
+    return 'train' if (ix // 10 + iy // 10) % 2 == 0 else 'test'
+
+
+def heldout_shift(train, test):
+    """Fit shift and vertical bias on training blocks, evaluate both on test blocks."""
+    if set(train) != set(test):
+        raise ValueError('training and test candidate shifts differ')
+    fitted = select_shift(train)
+    if not test or len({len(values) for values in test.values()}) != 1 or not test[(0, 0)]:
+        raise ValueError('test support must be equal and nonempty')
+    best = tuple(fitted['best_shift_pixels'])
+    def evaluate(shift, bias):
+        values = test[shift]
+        if not all(math.isfinite(v) for v in values):
+            raise ValueError('nonfinite test residual')
+        residuals = sorted(abs(v - bias) for v in values)
+        return {'training_bias_m': bias, 'median_abs_residual_m': statistics.median(residuals),
+                'p95_abs_residual_m': residuals[math.ceil(.95 * len(residuals)) - 1],
+                'max_abs_residual_m': residuals[-1], 'over_1m_count': sum(v > 1 for v in residuals)}
+    return {'train_count': fitted['sample_count'], 'test_count': len(test[(0, 0)]),
+            'candidate_count': fitted['candidate_count'], 'selected_shift_pixels': list(best),
+            'test_zero_shift': evaluate((0, 0), fitted['zero_shift']['median_bias_m']),
+            'test_selected_shift': evaluate(best, fitted['best_shift']['median_bias_m'])}
+
+
 def registration_probe(base, repeat, gdal):
     """Bounded nearest-neighbor diagnostic; outputs aggregate metrics, no coordinates."""
     shifts = [(dx,dy) for dx in range(-2,3) for dy in range(-2,3)]
     candidates = {shift: [] for shift in shifts}
+    partitions = {name: {shift: [] for shift in shifts} for name in ('train', 'test')}
     base_band=base.GetRasterBand(1); other_band=repeat.GetRasterBand(1)
     bt=base.GetGeoTransform(); rt=repeat.GetGeoTransform(); invb=gdal.InvGeoTransform(bt); invr=gdal.InvGeoTransform(rt)
     if any(abs(bt[i]-expected) > 1e-5 for i,expected in ((1,.2),(2,0),(4,0),(5,-.2))):
@@ -145,11 +178,19 @@ def registration_probe(base, repeat, gdal):
             values={shift:sample(repeat,other_band,invr,x+shift[0]*.2,y+shift[1]*.2) for shift in shifts}
             # Strict same support: a missing pixel for any candidate excludes the point.
             if any(v is None for v in values.values()): continue
-            for shift,value in values.items():candidates[shift].append(value-z)
+            partition = spatial_partition(ix, iy)
+            for shift,value in values.items():
+                candidates[shift].append(value-z)
+                if partition is not None:
+                    partitions[partition][shift].append(value-z)
             if maximum is None or abs(values[(0,0)]-z)>maximum[0]:maximum=(abs(values[(0,0)]-z),x,y)
     if not candidates[(0,0)]:
         return {'sample_count':0,'candidate_count':len(shifts),'warning':'no common support'}
     result=select_shift(candidates)
+    if partitions['train'][(0, 0)] and partitions['test'][(0, 0)]:
+        result['spatial_holdout'] = heldout_shift(partitions['train'], partitions['test'])
+    else:
+        result['spatial_holdout'] = {'warning': 'empty train or test support'}
     if maximum:
         _,x,y=maximum
         def neighborhood(raster,band,inv):
@@ -324,6 +365,10 @@ def main():
     parser.add_argument('--work', type=Path, required=True)
     args = parser.parse_args()
     result = run(args.prefix.resolve(), args.dataset.resolve(), args.work.resolve())
+    # Keep each sanitized pair below hosted annotation size limits. A wrapper
+    # must explicitly forward these lines, rather than only the combined report.
+    for index, probe in enumerate(result['registration_probes'], 1):
+        print('SAFE_REGISTRATION_PAIR '+json.dumps({'repeat_index': index, 'probe': probe}, sort_keys=True))
     print('REGISTRATION_DIAGNOSTIC_REPORT '+json.dumps(result, sort_keys=True))
 
 
