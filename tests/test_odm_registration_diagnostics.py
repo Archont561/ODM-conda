@@ -112,3 +112,16 @@ def test_registration_probe_excludes_masked_pixels_for_all_candidate_shifts():
     assert holdout['test_count'] == sum(spatial_partition(x, y) == 'test' for x, y in points)
     assert holdout['selected_shift_pixels'] == [0, 0]
     assert holdout['test_selected_shift']['max_abs_residual_m'] == 0
+
+
+def test_recorded_holdout_evidence_does_not_invent_truncated_pair():
+    import json
+    from pathlib import Path
+    data = json.loads((Path(__file__).resolve().parents[1] / 'research/odm-spatial-holdout-registration-evidence.json').read_text())
+    assert data['attempted'] == data['completed_reconstructions'] == 4
+    assert data['grid_joint_count'] == 793 and data['incomplete_pair_count'] == 1
+    pairs = data['per_pair_holdout_complete']
+    assert [(p['train_count'], p['test_count']) for p in pairs] == [(278, 238), (271, 232)]
+    assert all(p['selected_shift_pixels'] == [0, 0] for p in pairs)
+    assert all(p['test_selected_shift'] == p['test_zero_shift'] for p in pairs)
+    assert 'truncated' in data['limitation']

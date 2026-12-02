@@ -365,6 +365,10 @@ def main():
     parser.add_argument('--work', type=Path, required=True)
     args = parser.parse_args()
     result = run(args.prefix.resolve(), args.dataset.resolve(), args.work.resolve())
+    # Keep each sanitized pair below hosted annotation size limits. A wrapper
+    # must explicitly forward these lines, rather than only the combined report.
+    for index, probe in enumerate(result['registration_probes'], 1):
+        print('SAFE_REGISTRATION_PAIR '+json.dumps({'repeat_index': index, 'probe': probe}, sort_keys=True))
     print('REGISTRATION_DIAGNOSTIC_REPORT '+json.dumps(result, sort_keys=True))
 
 

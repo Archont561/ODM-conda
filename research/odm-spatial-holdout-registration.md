@@ -30,8 +30,29 @@ coordinates, imagery or raster values need leave the private runner.
 
 ## Validation status
 
-The selection, guard-band assignment, fixed training bias and held-out scoring
-are covered by synthetic unit tests. A hosted reconstruction is needed to obtain
-real repeat-raster results for this method; do not infer such results from the
-prior in-sample investigation. Independent visually identified checkpoints and
-a verified datum and camera-height chain remain necessary for vertical accuracy.
+The selection, guard-band assignment, fixed training bias, sampling and mask
+handling are covered by synthetic unit tests. [Hosted run 46922312934](https://github.com/Archont561/ODM-conda/actions/runs/46922312934)
+replayed 437 package identities without binary or source overlays and completed
+four reconstructions. All four withheld positions had valid pixels in all four;
+793 grid positions were jointly valid across the four runs.
+
+The first two repeat pairs have complete held-out summaries. The training/test
+counts were **278/238** and **271/232**. Training selected zero shift for both,
+so their held-out selected and zero-shift results are identical: median absolute
+residuals were **0.048 and 0.052 m**, 95th percentiles **0.190 and 0.278 m**,
+and maxima **0.319 and 0.544 m**. Neither test set had a residual over 1 m.
+These are differences between repeat reconstructions, not errors against surveyed
+truth. Some larger four-way-grid differences were outside these test samples;
+the holdout therefore does not establish that outliers are absent elsewhere.
+
+The combined GitHub annotation was truncated at 4,096 characters, before the
+third pair's summary. Downloading the raw hosted log failed, and private rasters
+were not retained; the third result is **unknown**, not zero. Exact available
+summaries and replay identities are in [the sanitized evidence](odm-spatial-holdout-registration-evidence.json).
+The fixture now emits each sanitized pair as a separate `SAFE_REGISTRATION_PAIR`
+line; any future hosted wrapper must explicitly forward those lines as individual
+annotations. This mitigation has not yet been validated by another hosted run. The prior crash did not recur in these four runs;
+no native stack was obtained.
+
+Independent visually identified checkpoints and a verified datum and
+camera-height chain remain necessary for vertical accuracy.
