@@ -1,0 +1,45 @@
+{
+  "dataset_revision": "97cd18478ca1885f5713a11bf98d4bf96308b399",
+  "fixture_revision": "a66d3ec",
+  "limits": [
+    "Different withheld targets and controls from the previous three-case trial; not an isolation of why earlier coverage failed.",
+    "Two separately executed nominally identical reconstructions do not establish general repeatability or cause of prior exit 139.",
+    "Source GCP heights and vertical datum are not established surveyed measurements.",
+    "Synthetic co-located camera GPS and 60 m altitude do not establish real camera behavior.",
+    "Grid comparison uses bounded nearest-neighbor samples and different output extents; high differences may include alignment, geometry, resampling, and reconstruction variation.",
+    "No user imagery, research data, models, rasters, or binary artifacts uploaded."
+  ],
+  "replay": {
+    "count": 437,
+    "lock_sha256": "cb8b30fbd6b68a9089ccb6b3f767637b75209625fd0ecfe9c49b952aaf046d74",
+    "no_binary_overlay": true,
+    "no_source_overlay": true,
+    "odm_package": "odm-dense-research-3.6.2-research_cpu_split_b0f4dca_6.conda",
+    "odm_sha256": "9b4bb8fff78fb9a53f46734e20fe98e8a165a21af42d1580641022f7289958e7"
+  },
+  "run": "https://github.com/Archont561/ODM-conda/actions/runs/46886141444",
+  "trial": {
+    "completed": true,
+    "completed_reconstructions": 2,
+    "coverage": [
+      {
+        "masked": 0,
+        "nonfinite": 0,
+        "outside_extent": 0,
+        "valid": 2
+      },
+      {
+        "masked": 0,
+        "nonfinite": 0,
+        "outside_extent": 0,
+        "valid": 2
+      }
+    ],
+    "grid_candidates": 1600,
+    "grid_joint_count": 654,
+    "grid_max_abs_repeat_difference_m": 7.03713846206665,
+    "grid_median_repeat_difference_m": -0.28600001335144043,
+    "heldout_joint_count": 2,
+    "scope": "two independent executions with identical inputs; source elevations not validated, no surveyed checkpoint accuracy or geoid transform"
+  }
+}
