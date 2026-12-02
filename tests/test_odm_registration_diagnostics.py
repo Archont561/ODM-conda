@@ -18,3 +18,18 @@ def test_reject_missing_or_inconsistent_candidate_support():
         select_shift({(0,0): [1,2], (1,0): [1]})
     with pytest.raises(ValueError, match='nonfinite'):
         select_shift({(0,0): [float('nan')]})
+
+
+def test_recorded_registration_evidence_preserves_pairwise_support_and_limits():
+    import json
+    from pathlib import Path
+    data = json.loads((Path(__file__).resolve().parents[1] / 'research/odm-registration-diagnostics-evidence.json').read_text())
+    trial = data['trial']
+    assert trial['attempted'] == trial['completed_reconstructions'] == 4
+    assert trial['failures'] == [] and trial['grid_joint_count'] == 802
+    probes = trial['registration_probes']
+    assert [p['sample_count'] for p in probes] == [792, 765, 768]
+    assert all(p['candidate_count'] == 25 for p in probes)
+    assert [p['best_shift_pixels'] for p in probes] == [[-1, -1], [1, 0], [0, -1]]
+    assert all(p['best_shift']['max_abs_centered_m'] > p['zero_shift']['max_abs_centered_m'] for p in probes)
+    assert any('same per-pair common support' in item for item in data['limitations'])
