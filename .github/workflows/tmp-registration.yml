@@ -1,4 +1,4 @@
-name: Temporary ODM registration diagnostics
+name: Temporary ODM spatial holdout diagnostics
 on:
   push:
     paths:
