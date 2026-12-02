@@ -1,0 +1,30 @@
+name: Temporary ODM fixed-control repetitions
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-fixed-control.yml
+      - scripts/tmp_fixed_control_trial.py
+      - scripts/odm_vertical_reconstruction_fixture.py
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94
+        with:
+          pixi-version: v0.82.0
+          locked: true
+          environments: default agent-tools
+      - name: Rebuild, replay and run synthetic vertical sensitivity test
+        run: |
+          set -o pipefail
+          pixi run python scripts/tmp_fixed_control_trial.py 2>&1 | tee /tmp/odm-vertical-build.log || {
+            echo "::error::Private trial failed; only non-data failure category follows."
+            tail -1 /tmp/odm-vertical-build.log | cut -c1-500
+            exit 1
+          }
