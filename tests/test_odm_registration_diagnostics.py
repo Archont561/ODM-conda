@@ -54,3 +54,61 @@ def test_spatial_holdout_selects_only_on_train_and_freezes_bias():
         heldout_shift(train, {(0, 0): [0]})
     with pytest.raises(ValueError, match='test support'):
         heldout_shift(train, {(0, 0): [0], (1, 0): []})
+
+
+def test_registration_probe_excludes_masked_pixels_for_all_candidate_shifts():
+    from odm_registration_diagnostics import registration_probe, spatial_partition
+
+    class Cell:
+        def __init__(self, value):
+            self.value = value
+
+        def __getitem__(self, index):
+            assert index == (0, 0)
+            return self.value
+
+    class Band:
+        def __init__(self, masked=False, is_mask=False):
+            self.masked = masked
+            self.is_mask = is_mask
+
+        def GetMaskBand(self):
+            return Band(self.masked, True)
+
+        def ReadAsArray(self, x, y, width, height):
+            assert width == height == 1
+            if self.is_mask:
+                return Cell(not (self.masked and (x, y) == (20, 20)))
+            return Cell((x * x + 3 * y * y + x * y) / 100.0)
+
+    class Raster:
+        RasterXSize = RasterYSize = 40
+
+        def __init__(self, masked=False):
+            self.band = Band(masked)
+
+        def GetRasterBand(self, number):
+            assert number == 1
+            return self.band
+
+        def GetGeoTransform(self):
+            return (0, .2, 0, 0, 0, -.2)
+
+    class Gdal:
+        @staticmethod
+        def InvGeoTransform(transform):
+            return (0, 5, 0, 0, 0, -5)
+
+        @staticmethod
+        def ApplyGeoTransform(t, x, y):
+            return t[0] + t[1] * x + t[2] * y, t[3] + t[4] * x + t[5] * y
+
+    report = registration_probe(Raster(), Raster(masked=True), Gdal())
+    points = [(x, y) for y in range(2, 38) for x in range(2, 38)
+              if not (18 <= x <= 22 and 18 <= y <= 22)]
+    assert report['sample_count'] == len(points) == 1271
+    holdout = report['spatial_holdout']
+    assert holdout['train_count'] == sum(spatial_partition(x, y) == 'train' for x, y in points)
+    assert holdout['test_count'] == sum(spatial_partition(x, y) == 'test' for x, y in points)
+    assert holdout['selected_shift_pixels'] == [0, 0]
+    assert holdout['test_selected_shift']['max_abs_residual_m'] == 0
