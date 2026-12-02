@@ -125,3 +125,21 @@ def test_recorded_holdout_evidence_does_not_invent_truncated_pair():
     assert all(p['selected_shift_pixels'] == [0, 0] for p in pairs)
     assert all(p['test_selected_shift'] == p['test_zero_shift'] for p in pairs)
     assert 'truncated' in data['limitation']
+
+
+def test_main_emits_separate_sanitized_pair_lines(monkeypatch, capsys, tmp_path):
+    import json
+    import sys
+    import odm_registration_diagnostics as fixture
+
+    result = {'registration_probes': [{'spatial_holdout': {'test_count': 2}},
+                                      {'spatial_holdout': {'test_count': 3}}]}
+    monkeypatch.setattr(fixture, 'run', lambda prefix, dataset, root: result)
+    monkeypatch.setattr(sys, 'argv', ['fixture', '--prefix', str(tmp_path),
+                                      '--dataset', str(tmp_path), '--work', str(tmp_path)])
+    fixture.main()
+    lines = capsys.readouterr().out.splitlines()
+    pair_lines = [line for line in lines if line.startswith('SAFE_REGISTRATION_PAIR ')]
+    assert [json.loads(line.split(' ', 1)[1])['repeat_index'] for line in pair_lines] == [1, 2]
+    assert all(len(line) < 4096 for line in pair_lines)
+    assert lines[-1].startswith('REGISTRATION_DIAGNOSTIC_REPORT ')
