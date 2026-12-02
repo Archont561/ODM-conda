@@ -1,0 +1,237 @@
+{
+  "dataset_revision": "97cd18478ca1885f5713a11bf98d4bf96308b399",
+  "fixture_revision": "ddc1eab",
+  "limitations": [
+    "Synthetic controls and camera positions are not independent surveyed elevations or datum validation.",
+    "Shifts are selected and evaluated on the same per-pair common support; this is not independent registration validation.",
+    "Nearest-neighbor sampled differences combine reconstruction, resampling and registration effects.",
+    "The earlier outlier was from an unretained raster and cannot be identified here.",
+    "Signal tracing is not a native stack; prior exit 139 did not recur.",
+    "No private raster, imagery, raw trace or binary was uploaded."
+  ],
+  "replay": {
+    "count": 437,
+    "lock_sha256": "d6404a73f01ba495a0ae2680c2f7431a64cfb9d4020ee7dcba6431fc1214eb2b",
+    "no_binary_overlay": true,
+    "no_source_overlay": true,
+    "odm_package": "odm-dense-research-3.6.2-research_cpu_split_b0f4dca_6.conda",
+    "odm_sha256": "878e79f4a0380d34fb6f54db48400a179cdc2c85a67833d80c03dadcf98ffdf7"
+  },
+  "run": "https://github.com/Archont561/ODM-conda/actions/runs/46911688823",
+  "trial": {
+    "attempted": 4,
+    "byte_identical_image_inputs": true,
+    "completed_reconstructions": 4,
+    "controls": 4,
+    "coverage": [
+      {
+        "masked": 0,
+        "nonfinite": 0,
+        "outside_extent": 0,
+        "valid": 4
+      },
+      {
+        "masked": 0,
+        "nonfinite": 0,
+        "outside_extent": 0,
+        "valid": 4
+      },
+      {
+        "masked": 0,
+        "nonfinite": 0,
+        "outside_extent": 0,
+        "valid": 4
+      },
+      {
+        "masked": 0,
+        "nonfinite": 0,
+        "outside_extent": 0,
+        "valid": 4
+      }
+    ],
+    "failures": [],
+    "grid_candidates": 1600,
+    "grid_joint_count": 802,
+    "grid_max_abs_pooled_difference_m": 3.388003349304199,
+    "grid_median_pooled_difference_m": 0.019999980926513672,
+    "grid_pooled_difference_count": 2406,
+    "heldout": 4,
+    "heldout_joint_by_category": {
+      "center": 2,
+      "edge": 2
+    },
+    "per_case_valid_by_category": [
+      {
+        "center": 2,
+        "edge": 2
+      },
+      {
+        "center": 2,
+        "edge": 2
+      },
+      {
+        "center": 2,
+        "edge": 2
+      },
+      {
+        "center": 2,
+        "edge": 2
+      }
+    ],
+    "per_run_grid_differences": [
+      {
+        "count": 802,
+        "max_abs_m": 2.3204822540283203,
+        "max_sample_baseline_relief_3x3_m": 0.007391929626464844,
+        "median_m": 0.03333091735839844,
+        "over_1m_count": 26,
+        "over_1m_near_mask_edge_count": 0,
+        "p95_abs_m": 0.6477832794189453
+      },
+      {
+        "count": 802,
+        "max_abs_m": 2.569033622741699,
+        "max_sample_baseline_relief_3x3_m": 0.18266773223876953,
+        "median_m": 0.00599980354309082,
+        "over_1m_count": 41,
+        "over_1m_near_mask_edge_count": 0,
+        "p95_abs_m": 1.04388427734375
+      },
+      {
+        "count": 802,
+        "max_abs_m": 3.388003349304199,
+        "max_sample_baseline_relief_3x3_m": 0.007391929626464844,
+        "median_m": 0.021500200033187866,
+        "over_1m_count": 47,
+        "over_1m_near_mask_edge_count": 0,
+        "p95_abs_m": 1.3673171997070312
+      }
+    ],
+    "pixel_transform_terms": [
+      [
+        0.20000000000013943,
+        0.0,
+        0.0,
+        -0.19999999999952725
+      ],
+      [
+        0.2,
+        0.0,
+        0.0,
+        -0.19999999999951493
+      ],
+      [
+        0.19999999999985263,
+        0.0,
+        0.0,
+        -0.1999999999980698
+      ],
+      [
+        0.19999999999989154,
+        0.0,
+        0.0,
+        -0.19999999999903986
+      ]
+    ],
+    "registration_probes": [
+      {
+        "best_shift": {
+          "max_abs_centered_m": 2.38379168510437,
+          "median_abs_centered_m": 0.05500006675720215,
+          "median_bias_m": 0.10800004005432129,
+          "p95_abs_centered_m": 0.6335923671722412
+        },
+        "best_shift_pixels": [
+          -1,
+          -1
+        ],
+        "candidate_count": 25,
+        "sample_count": 792,
+        "zero_shift": {
+          "max_abs_centered_m": 2.287151336669922,
+          "median_abs_centered_m": 0.06049990653991699,
+          "median_bias_m": 0.03333091735839844,
+          "p95_abs_centered_m": 0.5724849700927734
+        },
+        "zero_shift_max_sample_neighborhood": {
+          "baseline": {
+            "missing": 0,
+            "range_m": 0.2812337875366211,
+            "valid": 49
+          },
+          "repeat": {
+            "missing": 1,
+            "range_m": 0.9332246780395508,
+            "valid": 48
+          }
+        }
+      },
+      {
+        "best_shift": {
+          "max_abs_centered_m": 2.695849299430847,
+          "median_abs_centered_m": 0.04400002956390381,
+          "median_bias_m": -0.07099997997283936,
+          "p95_abs_centered_m": 1.3016427755355835
+        },
+        "best_shift_pixels": [
+          1,
+          0
+        ],
+        "candidate_count": 25,
+        "sample_count": 765,
+        "zero_shift": {
+          "max_abs_centered_m": 2.560033679008484,
+          "median_abs_centered_m": 0.04599994421005249,
+          "median_bias_m": 0.008999943733215332,
+          "p95_abs_centered_m": 1.272490382194519
+        },
+        "zero_shift_max_sample_neighborhood": {
+          "baseline": {
+            "missing": 0,
+            "range_m": 0.5251998901367188,
+            "valid": 49
+          },
+          "repeat": {
+            "missing": 0,
+            "range_m": 0.8222732543945312,
+            "valid": 49
+          }
+        }
+      },
+      {
+        "best_shift": {
+          "max_abs_centered_m": 3.386056065559387,
+          "median_abs_centered_m": 0.05900008603930473,
+          "median_bias_m": 0.011999964714050293,
+          "p95_abs_centered_m": 1.0820399522781372
+        },
+        "best_shift_pixels": [
+          0,
+          -1
+        ],
+        "candidate_count": 25,
+        "sample_count": 768,
+        "zero_shift": {
+          "max_abs_centered_m": 3.3650033473968506,
+          "median_abs_centered_m": 0.07300003711134195,
+          "median_bias_m": 0.023000001907348633,
+          "p95_abs_centered_m": 1.104882001876831
+        },
+        "zero_shift_max_sample_neighborhood": {
+          "baseline": {
+            "missing": 0,
+            "range_m": 0.2812337875366211,
+            "valid": 49
+          },
+          "repeat": {
+            "missing": 0,
+            "range_m": 0.5132541656494141,
+            "valid": 49
+          }
+        }
+      }
+    ],
+    "scope": "separate executions; synthetic camera GPS, four fixed controls, four withheld coverage probes; no measured elevations or datum validation",
+    "signal_tracing_enabled": true
+  }
+}

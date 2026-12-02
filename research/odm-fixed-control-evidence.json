@@ -1,0 +1,85 @@
+{
+  "dataset_revision": "97cd18478ca1885f5713a11bf98d4bf96308b399",
+  "fixture_revision": "5d5330b",
+  "limitations": [
+    "The prior exit 139 did not recur; its cause is unknown and no crash stack was obtained.",
+    "Four executions are not a statistically representative sample and pooled raster differences are correlated.",
+    "Edge/center are two preselected points each, not a randomized geometric coverage experiment.",
+    "Source GCP heights are zero-valued but not established as surveyed elevations.",
+    "Valid DSM pixels do not prove target reconstruction or survey accuracy.",
+    "Synthetic co-located camera positions and altitude tags are not real telemetry.",
+    "No vertical datum transformation, full 3D product, or accuracy validation was exercised.",
+    "No research data, image, raster, model, or binary artifact was uploaded."
+  ],
+  "replay": {
+    "count": 437,
+    "lock_sha256": "648a53f16322c7bdb8e9d812f3feb54497e2da9d45e860686e5667e366a2c71e",
+    "no_binary_overlay": true,
+    "no_source_overlay": true,
+    "odm_package": "odm-dense-research-3.6.2-research_cpu_split_b0f4dca_6.conda",
+    "odm_sha256": "759ee79581b19a61203b644ed1b0687f0d1f0acb5a56c7795dc0f5a3e81015ef"
+  },
+  "run": "https://github.com/Archont561/ODM-conda/actions/runs/46893039012",
+  "trial": {
+    "attempted": 4,
+    "byte_identical_image_inputs": true,
+    "completed_reconstructions": 4,
+    "controls": 4,
+    "coverage": [
+      {
+        "masked": 0,
+        "nonfinite": 0,
+        "outside_extent": 0,
+        "valid": 4
+      },
+      {
+        "masked": 0,
+        "nonfinite": 0,
+        "outside_extent": 0,
+        "valid": 4
+      },
+      {
+        "masked": 0,
+        "nonfinite": 0,
+        "outside_extent": 0,
+        "valid": 4
+      },
+      {
+        "masked": 0,
+        "nonfinite": 0,
+        "outside_extent": 0,
+        "valid": 4
+      }
+    ],
+    "failures": [],
+    "grid_candidates": 1600,
+    "grid_joint_count": 726,
+    "grid_max_abs_pooled_difference_m": 5.532456874847412,
+    "grid_median_pooled_difference_m": -0.01399996504187584,
+    "grid_pooled_difference_count": 2178,
+    "heldout": 4,
+    "heldout_joint_by_category": {
+      "center": 2,
+      "edge": 2
+    },
+    "per_case_valid_by_category": [
+      {
+        "center": 2,
+        "edge": 2
+      },
+      {
+        "center": 2,
+        "edge": 2
+      },
+      {
+        "center": 2,
+        "edge": 2
+      },
+      {
+        "center": 2,
+        "edge": 2
+      }
+    ],
+    "scope": "separate executions; synthetic camera GPS, four fixed controls, four withheld coverage probes; no measured elevations or datum validation"
+  }
+}
