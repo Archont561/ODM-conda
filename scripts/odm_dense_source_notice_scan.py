@@ -6,10 +6,11 @@ import argparse
 import json
 import re
 import tarfile
+import tempfile
 from collections import Counter
 from pathlib import Path, PurePosixPath
 
-from common import fail_cli
+from common import ScaffoldError, fail_cli, sha256
 from tetraflow_source_receipt import ARCHIVES, inspect_archive
 
 PATTERNS = {
@@ -30,8 +31,28 @@ HEADER_BYTES = 8192
 
 
 def scan(path: Path, archive_name: str) -> dict:
+    """Scan a private, verified snapshot rather than reopening the caller's path."""
     expected, root = ARCHIVES[archive_name]
-    inventory = inspect_archive(path, expected, root)
+    if path.is_symlink() or not path.is_file():
+        raise ScaffoldError('Missing or unsafe source archive')
+    with tempfile.TemporaryDirectory(prefix='odm-notice-scan-') as temporary:
+        snapshot = Path(temporary) / 'archive.tar.gz'
+        with path.open('rb') as source, snapshot.open('xb') as target:
+            # Bounded copy avoids filling temporary storage with an arbitrary input.
+            total = 0
+            while block := source.read(1024 * 1024):
+                total += len(block)
+                if total > 1024 * 1024 * 1024:
+                    raise ScaffoldError('Source archive exceeds size limit')
+                target.write(block)
+        inventory = inspect_archive(snapshot, expected, root)
+        result = scan_snapshot(snapshot, root, expected, inventory)
+        if snapshot.is_symlink() or not snapshot.is_file() or sha256(snapshot) != expected:
+            raise ScaffoldError('Source snapshot changed during scan')
+        return result
+
+
+def scan_snapshot(path: Path, root: str, expected: str, inventory: dict) -> dict:
     categories = Counter()
     flagged = {}
     files_scanned = 0
