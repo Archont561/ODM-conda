@@ -27,3 +27,18 @@ def test_refuses_missing_or_symlinked_source(tmp_path, monkeypatch):
     monkeypatch.setattr(compare, 'verify_scoped_assets', lambda p: None)
     with pytest.raises(ScaffoldError, match='Missing source'):
         compare.compare_payload({}, tmp_path)
+
+
+def test_recorded_source_review_preserves_native_and_legal_limits():
+    import json
+    from common import ROOT
+    data = json.loads((ROOT/'research/odm-opensfm-openmvs-source-review-evidence.json').read_text())
+    assert data['conclusion'] == 'success'
+    opensfm = data['opensfm_comparison']
+    comparison = opensfm['comparison']
+    assert comparison['matched_count'] == 102 and comparison['native_extension_count'] == 8
+    assert comparison['source_missing'] == comparison['source_different'] == []
+    assert opensfm['package_sha256'] == data['opensfm_audit']['package_sha256']
+    assert data['openmvs_audit']['research_audit'] == data['opensfm_audit']['research_audit'] == 'passed'
+    assert 'not full source correspondence or rights' in data['opensfm_audit']['scope']
+    assert any('owner approval remain unresolved' in item for item in data['limitations'])
