@@ -1,0 +1,131 @@
+{
+  "artifact_id": 16634269447,
+  "conclusion": "success",
+  "fixture_revision": "13834e3",
+  "limitations": [
+    "Fresh builds used newly solved, unretained build and host dependencies, not the original build lock.",
+    "Matching declared runtime specs does not prove identical resolved build, host or runtime environments.",
+    "Equal .text section hashes do not prove matching other ELF sections, behavior, source rights or package equivalence.",
+    "Differing bytes do not establish which inputs caused changes or imply malfunction.",
+    "These are research packages, not corresponding-source proof or release approval."
+  ],
+  "results": {
+    "openmvs": {
+      "build": "research_cpucompat_873e7db_3",
+      "kind": "openmvs",
+      "name": "openmvs-dense-research",
+      "native_comparison": {
+        "file_count": 2,
+        "files": [
+          {
+            "identical": false,
+            "original_sha256": "b9c487cd73a63670db7e6086b5f328fbe232dc209c11f69df7bf5ab19d9d6218",
+            "original_text_sha256": "e76d355894807e342f9a0488fa6824913961f99c3b772436c4cdc0e3a72e8637",
+            "path": "bin/DensifyPointCloud",
+            "rebuilt_sha256": "cb0b6ab616cba9f4c0df5ef84488b6b9c02eb896efc77e48307acf48a1832f9b",
+            "rebuilt_text_sha256": "e76d355894807e342f9a0488fa6824913961f99c3b772436c4cdc0e3a72e8637"
+          },
+          {
+            "identical": false,
+            "original_sha256": "e8fed086d8704c623fac0f570778e9eeee8ed7e538ce190c67497787af3b3eb4",
+            "original_text_sha256": "bb42d0099629c3936234aca9cade32dcc3a14958351a894642d1ac3217e13ed8",
+            "path": "bin/ReconstructMesh",
+            "rebuilt_sha256": "97cc2b91cb2d34efc50660c4cc7705a70239ebd5faccd72fbd9de005a32818f7",
+            "rebuilt_text_sha256": "bb42d0099629c3936234aca9cade32dcc3a14958351a894642d1ac3217e13ed8"
+          }
+        ],
+        "identical_count": 0,
+        "identical_text_section_count": 2
+      },
+      "original_package_sha256": "dd559fa89e7712fb133ed1cee89a67fde431dec7d63722c2d3721dd050ea7c4e",
+      "rebuilt_package_sha256": "92738ddb90a53053e6169656c8782bbcebb721b126bd15725198fd50dc17876c",
+      "runtime_dependency_specs_equal": true,
+      "scope": "Fresh research rebuild with new solver state; runtime specs are not a build/host lock. Byte equality is not source or rights clearance.",
+      "source_candidate_sha256": null,
+      "version": "0.0.0.dev20260827"
+    },
+    "opensfm": {
+      "build": "research_opencv413_873e7db_0",
+      "kind": "opensfm",
+      "name": "opensfm-scoped-odm",
+      "native_comparison": {
+        "file_count": 8,
+        "files": [
+          {
+            "identical": false,
+            "original_sha256": "cf73a88a1d3c613ad5ac56e4256df89d2da256b83e8fcc9d2e56dc47ae5931cb",
+            "original_text_sha256": "bc6b694bea8c3d4256b443a10a1e17d4dda0d09d4914e4a247798b5e0aee1470",
+            "path": "lib/python3.12/site-packages/opensfm/pybundle.cpython-312-x86_64-linux-gnu.so",
+            "rebuilt_sha256": "a61a445e95e596eae76260aae9d0e0ec89b5327de9aa9344f8e8009bbe10b10a",
+            "rebuilt_text_sha256": "bc6b694bea8c3d4256b443a10a1e17d4dda0d09d4914e4a247798b5e0aee1470"
+          },
+          {
+            "identical": false,
+            "original_sha256": "936e2ca82a84f6a0584469540d61f84a031068e51fdf54e216501c73b6a8e45d",
+            "original_text_sha256": "79bb866070da5b391a9623945caff5583151d01645e0e52eb629a73cab5c5004",
+            "path": "lib/python3.12/site-packages/opensfm/pydense.cpython-312-x86_64-linux-gnu.so",
+            "rebuilt_sha256": "539fa65dd34d0314c57e7de3bf7c575307cde3c80c23c029f936026c0104c102",
+            "rebuilt_text_sha256": "79bb866070da5b391a9623945caff5583151d01645e0e52eb629a73cab5c5004"
+          },
+          {
+            "identical": false,
+            "original_sha256": "f52282c8bd0e05101c37e609c10859a3c41b1374c5b628022ed2e003b2c1b6a1",
+            "original_text_sha256": "2caca2ad19e487ab8caec8fbfa455f7393de27d570091f749e500946eea4c722",
+            "path": "lib/python3.12/site-packages/opensfm/pyfeatures.cpython-312-x86_64-linux-gnu.so",
+            "rebuilt_sha256": "df3fceb359a364321b5dda39e776e97936dd712047cdbe2230d32023c028a630",
+            "rebuilt_text_sha256": "be68292c6b77ba969cdd53bd19be4100c8f9cfb6f8cd41e25b5e3c3a2bff763d"
+          },
+          {
+            "identical": false,
+            "original_sha256": "856d5a55a648b1a953c06ad2e2d8e5c5fb0657c29a66b52daaa0011d5a53de60",
+            "original_text_sha256": "fdf0ff27de05291840c8306b01fd79b21e47c5c045abbfc73abb3f5d18b4bf9f",
+            "path": "lib/python3.12/site-packages/opensfm/pygeo.cpython-312-x86_64-linux-gnu.so",
+            "rebuilt_sha256": "60d9ace2c8b31d42582eefa4a07620ede9f388d438e6f51232625931c9326077",
+            "rebuilt_text_sha256": "fdf0ff27de05291840c8306b01fd79b21e47c5c045abbfc73abb3f5d18b4bf9f"
+          },
+          {
+            "identical": false,
+            "original_sha256": "b6cf6871ea7316c21d49fbb5531be2231b95101063255e15bb146bd3ece5eda1",
+            "original_text_sha256": "2e15dd1746f25f2932916ac77a05fb482ec14775d9d2afc48babc497e3fe82db",
+            "path": "lib/python3.12/site-packages/opensfm/pygeometry.cpython-312-x86_64-linux-gnu.so",
+            "rebuilt_sha256": "52b0b54188066d23a06912eb19a16f6a4ea6f52ab63dc0fc8f56f71e18200d3f",
+            "rebuilt_text_sha256": "2e15dd1746f25f2932916ac77a05fb482ec14775d9d2afc48babc497e3fe82db"
+          },
+          {
+            "identical": false,
+            "original_sha256": "28494690c42d30bc00bab4ebaa89e7ee8f1ac17ac7c984b5865f2b1c930e552d",
+            "original_text_sha256": "0b22139d6f5bd07ce5a31b03a5f6b9771b2600d50447a121067a09c6f6d37141",
+            "path": "lib/python3.12/site-packages/opensfm/pymap.cpython-312-x86_64-linux-gnu.so",
+            "rebuilt_sha256": "8096619d4c49f9c22ea95c5bec3d351725d6241814778269f9b53a8f6a5710f6",
+            "rebuilt_text_sha256": "0b22139d6f5bd07ce5a31b03a5f6b9771b2600d50447a121067a09c6f6d37141"
+          },
+          {
+            "identical": false,
+            "original_sha256": "421b2b526bde66ee9100d528bf0c5d88f9acc8205bc8ad091d74ce9491f0e595",
+            "original_text_sha256": "b9f3d2884be473a6ebd21224aaab23408231c43214b51ff98d11f6c85a6e8a6c",
+            "path": "lib/python3.12/site-packages/opensfm/pyrobust.cpython-312-x86_64-linux-gnu.so",
+            "rebuilt_sha256": "78ec7256bb1fba28ee2a91695696a79ab777fd475ac5e7761b45084cc5e5e42b",
+            "rebuilt_text_sha256": "b9f3d2884be473a6ebd21224aaab23408231c43214b51ff98d11f6c85a6e8a6c"
+          },
+          {
+            "identical": false,
+            "original_sha256": "ad51490839c990cec2682238d0e084a9657484b1d1e4b4271817e39b02a6aea3",
+            "original_text_sha256": "6e6546db6c990c0bd2d54e88ca76d012b15c23dd262d706b767a4e15f38e376e",
+            "path": "lib/python3.12/site-packages/opensfm/pysfm.cpython-312-x86_64-linux-gnu.so",
+            "rebuilt_sha256": "1a419a0cc53174b0db2bba49c58d51952e8d87dff467c21e25dc3354c3b3efd5",
+            "rebuilt_text_sha256": "6e6546db6c990c0bd2d54e88ca76d012b15c23dd262d706b767a4e15f38e376e"
+          }
+        ],
+        "identical_count": 0,
+        "identical_text_section_count": 7
+      },
+      "original_package_sha256": "c4832a6d3a108add017b8915225574ad14890fd771e3d92d6abe28e2d25cdb6e",
+      "rebuilt_package_sha256": "7e3848cff730ecb64544fab0dd3c5ac625f578f648985aa652b15346ace555da",
+      "runtime_dependency_specs_equal": true,
+      "scope": "Fresh research rebuild with new solver state; runtime specs are not a build/host lock. Byte equality is not source or rights clearance.",
+      "source_candidate_sha256": "3f36288338532cee3bf5797b3031868b06b0a29eeb1adbd44905f1f3bf2f2fef",
+      "version": "0.5.2"
+    }
+  },
+  "run": "https://github.com/Archont561/ODM-conda/actions/runs/49024262510"
+}

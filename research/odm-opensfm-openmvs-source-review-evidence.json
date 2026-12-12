@@ -1,0 +1,46 @@
+{
+  "artifact_id": 16634269447,
+  "conclusion": "success",
+  "fixture_revision": "dee99b2",
+  "limitations": [
+    "Byte comparisons cover installed OpenSfM subtree only, not upstream-only files, native binary correspondence or build reproducibility.",
+    "The bounded OpenSfM research audit checks selected assets, vmem files/notices, allowed payload and RPATH, not the full source closure or rights.",
+    "The bounded OpenMVS research audit checks selected notices, payload and RPATH; it does not establish source correspondence or rights.",
+    "Source, license and asset rights, corresponding-source completeness, all dependencies and owner approval remain unresolved."
+  ],
+  "openmvs_audit": {
+    "package_sha256": "dd559fa89e7712fb133ed1cee89a67fde431dec7d63722c2d3721dd050ea7c4e",
+    "research_audit": "passed",
+    "scope": "selected metadata notices, payload and RPATH only; not source correspondence or rights"
+  },
+  "opensfm_audit": {
+    "package_sha256": "c4832a6d3a108add017b8915225574ad14890fd771e3d92d6abe28e2d25cdb6e",
+    "research_audit": "passed",
+    "scope": "scoped payload, selected vmem files/notices, assets and RPATH only; not full source correspondence or rights"
+  },
+  "opensfm_comparison": {
+    "comparison": {
+      "known_modified_or_generated": [
+        "dataset.py",
+        "scoped_runtime_guard.py"
+      ],
+      "matched_count": 102,
+      "native_extension_count": 8,
+      "scope": "Installed OpenSfM subtree only; compiled native extensions and upstream-only files are not compared.",
+      "source_different": [],
+      "source_missing": []
+    },
+    "limitations": [
+      "Not proof of compiled binary/source equivalence or reproducible build.",
+      "Not a legal conclusion, source offer, asset-rights review or release approval.",
+      "Only installed OpenSfM subtree is compared; vmem, dependencies, patches and build closure need separate review."
+    ],
+    "manifest_sha256": "b1beb65ddababc4106e6a3170b188b5308cd7dccfd68aff18eb57e74fa181d44",
+    "original_archive_sha256": "2bd9ec9ed20c5b426ff2808734e0a8849e2375038e378105f97128e48d704f8e",
+    "package_build": "research_opencv413_873e7db_0",
+    "package_name": "opensfm-scoped-odm",
+    "package_sha256": "c4832a6d3a108add017b8915225574ad14890fd771e3d92d6abe28e2d25cdb6e",
+    "package_version": "0.5.2"
+  },
+  "run": "https://github.com/Archont561/ODM-conda/actions/runs/49022957520"
+}

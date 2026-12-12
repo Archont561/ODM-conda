@@ -1,0 +1,189 @@
+{
+  "artifact_id": 16634269447,
+  "fixture_revision": "499b12e",
+  "limitations": [
+    "Metadata and path counts are not a license conclusion or corresponding-source review.",
+    "Counts cover only info/licenses, share/licenses and dist-info/licenses paths; zero does not mean no notices exist elsewhere.",
+    "Only 17 local package archives were examined; the other resolved dependencies and build closure were not reviewed.",
+    "Upstream and staged source, transitive packages, provenance, notices, publication rights and owner decisions remain open."
+  ],
+  "packages": [
+    {
+      "build": "research_873e7db_1",
+      "declared_license": "GPL-3.0-or-later AND GPL-2.0-or-later AND BSD-3-Clause AND MIT",
+      "installed_dist_info_license_file_count": 0,
+      "installed_share_license_file_count": 8,
+      "metadata_license_file_count": 8,
+      "name": "dem2mesh",
+      "sha256": "1ead21021a484b249a2291b7eeea0335ec43ade6bb4a5b552a63d5bb423bfd3e",
+      "version": "0.0.0.dev20231207"
+    },
+    {
+      "build": "research_873e7db_2",
+      "declared_license": "GPL-3.0-only AND BSD-3-Clause AND MIT",
+      "installed_dist_info_license_file_count": 0,
+      "installed_share_license_file_count": 3,
+      "metadata_license_file_count": 3,
+      "name": "dem2points",
+      "sha256": "c01c1ecbf2ebd8e440eb3ace59842a287c2f0d3dd88c473eb4653e705294417a",
+      "version": "0.0.0.dev20220721"
+    },
+    {
+      "build": "research_873e7db_2",
+      "declared_license": "AGPL-3.0-only AND MIT",
+      "installed_dist_info_license_file_count": 0,
+      "installed_share_license_file_count": 4,
+      "metadata_license_file_count": 4,
+      "name": "fastrasterfilter",
+      "sha256": "7b5c8308dd5ade365ac8e7ded8bd985f7e5f37a3c03a378e1342a2f3ef2108d6",
+      "version": "1.0"
+    },
+    {
+      "build": "research_873e7db_1",
+      "declared_license": "GPL-3.0-only AND BSD-2-Clause AND MIT",
+      "installed_dist_info_license_file_count": 0,
+      "installed_share_license_file_count": 5,
+      "metadata_license_file_count": 5,
+      "name": "fpcfilter",
+      "sha256": "c62b1766734c838f2f1085c3df8abe8ad797dada30e34197bcc8ad988e68c150",
+      "version": "0.2"
+    },
+    {
+      "build": "research_873e7db_2",
+      "declared_license": "BSD-3-Clause AND BSD-2-Clause AND Zlib AND MPL-2.0 AND LicenseRef-COLAMD AND LicenseRef-SuperLU AND MIT",
+      "installed_dist_info_license_file_count": 0,
+      "installed_share_license_file_count": 21,
+      "metadata_license_file_count": 21,
+      "name": "mvs-texturing-odm",
+      "sha256": "77e1932352abce4848b37320960ec2fa0e004cfceb043b5efee67e64f19ce699",
+      "version": "0.0.0.dev20250818"
+    },
+    {
+      "build": "research_cpu_split_b0f4dca_6",
+      "declared_license": "LicenseRef-Unreviewed",
+      "installed_dist_info_license_file_count": 0,
+      "installed_share_license_file_count": 0,
+      "metadata_license_file_count": 0,
+      "name": "odm-dense-research",
+      "sha256": "72ec8e7b669d5d0c645aaaf598a98a17fceeb13358eeddefb9e9f92e0fdf5baf",
+      "version": "3.6.2"
+    },
+    {
+      "build": "candidate_opencv413_873e7db_3",
+      "declared_license": "AGPL-3.0-only AND MIT",
+      "installed_dist_info_license_file_count": 0,
+      "installed_share_license_file_count": 2,
+      "metadata_license_file_count": 2,
+      "name": "odm-orthophoto",
+      "sha256": "af7b0f8e141a16e028b73f2befe5bfc6ab9408a8b426c0d13375ff8fe37aa608",
+      "version": "0.0.0.dev20250225"
+    },
+    {
+      "build": "research_b0f4dca_1",
+      "declared_license": "LicenseRef-Unreviewed",
+      "installed_dist_info_license_file_count": 1,
+      "installed_share_license_file_count": 0,
+      "metadata_license_file_count": 0,
+      "name": "odm-research-codem",
+      "sha256": "93a86170b096ac11d33fb437b08ec4bc48c667615f833c50a76a3425b888b319",
+      "version": "0.26.1"
+    },
+    {
+      "build": "research_vendor_scope_873e7db_3",
+      "declared_license": "LicenseRef-Unreviewed",
+      "installed_dist_info_license_file_count": 1,
+      "installed_share_license_file_count": 0,
+      "metadata_license_file_count": 0,
+      "name": "odm-research-pillow-jxl-plugin",
+      "sha256": "07e0b3f66ddce51639f6c64fe7895b503a676b6aa31327cfc92e851337666993",
+      "version": "1.3.4"
+    },
+    {
+      "build": "research_b0f4dca_1",
+      "declared_license": "LicenseRef-Unreviewed",
+      "installed_dist_info_license_file_count": 1,
+      "installed_share_license_file_count": 0,
+      "metadata_license_file_count": 0,
+      "name": "odm-research-pygltflib",
+      "sha256": "5e16f024d8a6ceccc60577e2368f1e2c53fcf85d94ff9d837e331c3c6d54b551",
+      "version": "1.16.5"
+    },
+    {
+      "build": "research_b0f4dca_1",
+      "declared_license": "LicenseRef-Unreviewed",
+      "installed_dist_info_license_file_count": 1,
+      "installed_share_license_file_count": 0,
+      "metadata_license_file_count": 0,
+      "name": "odm-research-pyodm",
+      "sha256": "b954fcb7404125ab14d814a112be69a3f27f2f0e43a50595f058fdd0c0c0dc3d",
+      "version": "1.5.12"
+    },
+    {
+      "build": "research_b0f4dca_1",
+      "declared_license": "LicenseRef-Unreviewed",
+      "installed_dist_info_license_file_count": 1,
+      "installed_share_license_file_count": 0,
+      "metadata_license_file_count": 0,
+      "name": "odm-research-pysolar",
+      "sha256": "3491667d6a5c5d0944080f3cad4ed4e6aae69a7c6b294b1b618d76ed43633ad4",
+      "version": "0.13"
+    },
+    {
+      "build": "research_cpucompat_873e7db_3",
+      "declared_license": "LicenseRef-Unreviewed",
+      "installed_dist_info_license_file_count": 0,
+      "installed_share_license_file_count": 0,
+      "metadata_license_file_count": 5,
+      "name": "openmvs-dense-research",
+      "sha256": "dd559fa89e7712fb133ed1cee89a67fde431dec7d63722c2d3721dd050ea7c4e",
+      "version": "0.0.0.dev20260827"
+    },
+    {
+      "build": "research_873e7db_1",
+      "declared_license": "LicenseRef-Unreviewed",
+      "installed_dist_info_license_file_count": 0,
+      "installed_share_license_file_count": 0,
+      "metadata_license_file_count": 5,
+      "name": "openpointclass-research",
+      "sha256": "a880c3e24e8a300722f2c619da49297a10c129336db15d0ca24d8d1feed4a6ad",
+      "version": "0.0.0.dev20250823"
+    },
+    {
+      "build": "research_opencv413_873e7db_0",
+      "declared_license": "LicenseRef-Unreviewed",
+      "installed_dist_info_license_file_count": 0,
+      "installed_share_license_file_count": 8,
+      "metadata_license_file_count": 0,
+      "name": "opensfm-scoped-odm",
+      "sha256": "c4832a6d3a108add017b8915225574ad14890fd771e3d92d6abe28e2d25cdb6e",
+      "version": "0.5.2"
+    },
+    {
+      "build": "research_873e7db_3",
+      "declared_license": "MIT AND BSD-3-Clause AND Libpng AND Zlib",
+      "installed_dist_info_license_file_count": 0,
+      "installed_share_license_file_count": 16,
+      "metadata_license_file_count": 16,
+      "name": "poissonrecon-odm",
+      "sha256": "20242060fb17b08410cae40ecf14b6cf84090cc95c5d52e462295af5ce4c4846",
+      "version": "13.8"
+    },
+    {
+      "build": "research_873e7db_1",
+      "declared_license": "AGPL-3.0-only AND MIT",
+      "installed_dist_info_license_file_count": 0,
+      "installed_share_license_file_count": 3,
+      "metadata_license_file_count": 3,
+      "name": "renderdem",
+      "sha256": "a85f6ca8b9ff9eed93e9bf4ef7ae557a41f6111d09f998bfd5ea84cf5a77966f",
+      "version": "1.0"
+    }
+  ],
+  "run": "https://github.com/Archont561/ODM-conda/actions/runs/49022239522",
+  "summary": {
+    "inventory_count": 443,
+    "local_package_count": 17,
+    "manifest_sha256": "b1beb65ddababc4106e6a3170b188b5308cd7dccfd68aff18eb57e74fa181d44",
+    "scope": "Research binary metadata only; not source correspondence, license completeness, transitive review or publication approval."
+  }
+}
