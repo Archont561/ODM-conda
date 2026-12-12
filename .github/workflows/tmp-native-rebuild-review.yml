@@ -30,4 +30,6 @@ jobs:
             exit 1
           fi
       - name: Inspect embedded build metadata
-        run: pixi run python scripts/tmp_native_capture_inspect.py "$RUNNER_TEMP/research-bundle"
+        run: pixi run python scripts/tmp_native_capture_inspect.py "$RUNNER_TEMP/research-bundle" 0
+      - name: Inspect remaining metadata
+        run: pixi run python scripts/tmp_native_capture_inspect.py "$RUNNER_TEMP/research-bundle" 8

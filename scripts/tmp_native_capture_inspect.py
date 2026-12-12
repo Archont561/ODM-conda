@@ -29,5 +29,6 @@ encoded=base64.b64encode(zlib.compress(payload,9)).decode()
 chunks=[encoded[i:i+2800] for i in range(0,len(encoded),2800)]
 if len(chunks)>45: raise ScaffoldError('Too many output annotations')
 print('::notice::CAPTURE_MANIFEST '+json.dumps({'sha256':hashlib.sha256(payload).hexdigest(),'chunks':len(chunks)},separators=(',',':')),flush=True)
-for index, chunk in enumerate(chunks):
-    print(f'::notice::CAPTURE_CHUNK {index} {chunk}',flush=True)
+start = int(sys.argv[2])
+for index in range(start, min(start + 8, len(chunks))):
+    print(f'::notice::CAPTURE_CHUNK {index} {chunks[index]}',flush=True)
