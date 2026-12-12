@@ -14,3 +14,6 @@ for name in ('opensfm-scoped-odm', 'openmvs-dense-research'):
     info, _ = read_package(packages[0])
     names = sorted(k for k in info if k.startswith('info/recipe/'))
     print('::notice::CAPTURE_INSPECTION '+json.dumps({'name': name, 'recipe_files': names, 'has_repodata_record': 'info/repodata_record.json' in info, 'has_about': 'info/about.json' in info}, separators=(',', ':')), flush=True)
+    import yaml
+    rendered = yaml.safe_load(info['info/recipe/rendered_recipe.yaml'])
+    print('::notice::CAPTURE_KEYS '+json.dumps({'name': name, 'root_keys': sorted(rendered), 'finalized_dependencies_keys': sorted((rendered.get('finalized_dependencies') or {})), 'build_configuration_keys': sorted((rendered.get('build_configuration') or {}))}, separators=(',', ':')), flush=True)
