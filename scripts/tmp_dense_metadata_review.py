@@ -11,3 +11,5 @@ for start in range(0, len(result['packages']), 5):
     if len(batch) > 3500:
         raise ValueError('Metadata annotation exceeds safe size')
     print('::notice::DENSE_METADATA_BATCH '+batch,flush=True)
+
+# Include Python distribution-license path counts in the metadata report.
