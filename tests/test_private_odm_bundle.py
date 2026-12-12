@@ -433,3 +433,16 @@ def test_dense_replay_uses_dense_launcher_and_rejects_untested_dataset(tmp_path,
     assert calls[-1][0].endswith('/bin/odm-dense-research') and calls[-1][1:] == ['--help']
     with pytest.raises(ScaffoldError, match='separate validated fixture'):
         mod.replay(bundle, dataset=tmp_path)
+
+
+def test_recorded_dense_bundle_evidence_does_not_claim_independent_download():
+    import json
+    from common import ROOT
+    evidence = json.loads((ROOT/'research/odm-dense-research-bundle-evidence.json').read_text())
+    assert evidence['conclusion'] == 'success'
+    assert evidence['artifact']['id'] == 16634269447
+    assert len(evidence['artifact']['archive_sha256']) == 64
+    assert evidence['bundle']['package_count'] == evidence['replay']['count'] == 443
+    assert evidence['bundle']['lock_sha256'] == evidence['replay']['lock_sha256']
+    assert evidence['replay']['no_binary_overlay'] and evidence['replay']['no_source_overlay']
+    assert any('not independently verified after upload' in item for item in evidence['limitations'])
