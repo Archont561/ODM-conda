@@ -372,3 +372,19 @@ def test_external_candidate_stages_exact_bytes_and_checks_metadata(tmp_path, mon
     link = tmp_path/'linked.conda'; link.symlink_to(package)
     with pytest.raises(ScaffoldError, match='regular file'):
         module.stage_orthophoto_candidate(link, sha256(package), tmp_path/'third')
+
+
+def test_opensfm_opencv413_identity_does_not_accept_other_abi_or_build():
+    from private_odm_bundle import verify_opensfm_opencv413_index
+    from common import ScaffoldError
+
+    index = {'name': 'opensfm-scoped-odm', 'version': '0.5.2', 'build_number': 0,
+             'subdir': 'linux-64', 'build': 'research_opencv413_873e7db_0',
+             'depends': ['python >=3.12', 'py-opencv >=4.13,<4.14']}
+    verify_opensfm_opencv413_index(index)
+    for bad in ({**index, 'build': 'research_873e7db_0'},
+                {**index, 'build': 'research_opencv413_873e7db_1'},
+                {**index, 'depends': ['py-opencv >=4.12,<4.13']},
+                {**index, 'build_number': False}, {**index, 'subdir': 'osx-64'}):
+        with pytest.raises(ScaffoldError):
+            verify_opensfm_opencv413_index(bad)

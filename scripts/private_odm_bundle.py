@@ -217,6 +217,19 @@ def stage_orthophoto_candidate(package: Path, expected_sha256: str, work: Path) 
     return target
 
 
+
+def verify_opensfm_opencv413_index(index: object) -> None:
+    """Check the staged private ABI identity, not source rights or binary linkage."""
+    if (not isinstance(index, dict) or type(index.get('build_number')) is not int
+            or (index.get('name'), index.get('version'), index.get('build_number'), index.get('subdir')) != ('opensfm-scoped-odm', '0.5.2', 0, 'linux-64')):
+        raise ScaffoldError('Unexpected scoped OpenSfM identity')
+    if not re.fullmatch(r'research_opencv413_[a-z0-9]+_0', str(index.get('build', ''))):
+        raise ScaffoldError('Unexpected scoped OpenSfM OpenCV 4.13 build identity')
+    dependencies = index.get('depends')
+    if not isinstance(dependencies, list) or 'py-opencv >=4.13,<4.14' not in dependencies:
+        raise ScaffoldError('Missing scoped OpenSfM OpenCV 4.13 runtime constraint')
+
+
 def build_packages(work: Path, *, reduced_jxl: bool = False, vendor_scope_crate: Path | None = None, openmvs_variant: str = 'historical', orthophoto_candidate: bool = False, orthophoto_package: Path | None = None, orthophoto_sha256: str | None = None) -> list[Path]:
     if vendor_scope_crate is not None and not reduced_jxl: raise ScaffoldError('Vendor scope requires reduced JPEG XL')
     if openmvs_variant not in ('historical', 'tetraflow'): raise ScaffoldError('Unknown OpenMVS research variant')
@@ -257,6 +270,9 @@ def build_packages(work: Path, *, reduced_jxl: bool = False, vendor_scope_crate:
     candidate=work/'opensfm-candidate.tar.gz'; opensfm_candidate(original,candidate)
     prepared=work/'opensfm-prepared'; opensfm_prepare(original,candidate,prepared,root=staged)
     package=build_recipe(prepared/'packaging/research/recipes/opensfm-scoped-odm/recipe.yaml','opensfm-scoped-odm',work/'opensfm')
+    from package_archive import read_package
+    opensfm_info, _ = read_package(package)
+    verify_opensfm_opencv413_index(json.loads(opensfm_info['info/index.json']))
     run([sys.executable,str(ROOT/'scripts/audit_open_research.py'),'opensfm-scoped-odm',str(package)]); packages.append(package)
     if openmvs_variant == 'historical':
         run([sys.executable,str(ROOT/'scripts/check_open_research_sources.py'),'openmvs','--cache',str(work/'source-cache')])

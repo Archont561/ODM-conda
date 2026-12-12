@@ -35,6 +35,11 @@ def prepare(destination: Path, root: Path = ROOT) -> None:
             if text.count(marker) != 1:
                 raise ScaffoldError('Unexpected orthophoto build identity')
             text = text.replace(marker, marker + '  string: research_${{ hash }}_2\n')
+        elif relative == 'research/recipes/opensfm-scoped-odm/recipe.yaml':
+            marker = '  string: research_${{ hash }}_0\n'
+            if text.count(marker) != 1:
+                raise ScaffoldError('Unexpected scoped OpenSfM build identity')
+            text = text.replace(marker, '  string: research_opencv413_${{ hash }}_0\n')
         texts[relative] = WARNING + text
     try:
         destination.mkdir()
