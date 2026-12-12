@@ -16,6 +16,11 @@ if len(comparison['source_missing']) > 15 or len(comparison['source_different'])
     comparison['source_different'] = comparison['source_different'][:15]
     comparison['list_truncated'] = True
 print('::notice::OPENSFM_COMPARE '+json.dumps(result, sort_keys=True, separators=(',', ':')), flush=True)
+opensfm = list((bundle/'channel/linux-64').glob('opensfm-scoped-odm-*.conda'))
+if len(opensfm) != 1 or sha256(opensfm[0]) != 'c4832a6d3a108add017b8915225574ad14890fd771e3d92d6abe28e2d25cdb6e':
+    raise ScaffoldError('Unexpected scoped OpenSfM package')
+subprocess.run([sys.executable, str(ROOT/'scripts/audit_open_research.py'), 'opensfm-scoped-odm', str(opensfm[0])], check=True, capture_output=True)
+print('::notice::OPENSFM_AUDIT '+json.dumps({'package_sha256':sha256(opensfm[0]), 'research_audit':'passed', 'scope':'scoped payload, selected vmem files/notices, assets and RPATH only; not full source correspondence or rights'}, sort_keys=True), flush=True)
 packages = list((bundle/'channel/linux-64').glob('openmvs-dense-research-*.conda'))
 if len(packages) != 1 or sha256(packages[0]) != 'dd559fa89e7712fb133ed1cee89a67fde431dec7d63722c2d3721dd050ea7c4e':
     raise ScaffoldError('Unexpected dense OpenMVS package')
