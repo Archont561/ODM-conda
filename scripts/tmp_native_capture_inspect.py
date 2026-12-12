@@ -17,3 +17,8 @@ for name in ('opensfm-scoped-odm', 'openmvs-dense-research'):
     import yaml
     rendered = yaml.safe_load(info['info/recipe/rendered_recipe.yaml'])
     print('::notice::CAPTURE_KEYS '+json.dumps({'name': name, 'root_keys': sorted(rendered), 'finalized_dependencies_keys': sorted((rendered.get('finalized_dependencies') or {})), 'build_configuration_keys': sorted((rendered.get('build_configuration') or {}))}, separators=(',', ':')), flush=True)
+    def shape(x):
+        if isinstance(x, dict): return {k: shape(v) for k,v in x.items()}
+        if isinstance(x, list): return {'length': len(x), 'first': shape(x[0]) if x else None}
+        return type(x).__name__
+    print('::notice::CAPTURE_SHAPE '+json.dumps({'name':name,'deps':shape(rendered['finalized_dependencies']),'tools':shape(rendered['system_tools']),'sources':shape(rendered['finalized_sources'])},separators=(',',':')),flush=True)
