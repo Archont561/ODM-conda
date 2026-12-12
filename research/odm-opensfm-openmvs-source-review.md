@@ -64,3 +64,9 @@ for the exact selected sources and native dependency closure, independently
 review asset rights and TetraFlow provenance, and have the owner make the
 required decisions on final release identities. The other local packages and
 external closure remain open as described in the [bundle triage](odm-dense-exact-package-review.md).
+
+A subsequent [native rebuild comparison](odm-native-rebuild-comparison.md) found
+that none of the ten complete native files were byte-identical to the anchored
+bundle. Nine of ten ELF `.text` sections matched, but the rebuilds did not use
+retained original build/host locks, so neither the source of the differences nor
+controlled reproducibility has been established.
