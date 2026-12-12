@@ -8,6 +8,9 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 
 from common import ScaffoldError, fail_cli, sha256
@@ -36,6 +39,22 @@ def native_files(payload, kind):
     return files
 
 
+
+def text_section_sha256(elf):
+    """Hash the ELF .text section only; not a full program-equivalence test."""
+    objcopy = shutil.which('objcopy')
+    if not objcopy:
+        raise ScaffoldError('objcopy is required for native section comparison')
+    with tempfile.TemporaryDirectory(prefix='native-text-compare-') as temporary:
+        binary, section = Path(temporary)/'input', Path(temporary)/'section'
+        binary.write_bytes(elf)
+        result = subprocess.run([objcopy, '--dump-section', f'.text={section}', str(binary)],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=False)
+        if result.returncode or not section.is_file() or not section.stat().st_size:
+            raise ScaffoldError('Failed to extract a nonempty ELF text section')
+        return sha256(section)
+
+
 def compare_payloads(original, rebuilt, kind):
     first, second = native_files(original, kind), native_files(rebuilt, kind)
     if set(first) != set(second):
@@ -43,8 +62,12 @@ def compare_payloads(original, rebuilt, kind):
     def digest(data):
         return hashlib.sha256(data).hexdigest()
     files = [{'path': name, 'original_sha256': digest(first[name]), 'rebuilt_sha256': digest(second[name]),
-              'identical': first[name] == second[name]} for name in sorted(first)]
-    return {'file_count': len(files), 'identical_count': sum(item['identical'] for item in files), 'files': files}
+              'identical': first[name] == second[name],
+              'original_text_sha256': text_section_sha256(first[name]),
+              'rebuilt_text_sha256': text_section_sha256(second[name])} for name in sorted(first)]
+    return {'file_count': len(files), 'identical_count': sum(item['identical'] for item in files),
+            'identical_text_section_count': sum(item['original_text_sha256'] == item['rebuilt_text_sha256'] for item in files),
+            'files': files}
 
 
 def compare_packages(original, rebuilt, kind):

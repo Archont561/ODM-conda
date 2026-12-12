@@ -31,6 +31,10 @@ with tempfile.TemporaryDirectory(prefix='native-rebuild-', dir='/tmp') as tempor
         if len(original_packages) != 1: raise ScaffoldError('Expected one original package')
         report = compare_packages(original_packages[0], built, kind)
         report['source_candidate_sha256'] = sha256(candidate) if kind == 'opensfm' else None
+        files = report['native_comparison'].pop('files')
         encoded = json.dumps(report, sort_keys=True, separators=(',', ':'))
-        if len(encoded) > 3900: raise ScaffoldError('Comparison annotation too long')
         print('::notice::NATIVE_REBUILD_'+kind.upper()+' '+encoded, flush=True)
+        for start in range(0, len(files), 3):
+            batch = json.dumps({'kind': kind, 'start': start, 'files': files[start:start+3]}, sort_keys=True, separators=(',', ':'))
+            if len(batch) > 3500: raise ScaffoldError('Comparison annotation too long')
+            print('::notice::NATIVE_REBUILD_FILES '+batch, flush=True)
