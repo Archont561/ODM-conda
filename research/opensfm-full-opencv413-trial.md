@@ -47,3 +47,7 @@ including SQLite, independently of upstream `setup.py`'s package-data list.
    the chosen ODM stack. Record reproducibility limits, source closure and
    owner decisions. Owner must separately approve the four component gates and
    publication. No gate or release was changed here.
+
+A later [aggregate sensor source-label comparison](odm-sensor-source-overlap.md)
+reproduces the SQLite/AliceVision overlap and records the historical file's
+source labels; neither overlap nor those labels determine database rights.
