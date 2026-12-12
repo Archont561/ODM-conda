@@ -23,13 +23,19 @@ umask 077
 WORK="$HOME/odm-dense-vm-test"
 mkdir -p "$WORK"
 chmod 700 "$WORK"
+mkdir -p "$WORK/tmp" "$WORK/pixi-cache"
+export TMPDIR="$WORK/tmp" PIXI_CACHE_DIR="$WORK/pixi-cache"
 ```
+
+Use disk-backed storage for these directories, not a small tmpfs. Replay creates
+fresh prefixes and a rattler cache under `$TMPDIR`; a small `/tmp` can run out
+of space even when the home filesystem has sufficient free disk.
 
 Continue only on Linux x86-64 and with Pixi 0.82.0. Use a fresh `$WORK`; the later extraction step refuses to overwrite an existing bundle directory.
 
 ## 2. Download and verify the artifact
 
-Download the ZIP through GitHub CLI. The API redirects to GitHub's storage host, which must also be reachable. Alternatively, download the named artifact from the run page in a browser and place its unmodified ZIP at `$WORK/odm-dense-bundle.zip`.
+Download the ZIP through GitHub CLI. The API redirects to GitHub's storage host, which must also be reachable. Alternatively, download the named artifact from the run page in an authenticated browser and place its unmodified ZIP at `$WORK/odm-dense-bundle.zip`.
 
 ```bash
 gh api repos/Archont561/ODM-conda/actions/artifacts/16634269447/zip > "$WORK/odm-dense-bundle.zip"
@@ -38,7 +44,7 @@ printf '%s  %s\n' \
   "$WORK/odm-dense-bundle.zip" | sha256sum --check
 ```
 
-The expected output is `OK`. **Stop if the download or hash check fails**; do not extract or run it. The hash is GitHub's reported SHA-256 for the artifact ZIP, recorded separately from its contents. The agent's sandbox could not download the redirected ZIP, so this verification has not yet been performed there. A 404 can indicate expiry, deletion, or insufficient permissions; a redirect/TLS failure can indicate that artifact storage is blocked.
+The expected output is `OK`. **Stop if the download or hash check fails**; do not extract or run it. The hash is GitHub's reported SHA-256 for the artifact ZIP, recorded separately from its contents. The agent's sandbox could not download the redirected ZIP, so this verification has not yet been performed there. A 404 can indicate expiry, deletion, or insufficient permissions; a redirect/TLS failure can indicate that artifact storage is blocked. Use `gh` or the authenticated browser for the download; never forward an authorization header or token to the redirected storage host, and never share a signed download URL.
 
 After the hash matches, extract into a new private directory:
 
@@ -125,6 +131,7 @@ Then fetch the pinned dataset and run one reconstruction; the fixture makes priv
 git clone https://github.com/OpenDroneMap/odm_data_copr.git "$WORK/copr"
 git -C "$WORK/copr" checkout --detach 97cd18478ca1885f5713a11bf98d4bf96308b399
 export PROJ_NETWORK=OFF
+export PROJ_DATA="$PREFIX/share/proj" PROJ_LIB="$PREFIX/share/proj"
 "$PREFIX/bin/python" -s -E "$REPO/scripts/odm_registration_diagnostics.py" \
   --prefix "$PREFIX" --dataset "$WORK/copr" --work "$WORK/experiment" --repeats 1 \
   > "$WORK/fixture-report.log" 2>&1
@@ -143,7 +150,7 @@ print('PASS: one synthetic-GCP reconstruction completed')
 PYCODE
 ```
 
-The final `REGISTRATION_DIAGNOSTIC_REPORT` should show `attempted: 1`, `completed_reconstructions: 1`, and an empty `failures` list. Zero repeat-comparison samples are expected with one reconstruction. A nonzero command exit **or a reported failure** is a failed test. Coverage counts can differ and do not establish checkpoint accuracy.
+The fixture must have `PROJ_DATA` and `PROJ_LIB` set **before its Python process starts**: it looks up EPSG codes before configuring the subprocess environment. The final `REGISTRATION_DIAGNOSTIC_REPORT` should show `attempted: 1`, `completed_reconstructions: 1`, and an empty `failures` list. Zero repeat-comparison samples are expected with one reconstruction. A nonzero command exit **or a reported failure** is a failed test. Coverage counts can differ and do not establish checkpoint accuracy.
 
 Check the produced orthophoto as well; its GDAL JSON stays local because it can include geographic metadata:
 
