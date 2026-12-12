@@ -71,3 +71,13 @@ bundle. Nine of ten ELF `.text` sections matched, but the rebuilds did not use
 the original build/host dependency identities (later recovered from embedded
 package metadata; see [capture](odm-native-anchored-build-capture.md)), so neither the source of the differences nor
 controlled reproducibility has been established.
+
+A later [dense-alternative source-header triage](odm-dense-source-notice-scan.md)
+identified educational/research/non-profit grant wording in the SiftGPU
+subtree of the exact pinned archive. The dense build disables SiftGPU, which
+does not by itself clear redistribution of the source archive.
+
+A later [retained-asset notice review](odm-opensfm-asset-notice-review.md)
+records the sensor database readme's Simplified BSD statement, the source
+setup's BSD metadata and the root AGPL license text. Their applicability to the
+retained data and calibration entries requires qualified review.

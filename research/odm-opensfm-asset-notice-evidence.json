@@ -1,0 +1,34 @@
+{
+  "archive_sha256": "2bd9ec9ed20c5b426ff2808734e0a8849e2375038e378105f97128e48d704f8e",
+  "files": {
+    "LICENSE": {
+      "sha256": "20b067f86de375aae6db0f283ab2e65de24d537733b89bd58432c101259d84cf",
+      "size": 34522
+    },
+    "opensfm/data/camera_calibration.yaml": {
+      "sha256": "98cce9327b2d00edd77bfa227b0c0ded436003b92d76a9b035b7a29060c1321a",
+      "size": 2812
+    },
+    "opensfm/data/sensor_data.json": {
+      "sha256": "ecc564167bb1e7f01648094a5a9a1a3f43d7b00b3bd9afa0afca2913fd2620d8",
+      "size": 118478
+    },
+    "opensfm/data/sensor_data.readme.txt": {
+      "sha256": "f46b641594d0a183c69554dbcdf47c2eae25a44fb9b7f1414a2b67ff8928bc1a",
+      "size": 1412
+    },
+    "setup.py": {
+      "sha256": "b7c1772533cc1fe231d5e3abc58ee44cf35e56ea4514707a2a78869b96440792",
+      "size": 2535
+    }
+  },
+  "observations": {
+    "root_license_mentions_affero": true,
+    "sensor_readme_attributes_initial_database": true,
+    "sensor_readme_claims_simplified_bsd": true,
+    "setup_declares_bsd": true,
+    "setup_lists_calibration_yaml": true,
+    "setup_lists_sensor_json": true
+  },
+  "scope": "selected literal source observations; not asset provenance, legal conclusion or release approval"
+}

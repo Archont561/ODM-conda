@@ -1,0 +1,406 @@
+{
+  "eigen": {
+    "archive_sha256": "a14492af4d1451a686caadbfd5047ca1216b8c66e71f0e8385afc4bb3ecdc7a3",
+    "first_bytes": 8192,
+    "marker_counts": {
+      "academic": 0,
+      "agpl": 0,
+      "boost": 1,
+      "copyright": 785,
+      "gpl": 22,
+      "lgpl": 3,
+      "mpl": 748,
+      "noncommercial": 0,
+      "nonprofit": 0,
+      "reserved_rights": 37,
+      "spdx": 0
+    },
+    "notice_path_candidates": [
+      "COPYING.APACHE",
+      "COPYING.BSD",
+      "COPYING.GPL",
+      "COPYING.LGPL",
+      "COPYING.MINPACK",
+      "COPYING.MPL2",
+      "COPYING.README",
+      "bench/btl/COPYING",
+      "scripts/relicense.py",
+      "unsupported/Eigen/src/LevenbergMarquardt/CopyrightMINPACK.txt"
+    ],
+    "regular_files": 1784,
+    "review_flag_paths": {
+      "Eigen/src/Cholesky/LLT_LAPACKE.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Core/Assign_MKL.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Core/MathFunctions.h": [
+        "mpl",
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Core/arch/Default/BFloat16.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Core/arch/Default/Half.h": [
+        "mpl",
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Core/products/GeneralMatrixMatrixTriangular_BLAS.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Core/products/GeneralMatrixMatrix_BLAS.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Core/products/GeneralMatrixVector_BLAS.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Core/products/SelfadjointMatrixMatrix_BLAS.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Core/products/SelfadjointMatrixVector_BLAS.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Core/products/TriangularMatrixMatrix_BLAS.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Core/products/TriangularMatrixVector_BLAS.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Core/products/TriangularSolverMatrix_BLAS.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Core/util/MKL_support.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Eigenvalues/ComplexSchur_LAPACKE.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Eigenvalues/RealSchur_LAPACKE.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Eigenvalues/SelfAdjointEigenSolver_LAPACKE.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/Geometry/AlignedBox.h": [
+        "mpl",
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/LU/PartialPivLU_LAPACKE.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/OrderingMethods/Eigen_Colamd.h": [
+        "mpl",
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/PardisoSupport/PardisoSupport.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/QR/ColPivHouseholderQR_LAPACKE.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/QR/HouseholderQR_LAPACKE.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/SVD/JacobiSVD_LAPACKE.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/SparseCholesky/SimplicialCholesky_impl.h": [
+        "mpl",
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/SparseCore/SparseColEtree.h": [
+        "mpl",
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/SparseLU/SparseLU_Memory.h": [
+        "mpl",
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/SparseLU/SparseLU_column_bmod.h": [
+        "mpl",
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/SparseLU/SparseLU_column_dfs.h": [
+        "mpl",
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/SparseLU/SparseLU_copy_to_ucol.h": [
+        "mpl",
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/SparseLU/SparseLU_heap_relax_snode.h": [
+        "mpl",
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/SparseLU/SparseLU_panel_bmod.h": [
+        "mpl",
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/SparseLU/SparseLU_panel_dfs.h": [
+        "mpl",
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/SparseLU/SparseLU_pivotL.h": [
+        "mpl",
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/SparseLU/SparseLU_pruneL.h": [
+        "mpl",
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/SparseLU/SparseLU_relax_snode.h": [
+        "mpl",
+        "reserved_rights",
+        "copyright"
+      ],
+      "Eigen/src/misc/lapacke.h": [
+        "reserved_rights",
+        "copyright"
+      ]
+    },
+    "source_headers_scanned": 1366
+  },
+  "openmvs": {
+    "archive_sha256": "4701b4490c8036bc548f23b949d871bd2c133386051aad051d1f3de912b26014",
+    "first_bytes": 8192,
+    "marker_counts": {
+      "academic": 0,
+      "agpl": 104,
+      "boost": 128,
+      "copyright": 298,
+      "gpl": 0,
+      "lgpl": 0,
+      "mpl": 1,
+      "noncommercial": 0,
+      "nonprofit": 35,
+      "reserved_rights": 36,
+      "spdx": 1
+    },
+    "notice_path_candidates": [
+      "COPYRIGHT.md",
+      "LICENSE",
+      "libs/Math/LMFit/COPYING",
+      "ports/siftgpu/source/LICENSE"
+    ],
+    "regular_files": 485,
+    "review_flag_paths": {
+      "apps/InterfaceCOLMAP/endian.h": [
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/CLTexImage.cpp": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/CLTexImage.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/CuTexImage.cpp": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/CuTexImage.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/FrameBufferObject.cpp": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/FrameBufferObject.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/GLTexImage.cpp": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/GLTexImage.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/GlobalUtil.cpp": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/GlobalUtil.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/ProgramCG.cpp": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/ProgramCG.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/ProgramCL.cpp": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/ProgramCL.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/ProgramCU.cu": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/ProgramCU.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/ProgramGLSL.cpp": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/ProgramGLSL.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/ProgramGPU.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/PyramidCL.cpp": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/PyramidCL.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/PyramidCU.cpp": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/PyramidCU.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/PyramidGL.cpp": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/PyramidGL.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/ShaderMan.cpp": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/ShaderMan.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/SiftGPU.cpp": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/SiftGPU.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/SiftMatch.cpp": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/SiftMatch.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/SiftMatchCU.cpp": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/SiftMatchCU.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/SiftPyramid.cpp": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ],
+      "ports/siftgpu/source/src/SiftPyramid.h": [
+        "nonprofit",
+        "reserved_rights",
+        "copyright"
+      ]
+    },
+    "source_headers_scanned": 314
+  },
+  "scope": "bounded heuristic; not a license classification or release approval"
+}

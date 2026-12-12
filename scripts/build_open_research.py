@@ -140,7 +140,7 @@ def main(*, reduced_openmvs: bool = False) -> None:
         # Conservative upstream psutil notice: provenance is still under review.
         copy_notices({'psutil-BSD-3-Clause.txt': (ROOT / 'research/notices/psutil-2021-BSD-3-Clause.txt',
                                                    PSUTIL_NOTICE_SHA256)}, license_dir)
-        fixtures = ('opensfm_fixture.py', 'opensfm_scoped_fixture.py') if name == 'opensfm-scoped-odm' else ('opensfm_fixture.py', 'opensfm_assets_fixture.py')
+        fixtures = ('opensfm_fixture.py', 'opensfm_scoped_fixture.py') if name == 'opensfm-scoped-odm' else ('opensfm_fixture.py', 'opensfm_assets_fixture.py', 'opensfm_full_assets_fixture.py')
         for filename in fixtures:
             shutil.copy2(ROOT / 'scripts' / filename, share / filename)
         shutil.copy2(source / 'bin/opensfm_main.py', share / 'opensfm_main.py')
