@@ -23,9 +23,8 @@ package, verified the 4.13 metadata and passed the existing scoped research
 package audit. [Exact sanitized evidence](opensfm-opencv413-identity-evidence.json)
 records hashes. The temporary package, sources and outputs were discarded; none
 was uploaded. Prior dense ODM integrations used earlier identities and do not
-validate this new build. A fresh joint solve and relocated no-overlay dense
-orthophoto/DSM run are still required, with exact package and lock retention in
-owner-controlled storage if and when authorized.
+validate this new build. The follow-up joint solve and relocated no-overlay smoke are described below;
+a durable reviewed candidate remains necessary.
 
 This remains **local-only research**, not a production recipe, license
 conclusion or publication approval. OpenSfM's omitted vocabulary/database and
@@ -35,3 +34,25 @@ release gates are changed. OpenMVS' earlier dense package has its own pinned
 source, patches, native fixture and link-map evidence; matching a declared
 OpenCV range to OpenSfM is not a substitute for testing their final binaries
 together. See [CPU dense release plan](odm-cpu-dense-release-candidate.md).
+
+## Joint private solve and bounded ODM smoke
+
+[Run 49008223540](https://github.com/Archont561/ODM-conda/actions/runs/49008223540)
+rebuilt the private package set, including scoped OpenSfM with the new identity,
+CPU dense OpenMVS and ODM build 6. It solved **443 Conda identities**, checked
+the local packages against the initial installed inventory, and replayed the
+unchanged lock in a fresh relocated prefix with the same identities and hashes.
+No source or binary overlay was applied. A single COPR reconstruction using
+synthetic camera positions/altitude and four zero-valued controls completed with
+3D model and report skipped. Its DSM was readable and four withheld positions
+had valid pixels; its four-band orthophoto passed bounded GDAL metadata and
+statistics checks. The withheld positions are coverage probes, not independent
+survey elevations. This is not visual quality or geographic-accuracy evidence.
+
+[Sanitized evidence](odm-dense-new-abi-solve-evidence.json) records exact
+package and lock hashes. The built OpenSfM package hash differs from the prior
+standalone run; identical build labels do not prove identical bytes. This new
+solve is neither a release lock nor a retained binary bundle: packages, lock,
+inputs and outputs were discarded and none was uploaded. One scene does not
+validate full ODM or reliability. Rights, corresponding source, a durable reviewed
+candidate and owner-controlled release gates remain open.

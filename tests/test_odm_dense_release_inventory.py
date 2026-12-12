@@ -49,3 +49,16 @@ def test_current_recipe_retains_research_identities_and_unapproved_components():
     assert entries['odm-orthophoto']['research_or_candidate_spec']
     for name in ('dem2mesh', 'poissonrecon-odm', 'renderdem', 'mvs-texturing-odm'):
         assert not any(entries[name]['registry_gates'].values())
+
+
+def test_recorded_joint_solve_is_bounded_and_not_a_retained_release():
+    import json
+    from pathlib import Path
+    data = json.loads((Path(__file__).resolve().parents[1] / 'research/odm-dense-new-abi-solve-evidence.json').read_text())
+    assert data['conclusion'] == 'success'
+    replay = data['replay']
+    assert replay['count'] == 443 and replay['no_binary_overlay'] and replay['no_source_overlay']
+    assert replay['opensfm']['build'] == 'research_opencv413_873e7db_0'
+    assert replay['openmvs']['build'] == 'research_cpucompat_873e7db_3'
+    assert data['outputs']['dsm_valid'] and data['outputs']['orthophoto_sanity_passed']
+    assert any('No artifacts, lock' in item for item in data['limitations'])
