@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import sqlite3
 import sys
+from contextlib import closing
 from pathlib import Path
 
 SQLITE_SHA256 = '45e7b0ed2d9978ae236ae522497514ded59ffd83f76bc0180555a36b2562fa31'
@@ -16,7 +17,7 @@ def verify_sensor_db(path: Path, expected_sha256: str = SQLITE_SHA256) -> tuple[
         raise ValueError('Missing or unsafe sensor database')
     if hashlib.sha256(path.read_bytes()).hexdigest() != expected_sha256:
         raise ValueError('Unexpected sensor database bytes')
-    with sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True) as connection:
+    with closing(sqlite3.connect(path.resolve().as_uri() + '?mode=ro', uri=True)) as connection:
         if connection.execute('PRAGMA integrity_check').fetchone() != ('ok',):
             raise ValueError('Sensor database integrity check failed')
         row = connection.execute('SELECT id, focal FROM sensors ORDER BY id LIMIT 1').fetchone()

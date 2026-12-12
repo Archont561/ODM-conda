@@ -1,0 +1,21 @@
+{
+  "candidate": {
+    "build": "research_opencv413_873e7db_5",
+    "fresh_retest": "passed",
+    "limitations": [
+      "No rights or publication clearance.",
+      "Not reproducible build evidence.",
+      "No complete feature, dataset or ODM integration validation."
+    ],
+    "name": "opensfm-odm",
+    "package_sha256": "bac1ea6fda5c1ca92b20b9d616f12e6b48849c23a5c812fda3525cce22b3faa9",
+    "research_audit": "passed",
+    "research_package_tests": "passed",
+    "sqlite_present": true,
+    "sqlite_sha256": "45e7b0ed2d9978ae236ae522497514ded59ffd83f76bc0180555a36b2562fa31",
+    "version": "0.5.2"
+  },
+  "revision": "8f1b4a604bbae496fb95885bbf5f5417d120d926",
+  "run": 49034240439,
+  "scope": "Temporary full-asset OpenCV 4.13 research build; binaries and source discarded; no release approval."
+}
