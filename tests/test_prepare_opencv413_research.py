@@ -26,3 +26,14 @@ def test_experiment_copies_only_expected_constraints_and_does_not_mutate_source(
     files[0].write_text('changed')
     with pytest.raises(ScaffoldError): experiment.prepare(tmp_path/'invalid', root)
     assert not (tmp_path/'invalid').exists()
+
+
+def test_hosted_scoped_abi_evidence_has_explicit_identity_and_limits():
+    import json
+    from common import ROOT
+    evidence = json.loads((ROOT/'research/opensfm-opencv413-identity-evidence.json').read_text())
+    assert evidence['conclusion'] == 'success'
+    assert evidence['package'] == 'opensfm-scoped-odm-0.5.2-research_opencv413_873e7db_0'
+    assert evidence['runtime_constraint'] == 'py-opencv >=4.13,<4.14'
+    assert len(evidence['package_sha256']) == len(evidence['reduced_source_sha256']) == 64
+    assert any('No joint final ODM/OpenMVS solve' in item for item in evidence['limitations'])

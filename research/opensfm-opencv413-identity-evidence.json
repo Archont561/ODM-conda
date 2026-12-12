@@ -1,0 +1,12 @@
+{
+  "run": "https://github.com/Archont561/ODM-conda/actions/runs/49007241107",
+  "fixture_revision": "a2fa4b8",
+  "conclusion": "success",
+  "package": "opensfm-scoped-odm-0.5.2-research_opencv413_873e7db_0",
+  "package_sha256": "d01f8a9cb5b7801ed1773b4cc1688ea5a588367b9422b3296b413b157cd38ad2",
+  "reduced_source_sha256": "3f36288338532cee3bf5797b3031868b06b0a29eeb1adbd44905f1f3bf2f2fef",
+  "runtime_constraint": "py-opencv >=4.13,<4.14",
+  "checks": ["private build", "fresh package retest", "research package audit", "explicit ABI identity and run-spec assertion"],
+  "retention": "The job deleted its temporary source, package and output; no artifact was uploaded.",
+  "limitations": ["No source or license approval, complete corresponding-source offer, or publication authorization.", "No joint final ODM/OpenMVS solve, relocated whole-stack replay, or dense-orthophoto run using this new identity.", "The reduced source and omitted assets remain subject to provenance and rights review.", "Prior integration evidence used a previous package identity and is not a test of this exact build."]
+}
