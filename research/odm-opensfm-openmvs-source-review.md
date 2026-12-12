@@ -68,5 +68,6 @@ external closure remain open as described in the [bundle triage](odm-dense-exact
 A subsequent [native rebuild comparison](odm-native-rebuild-comparison.md) found
 that none of the ten complete native files were byte-identical to the anchored
 bundle. Nine of ten ELF `.text` sections matched, but the rebuilds did not use
-retained original build/host locks, so neither the source of the differences nor
+the original build/host dependency identities (later recovered from embedded
+package metadata; see [capture](odm-native-anchored-build-capture.md)), so neither the source of the differences nor
 controlled reproducibility has been established.
