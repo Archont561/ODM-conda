@@ -75,6 +75,7 @@ tests:
         - bin/opensfm
         - share/odm-conda/opensfm-odm/opensfm_fixture.py
         - share/odm-conda/opensfm-odm/opensfm_assets_fixture.py
+        - share/odm-conda/opensfm-odm/opensfm_full_assets_fixture.py
   - script:
       interpreter: python
       content: |
@@ -85,7 +86,7 @@ tests:
         assert memory.total > 0 and 0 <= memory.available <= memory.total
         fixtures = Path(sys.prefix) / 'share/odm-conda/opensfm-odm'
         root = sysconfig.get_path('purelib')
-        for name in ('opensfm_fixture.py', 'opensfm_assets_fixture.py'):
+        for name in ('opensfm_fixture.py', 'opensfm_assets_fixture.py', 'opensfm_full_assets_fixture.py'):
             subprocess.run([sys.executable, str(fixtures / name), root], check=True)
         subprocess.run([str(Path(sys.prefix) / 'bin/opensfm'), '--help'], check=True)
     requirements:
