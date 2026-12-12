@@ -4,8 +4,10 @@
 verified the anchored research bundle, then separately rebuilt and retested the
 scoped OpenSfM OpenCV 4.13 and dense OpenMVS research packages from their
 pinned recipes. Their bounded research package audits passed. The rebuilds used
-fresh dependency solves; the original build/host environment lock was not
-retained, so this is not a controlled same-input reproducibility test. The
+fresh dependency solves, so this is not a controlled same-input reproducibility
+test. A subsequent [capture](odm-native-anchored-build-capture.md) recovered the
+original packages’ embedded resolved build/host identities and hashes; those
+records have not yet been validated as replayable environments. The
 candidate archives and source inputs were discarded, and no artifacts were
 uploaded. Exact package and ELF hashes are in [sanitized evidence](odm-native-rebuild-comparison-evidence.json).
 
