@@ -106,7 +106,7 @@ def test_replay_compares_retained_inventory_and_refuses_changed_records(tmp_path
     bundle=tmp_path/'bundle'; (bundle/'channel/linux-64').mkdir(parents=True); (bundle/'channel/noarch').mkdir()
     for name in ('pixi.toml','pixi.lock','channel/linux-64/repodata.json','channel/noarch/repodata.json','channel/linux-64/example.conda'):
         (bundle/name).write_text(name)
-    package={'name':'example','version':'1','build':'research_1','sha256':'a'*64,'binary_package_url':'http://127.0.0.1/linux-64/example.conda'}
+    package={'name':'odm-fast-research','version':'1','build':'research_1','sha256':'a'*64,'binary_package_url':'http://127.0.0.1/linux-64/example.conda'}
     (bundle/'conda-inventory.json').write_text(json.dumps({'packages':[package]}))
     bundle_script.seal(bundle,48179)
     @contextmanager
@@ -245,14 +245,15 @@ def test_tetraflow_replay_checks_linkage_and_rejects_missing_library(tmp_path, m
     for name in ('pixi.toml','pixi.lock','channel/linux-64/repodata.json','channel/noarch/repodata.json','channel/linux-64/example.conda'):
         (bundle/name).write_text(name)
     package={'name':'openmvs-tetraflow-research','version':'1','build':'research_1','sha256':'a'*64,'binary_package_url':'http://127.0.0.1/linux-64/example.conda'}
-    (bundle/'conda-inventory.json').write_text(json.dumps({'packages':[package]}))
+    launcher = package | {'name': 'odm-fast-research'}
+    (bundle/'conda-inventory.json').write_text(json.dumps({'packages':[package, launcher]}))
     mod.seal(bundle,48179)
     @contextmanager
     def loopback(_directory,_port):
         yield 'http://127.0.0.1:48179'
     monkeypatch.setattr(mod,'loopback',loopback)
     monkeypatch.setattr(mod,'run',lambda *_args,**_kwargs: None)
-    monkeypatch.setattr(inventory_conda_environment,'inventory',lambda _prefix: {'packages':[package]})
+    monkeypatch.setattr(inventory_conda_environment,'inventory',lambda _prefix: {'packages':[package, launcher]})
     observed=[]
     monkeypatch.setattr(mod.subprocess,'run',lambda args,**kwargs: (observed.append(args) or SimpleNamespace(stdout='all resolved',stderr='')))
     mod.replay(bundle)
@@ -388,3 +389,15 @@ def test_opensfm_opencv413_identity_does_not_accept_other_abi_or_build():
                 {**index, 'build_number': False}, {**index, 'subdir': 'osx-64'}):
         with pytest.raises(ScaffoldError):
             verify_opensfm_opencv413_index(bad)
+
+
+def test_research_launcher_selection_requires_unambiguous_inventory():
+    from common import ScaffoldError
+    from private_odm_bundle import research_launcher
+
+    assert research_launcher(None) == 'odm-fast-research'
+    assert research_launcher([('odm-fast-research',)]) == 'odm-fast-research'
+    assert research_launcher([('odm-dense-research',)]) == 'odm-dense-research'
+    for records in ([], [('gdal',)], [('odm-fast-research',), ('odm-dense-research',)]):
+        with pytest.raises(ScaffoldError, match='exactly one'):
+            research_launcher(records)

@@ -1,0 +1,32 @@
+name: Temporary ODM dense research bundle
+on:
+  push:
+    paths:
+      - .github/workflows/tmp-dense-bundle.yml
+      - scripts/tmp_dense_bundle.py
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94
+        with:
+          pixi-version: v0.82.0
+          locked: true
+          environments: default agent-tools
+      - name: Install syscall tracer
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq strace
+      - name: Build and independently replay temporary research bundle
+        run: pixi run python scripts/tmp_dense_bundle.py
+      - name: Retain temporary research binary bundle only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: odm-private-dense-research-bundle
+          path: ${{ runner.temp }}/odm-private-dense-bundle/
+          if-no-files-found: error
+          retention-days: 1

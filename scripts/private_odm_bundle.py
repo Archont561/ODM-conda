@@ -328,6 +328,18 @@ def inventory_identities(data: dict) -> list:
     return identities
 
 
+
+def research_launcher(expected_inventory: list | None) -> str:
+    """Select a launcher from a sealed inventory; legacy bundles use fast mode."""
+    if expected_inventory is None:
+        return 'odm-fast-research'
+    names = {record[0] for record in expected_inventory}
+    present = names & {'odm-fast-research', 'odm-dense-research'}
+    if len(present) != 1:
+        raise ScaffoldError('Expected exactly one supported research launcher in inventory')
+    return present.pop()
+
+
 def replay(bundle: Path, *, dataset: Path | None = None, expected_inventory: list | None = None, expected_manifest_sha: str | None = None, test_jxl: bool = False) -> None:
     port=verify(bundle, expected_manifest_sha=expected_manifest_sha)
     saved=bundle/'conda-inventory.json'
@@ -335,6 +347,9 @@ def replay(bundle: Path, *, dataset: Path | None = None, expected_inventory: lis
         retained=inventory_identities(json.loads(saved.read_text()))
         if expected_inventory is not None and expected_inventory != retained: raise ScaffoldError('Retained Conda inventory differs')
         expected_inventory=retained
+    launcher=research_launcher(expected_inventory)
+    if launcher == 'odm-dense-research' and dataset is not None:
+        raise ScaffoldError('Dense dataset replay requires a separate validated fixture')
     with tempfile.TemporaryDirectory(prefix='odm-private-replay-') as tmp:
         scratch=Path(tmp); project=scratch/'project'; project.mkdir()
         shutil.copy2(bundle/'pixi.toml',project/'pixi.toml'); shutil.copy2(bundle/'pixi.lock',project/'pixi.lock')
@@ -352,7 +367,8 @@ def replay(bundle: Path, *, dataset: Path | None = None, expected_inventory: lis
                 linkage=subprocess.run(['ldd',str(prefix/'bin/ReconstructMesh')],text=True,capture_output=True,check=True)
                 if 'not found' in linkage.stdout + linkage.stderr: raise ScaffoldError('Unresolved TetraFlow runtime library')
                 print('PASS: TetraFlow relocated runtime linkage',flush=True)
-            run([str(prefix/'bin/odm-fast-research'),'--fast-orthophoto','--help'])
+            help_args = ['--fast-orthophoto', '--help'] if launcher == 'odm-fast-research' else ['--help']
+            run([str(prefix/'bin'/launcher), *help_args])
             if test_jxl:
                 test_env = env.copy(); test_env.pop('PYTHONPATH', None); test_env.pop('PYTHONHOME', None)
                 test_env['PATH'] = str(prefix/'bin') + os.pathsep + os.defpath
