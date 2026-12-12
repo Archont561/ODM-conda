@@ -217,6 +217,19 @@ def stage_orthophoto_candidate(package: Path, expected_sha256: str, work: Path) 
     return target
 
 
+
+def verify_opensfm_opencv413_index(index: object) -> None:
+    """Check the staged private ABI identity, not source rights or binary linkage."""
+    if (not isinstance(index, dict) or type(index.get('build_number')) is not int
+            or (index.get('name'), index.get('version'), index.get('build_number'), index.get('subdir')) != ('opensfm-scoped-odm', '0.5.2', 0, 'linux-64')):
+        raise ScaffoldError('Unexpected scoped OpenSfM identity')
+    if not re.fullmatch(r'research_opencv413_[a-z0-9]+_0', str(index.get('build', ''))):
+        raise ScaffoldError('Unexpected scoped OpenSfM OpenCV 4.13 build identity')
+    dependencies = index.get('depends')
+    if not isinstance(dependencies, list) or 'py-opencv >=4.13,<4.14' not in dependencies:
+        raise ScaffoldError('Missing scoped OpenSfM OpenCV 4.13 runtime constraint')
+
+
 def build_packages(work: Path, *, reduced_jxl: bool = False, vendor_scope_crate: Path | None = None, openmvs_variant: str = 'historical', orthophoto_candidate: bool = False, orthophoto_package: Path | None = None, orthophoto_sha256: str | None = None) -> list[Path]:
     if vendor_scope_crate is not None and not reduced_jxl: raise ScaffoldError('Vendor scope requires reduced JPEG XL')
     if openmvs_variant not in ('historical', 'tetraflow'): raise ScaffoldError('Unknown OpenMVS research variant')
@@ -257,6 +270,9 @@ def build_packages(work: Path, *, reduced_jxl: bool = False, vendor_scope_crate:
     candidate=work/'opensfm-candidate.tar.gz'; opensfm_candidate(original,candidate)
     prepared=work/'opensfm-prepared'; opensfm_prepare(original,candidate,prepared,root=staged)
     package=build_recipe(prepared/'packaging/research/recipes/opensfm-scoped-odm/recipe.yaml','opensfm-scoped-odm',work/'opensfm')
+    from package_archive import read_package
+    opensfm_info, _ = read_package(package)
+    verify_opensfm_opencv413_index(json.loads(opensfm_info['info/index.json']))
     run([sys.executable,str(ROOT/'scripts/audit_open_research.py'),'opensfm-scoped-odm',str(package)]); packages.append(package)
     if openmvs_variant == 'historical':
         run([sys.executable,str(ROOT/'scripts/check_open_research_sources.py'),'openmvs','--cache',str(work/'source-cache')])
@@ -312,6 +328,18 @@ def inventory_identities(data: dict) -> list:
     return identities
 
 
+
+def research_launcher(expected_inventory: list | None) -> str:
+    """Select a launcher from a sealed inventory; legacy bundles use fast mode."""
+    if expected_inventory is None:
+        return 'odm-fast-research'
+    names = {record[0] for record in expected_inventory}
+    present = names & {'odm-fast-research', 'odm-dense-research'}
+    if len(present) != 1:
+        raise ScaffoldError('Expected exactly one supported research launcher in inventory')
+    return present.pop()
+
+
 def replay(bundle: Path, *, dataset: Path | None = None, expected_inventory: list | None = None, expected_manifest_sha: str | None = None, test_jxl: bool = False) -> None:
     port=verify(bundle, expected_manifest_sha=expected_manifest_sha)
     saved=bundle/'conda-inventory.json'
@@ -319,6 +347,9 @@ def replay(bundle: Path, *, dataset: Path | None = None, expected_inventory: lis
         retained=inventory_identities(json.loads(saved.read_text()))
         if expected_inventory is not None and expected_inventory != retained: raise ScaffoldError('Retained Conda inventory differs')
         expected_inventory=retained
+    launcher=research_launcher(expected_inventory)
+    if launcher == 'odm-dense-research' and dataset is not None:
+        raise ScaffoldError('Dense dataset replay requires a separate validated fixture')
     with tempfile.TemporaryDirectory(prefix='odm-private-replay-') as tmp:
         scratch=Path(tmp); project=scratch/'project'; project.mkdir()
         shutil.copy2(bundle/'pixi.toml',project/'pixi.toml'); shutil.copy2(bundle/'pixi.lock',project/'pixi.lock')
@@ -336,7 +367,8 @@ def replay(bundle: Path, *, dataset: Path | None = None, expected_inventory: lis
                 linkage=subprocess.run(['ldd',str(prefix/'bin/ReconstructMesh')],text=True,capture_output=True,check=True)
                 if 'not found' in linkage.stdout + linkage.stderr: raise ScaffoldError('Unresolved TetraFlow runtime library')
                 print('PASS: TetraFlow relocated runtime linkage',flush=True)
-            run([str(prefix/'bin/odm-fast-research'),'--fast-orthophoto','--help'])
+            help_args = ['--fast-orthophoto', '--help'] if launcher == 'odm-fast-research' else ['--help']
+            run([str(prefix/'bin'/launcher), *help_args])
             if test_jxl:
                 test_env = env.copy(); test_env.pop('PYTHONPATH', None); test_env.pop('PYTHONHOME', None)
                 test_env['PATH'] = str(prefix/'bin') + os.pathsep + os.defpath
