@@ -45,3 +45,8 @@ not supersede the existing [bounded source receipt review](tetraflow-source-rece
 3. Continue separate OpenSfM asset and provenance, remaining research packages,
    and transitive build/runtime source reviews. Only after owner decisions should
    publishable identities and a final release solve be selected.
+
+A follow-up [subtree review](odm-siftgpu-archive-review.md) also found that the
+SiftGPU vcpkg metadata declares `BSD-3-Clause`, while the bundled LICENSE and
+35 source files contain the educational/research/non-profit grant wording.
+That discrepancy is unresolved and is not a legal conclusion.
