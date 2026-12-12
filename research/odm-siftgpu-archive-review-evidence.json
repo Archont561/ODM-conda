@@ -2,216 +2,259 @@
   "archive_sha256": "4701b4490c8036bc548f23b949d871bd2c133386051aad051d1f3de912b26014",
   "files": {
     "ports/siftgpu/portfile.cmake": {
+      "git_blob_sha1": "f9d84bec3bc78da0de0e36b50edc4fc01c69fcd6",
       "grant_phrase_match": false,
       "sha256": "c38c9def77fa452edc466f27cc29273aca63e6609555426ec8839e043f7f5503",
       "size": 719
     },
     "ports/siftgpu/source/CMakeLists.txt": {
+      "git_blob_sha1": "65ccd5007922a9d00b84bf7c5c6111e0070e4cdc",
       "grant_phrase_match": false,
       "sha256": "af266f5de53ae2c9f408e9172f7969cba925b89323520788ddf2b916860ec833",
       "size": 5866
     },
     "ports/siftgpu/source/LICENSE": {
+      "git_blob_sha1": "bd343c960ebc76ef1fc3f3e28c89d954240204f1",
       "grant_phrase_match": true,
       "sha256": "1de69f9b6c76d8c5f438ad3e3d6cecb6a20d4d21e278647328aa2603bfee4056",
       "size": 812
     },
     "ports/siftgpu/source/cmake/siftgpuConfig.cmake.in": {
+      "git_blob_sha1": "cfc60f9ddfa06d6b4e975453c2ac1abbac5caeb0",
       "grant_phrase_match": false,
       "sha256": "d08848eca35430143a69bf363a32f87dbc5bb920d8bbb71ab5945584e541303e",
       "size": 1129
     },
     "ports/siftgpu/source/src/CLTexImage.cpp": {
+      "git_blob_sha1": "acdc9e6e5dd248254a2d4d0450381758830b4c11",
       "grant_phrase_match": true,
       "sha256": "702236c3682f30983e740b03456051698a5566e3b354c8bb98fad6d8056756cc",
       "size": 6969
     },
     "ports/siftgpu/source/src/CLTexImage.h": {
+      "git_blob_sha1": "2897cbc8b77a04bcc0d2fed64b999ef84c586812",
       "grant_phrase_match": true,
       "sha256": "c06ddd7f55338e8af8a3519f265a083b5a73b9d86db1dbdbddbf9244b7dddf49",
       "size": 2784
     },
     "ports/siftgpu/source/src/CuTexImage.cpp": {
+      "git_blob_sha1": "d1be75f982813332c74cdd0010617f99d7585750",
       "grant_phrase_match": true,
       "sha256": "8a71e45a232d3f8863cbd650a5ef36eddb243007897c3dd6b57f24374020fcbb",
       "size": 7674
     },
     "ports/siftgpu/source/src/CuTexImage.h": {
+      "git_blob_sha1": "08ebaa3bcdf78233228d07de8a90a24d67cbaf0f",
       "grant_phrase_match": true,
       "sha256": "af56d4c345e5e40cba96f0bba39876fd57fdf80c01e148f43c9b15ee6efb3842",
       "size": 2370
     },
     "ports/siftgpu/source/src/FrameBufferObject.cpp": {
+      "git_blob_sha1": "8646df849aa0530d37afa3b62c9d6fbe8566e912",
       "grant_phrase_match": true,
       "sha256": "43bccbd3cbd9e0efbd2df48f3eb13915ee3a75f5abc549c6d39754f36c222a39",
       "size": 2890
     },
     "ports/siftgpu/source/src/FrameBufferObject.h": {
+      "git_blob_sha1": "e4cc52634a9122e23179a9db6142060d0e7b0fe1",
       "grant_phrase_match": true,
       "sha256": "394ba45e696adc21c33dbb6b97df2c828c75f83f710c69e5eb866fc37e3fcc06",
       "size": 1609
     },
     "ports/siftgpu/source/src/GLTexImage.cpp": {
+      "git_blob_sha1": "2481ac901a33edd4fd387c10ed084055f0ff68b2",
       "grant_phrase_match": true,
       "sha256": "a9948bbcff768885750b8d9cee7a594e15f523b4914aafc8a2c76b0d4a323196",
       "size": 35195
     },
     "ports/siftgpu/source/src/GLTexImage.h": {
+      "git_blob_sha1": "5ad302176d64652c922d163865b215bfbeba4c94",
       "grant_phrase_match": true,
       "sha256": "f91ba54bdbd717b8ac339e26cf3bdaaecea2f31faf5dec8d8611d94b12349efa",
       "size": 5689
     },
     "ports/siftgpu/source/src/GlobalUtil.cpp": {
+      "git_blob_sha1": "521af4af0e40b8d475bd07cb4653d0627ca87f8c",
       "grant_phrase_match": true,
       "sha256": "83cda1c1427571fbf70c9a0158c4399abc1d2afb8020103b9bcb4eadb8201dc7",
       "size": 15624
     },
     "ports/siftgpu/source/src/GlobalUtil.h": {
+      "git_blob_sha1": "a2e755344c7d1ff6813e90375b35edf6675ccd09",
       "grant_phrase_match": true,
       "sha256": "0d2b3e3812c7d6c7c089b702fdcea10482b2c6b8153f41dcf11cca7bba838820",
       "size": 4729
     },
     "ports/siftgpu/source/src/LiteWindow.h": {
+      "git_blob_sha1": "d0aa4472658fdfc6cd771129e63d6603440ce289",
       "grant_phrase_match": false,
       "sha256": "ce79652dc82b1c0c21d29b97fe83aa84e51ae42fa3fcb9cc5c93a3535b7d9918",
       "size": 911
     },
     "ports/siftgpu/source/src/LiteWindowEGL.cpp": {
+      "git_blob_sha1": "b667971ceb00ebea326121bff2294cf63a90cfef",
       "grant_phrase_match": false,
       "sha256": "a8fadf70235d57576911a5f4455835cd833b156d39f15e7de32c69fda00046f9",
       "size": 3297
     },
     "ports/siftgpu/source/src/LiteWindowGLFW.cpp": {
+      "git_blob_sha1": "6d3c87a110b44a4f4d3d13683a869f5f305915ce",
       "grant_phrase_match": false,
       "sha256": "5481f91c0b6bf670241c4fed3721879cc7d13238b41419532c3a13fb9796a5ad",
       "size": 2730
     },
     "ports/siftgpu/source/src/ProgramCG.cpp": {
+      "git_blob_sha1": "b1546c54047de3c188bb9dd7437e093b61f6082e",
       "grant_phrase_match": true,
       "sha256": "9e284608e460559c5faa79089bf29f511c7b2ec4fc4b6fbd967a806278663bf5",
       "size": 94898
     },
     "ports/siftgpu/source/src/ProgramCG.h": {
+      "git_blob_sha1": "6ce072cd56c4a75d12185489b12f9d86c19fa68f",
       "grant_phrase_match": true,
       "sha256": "42419251e8471b01287a7d69c0d8d1f93a1c3a96baad5b7bba864335643450a9",
       "size": 5963
     },
     "ports/siftgpu/source/src/ProgramCL.cpp": {
+      "git_blob_sha1": "28237ad396b25744fda3b9802977426e8ad4362f",
       "grant_phrase_match": true,
       "sha256": "388ec374dde0033d41a09a23e5a1391b4663c68f49fe31efa448184860dcfd9e",
       "size": 64521
     },
     "ports/siftgpu/source/src/ProgramCL.h": {
+      "git_blob_sha1": "e134992b2ff44312c16bc4a4f3ef5bbc6ee209bf",
       "grant_phrase_match": true,
       "sha256": "d3162a7aa19fa09133689996c18fbd47384a09b11bd108ad5150f6f00599ffd1",
       "size": 6110
     },
     "ports/siftgpu/source/src/ProgramCU.cu": {
+      "git_blob_sha1": "d4ff4af113c793e9741b9f8accb8cd98a8785fb4",
       "grant_phrase_match": true,
       "sha256": "df9b7ef5be2a9cb6abb053a50b081fc07ac6283a65cb8f88082836f7d575b41c",
       "size": 62414
     },
     "ports/siftgpu/source/src/ProgramCU.h": {
+      "git_blob_sha1": "36e2ccad4413fc6457f43f05a8db238d1758c359",
       "grant_phrase_match": true,
       "sha256": "d058826e5b618eb84875c0c64b4b511225416ce5a666f2afd76dae499fae6f80",
       "size": 3397
     },
     "ports/siftgpu/source/src/ProgramGLSL.cpp": {
+      "git_blob_sha1": "0857002927930938524ddeb29b15e2fe1276a99f",
       "grant_phrase_match": true,
       "sha256": "0f146971ebd7bc0e91bd41d51e6da904858a410d05ff894cca626c0dac5cdc96",
       "size": 85527
     },
     "ports/siftgpu/source/src/ProgramGLSL.h": {
+      "git_blob_sha1": "21323560fd27b5a24ceb4449a7d231358c5e5e4f",
       "grant_phrase_match": true,
       "sha256": "4b800039e1738a3976a9b49a74603a0872985450578e74f03188b8eb43f478db",
       "size": 9479
     },
     "ports/siftgpu/source/src/ProgramGPU.h": {
+      "git_blob_sha1": "203e52db4325e4b2b9effa02f3fa7e36770611f7",
       "grant_phrase_match": true,
       "sha256": "b16b76f5d067e5b2eefc95b6f153afa7fdca15810a49e6a1af4c62ff39c5291e",
       "size": 1963
     },
     "ports/siftgpu/source/src/PyramidCL.cpp": {
+      "git_blob_sha1": "e2770c386111ff2e5debf34e6cdd477bfaee2211",
       "grant_phrase_match": true,
       "sha256": "d51be700a59dfca2416be075e13d8f064ebd42773b52fa0e5739bb843095b808",
       "size": 29421
     },
     "ports/siftgpu/source/src/PyramidCL.h": {
+      "git_blob_sha1": "e92d736f859334244f46483cc787ad33e744b49e",
       "grant_phrase_match": true,
       "sha256": "4d7710fb8d192c98edf6cd5b2f30b9a906c83d22f04952dcf2d5d0aad43eb2a7",
       "size": 2709
     },
     "ports/siftgpu/source/src/PyramidCU.cpp": {
+      "git_blob_sha1": "98b859a58b5c6a74baafc45ea0f29dd6d464bd8c",
       "grant_phrase_match": true,
       "sha256": "f8f8f7f197f5d16574ab48aaf6428da4cc870029f612b6002170a445fd33be34",
       "size": 31330
     },
     "ports/siftgpu/source/src/PyramidCU.h": {
+      "git_blob_sha1": "efa603b156b65ba7f1e42e4a6d4b50d9a80e8c54",
       "grant_phrase_match": true,
       "sha256": "d7106a0dd084cbe612f3cba880414ee7ba6b7afbdaf5474199c0b4a07ff73d83",
       "size": 2911
     },
     "ports/siftgpu/source/src/PyramidGL.cpp": {
+      "git_blob_sha1": "f71fe47784a45c7575be16eeb712c23da937db07",
       "grant_phrase_match": true,
       "sha256": "c9b15e1f8497d557d9dc76f165184dc3d3a2fb20dd3ef9bde2535bd89b76fb09",
       "size": 70827
     },
     "ports/siftgpu/source/src/PyramidGL.h": {
+      "git_blob_sha1": "a5baafc232ef4818ffa0dc40b7befb693d64e042",
       "grant_phrase_match": true,
       "sha256": "147a4b90b571ed2d996adabbcf2a46a43c75e7fa2fd8c070f50d4ec023c0354a",
       "size": 3840
     },
     "ports/siftgpu/source/src/ShaderMan.cpp": {
+      "git_blob_sha1": "1a4e30e730d40be0a50ecb7ed09a0b08654fb22c",
       "grant_phrase_match": true,
       "sha256": "43134decf4e9b603f6380639c02f61ba39fb38dcad49e2f47a078029d54980c6",
       "size": 7392
     },
     "ports/siftgpu/source/src/ShaderMan.h": {
+      "git_blob_sha1": "b5e49a9ae6a7ba4ebf2b767259fb195e6be0e260",
       "grant_phrase_match": true,
       "sha256": "537fb9aa1b79d775c156cdbad7cb7763c4196a6ed5cb56e3cb21a64360c8a990",
       "size": 3307
     },
     "ports/siftgpu/source/src/SiftGPU.cpp": {
+      "git_blob_sha1": "7dbce0a3208a76bad43b3ac80cfc2b08ac0b4a66",
       "grant_phrase_match": true,
       "sha256": "e3c858b971ab3460b29d6c5087e5f7c902df0854aa2541e725aa711ebe51bee3",
       "size": 39276
     },
     "ports/siftgpu/source/src/SiftGPU.h": {
+      "git_blob_sha1": "f6dd0792e123f1c8bd8842a493eaabcd243d7489",
       "grant_phrase_match": true,
       "sha256": "12b48225c238d0e65eba050bf744f272c2dc22a0fb60675647dd8c41a99c145e",
       "size": 16414
     },
     "ports/siftgpu/source/src/SiftMatch.cpp": {
+      "git_blob_sha1": "0d38fc987f7319af8034ac7696f6ac1f0ac2faa2",
       "grant_phrase_match": true,
       "sha256": "b41d0199f7f1647ca7969d7bfc606ba2611ff6bb0f7cbf0894e0d247f2a50c61",
       "size": 21993
     },
     "ports/siftgpu/source/src/SiftMatch.h": {
+      "git_blob_sha1": "3ca51ffaa963d240dfe2b0a3f0faf3d0555e4730",
       "grant_phrase_match": true,
       "sha256": "94dc7c04f4fcc43d6ba706db10eedcd7ff4f028cce9d736ad4b8e2d40a8eac63",
       "size": 2932
     },
     "ports/siftgpu/source/src/SiftMatchCU.cpp": {
+      "git_blob_sha1": "7de319e2ca21e93257bec69a87b89cabbb5f0efa",
       "grant_phrase_match": true,
       "sha256": "9e3585ac3844db570f1ea39a7e4994c5a60f4545967d25fd6218824259ca42f1",
       "size": 6481
     },
     "ports/siftgpu/source/src/SiftMatchCU.h": {
+      "git_blob_sha1": "8a684485bfd026967bb76c0d618d76a0cc2abe4b",
       "grant_phrase_match": true,
       "sha256": "b2b1ce958944e5aaead269927adbb7ff63216268d9a0a03697713fce730cfe7f",
       "size": 2222
     },
     "ports/siftgpu/source/src/SiftPyramid.cpp": {
+      "git_blob_sha1": "0fdd52cc2bfd9e519a6e4f3e57215e018fdedb63",
       "grant_phrase_match": true,
       "sha256": "03648273e53e4ed349ef0739a84fb5335bbdb6d68fde02442c4c2bbc5ad21228",
       "size": 10872
     },
     "ports/siftgpu/source/src/SiftPyramid.h": {
+      "git_blob_sha1": "0845e630c4f29294d655aafffdab56d2b837e7d4",
       "grant_phrase_match": true,
       "sha256": "f5703e9a0884e7d528850a7041f51e653dbd8c6a3af1b3b1cd594410ff7ed58d",
       "size": 6330
     },
     "ports/siftgpu/vcpkg.json": {
+      "git_blob_sha1": "4dbdffa4d55d98615e297500e290534c2857ce49",
       "grant_phrase_match": false,
       "sha256": "d18768f79513b659ba281dc290bd13aa9b8ff43ae25cb514a04848b4cbe9df9e",
       "size": 765

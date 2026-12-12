@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import tarfile
@@ -27,6 +28,9 @@ def test_review_anchors_subtree_and_compares_metadata(tmp_path, monkeypatch):
     assert result['subtree_file_count'] == 3
     assert result['grant_phrase_file_count'] == 2
     assert result['vcpkg_declared_license'] == 'BSD-3-Clause'
+    text = b'educational, research and non-profit purposes'
+    blob = hashlib.sha1(b'blob ' + str(len(text)).encode() + b'\0' + text).hexdigest()
+    assert result['files']['ports/siftgpu/source/LICENSE']['git_blob_sha1'] == blob
     path.write_bytes(b'wrong')
     with pytest.raises(ScaffoldError, match='archive'):
         review.review(path)
@@ -59,3 +63,13 @@ def test_evidence_includes_grant_and_inconsistent_declaration():
     assert evidence['vcpkg_declared_license'] == 'BSD-3-Clause'
     assert evidence['files']['ports/siftgpu/source/LICENSE']['grant_phrase_match']
     assert not evidence['files']['ports/siftgpu/vcpkg.json']['grant_phrase_match']
+
+
+def test_recorded_provenance_counts_and_pinned_archive_agree():
+    inventory = json.loads((ROOT/'research/odm-siftgpu-archive-review-evidence.json').read_text())
+    history = json.loads((ROOT/'research/odm-siftgpu-provenance-evidence.json').read_text())
+    assert history['pinned_archive_sha256'] == inventory['archive_sha256']
+    assert history['github_recursive_tree_truncated'] is False
+    assert history['archive_subtree_files'] == history['pinned_tree_matching_blobs'] == len(inventory['files']) == 43
+    assert history['same_as_introduction_blobs'] == 42
+    assert history['changed_blobs'] == ['ports/siftgpu/source/CMakeLists.txt']

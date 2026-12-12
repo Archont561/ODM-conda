@@ -1,0 +1,20 @@
+{
+  "archive_subtree_files": 43,
+  "changed_blobs": [
+    "ports/siftgpu/source/CMakeLists.txt"
+  ],
+  "cmake_later_history_commit": "b2f21a032376972dcafc3a402a4618ecd6f35b73",
+  "github_recursive_tree_truncated": false,
+  "introduction_added_files": 43,
+  "introduction_commit": "565ae5b4c490b62752c94295b60e0cd00d27fb6e",
+  "introduction_date": "2026-04-05T23:28:56Z",
+  "introduction_subject": "sfm: implement Structure-from-Motion",
+  "parent_commits": [
+    "ca991d50964ad2cfabc94c88d61a444999670a5d"
+  ],
+  "pinned_archive_sha256": "4701b4490c8036bc548f23b949d871bd2c133386051aad051d1f3de912b26014",
+  "pinned_commit": "0aebb63a7dc72f2831615b441fdf2f474d7a0ea0",
+  "pinned_tree_matching_blobs": 43,
+  "scope": "GitHub-reported history and blob identity, not author provenance or rights clearance",
+  "same_as_introduction_blobs": 42
+}

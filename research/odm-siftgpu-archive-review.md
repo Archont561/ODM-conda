@@ -46,3 +46,7 @@ not approve the full OpenMVS archive, its Eigen input, or any release gate.
   handoff before choosing any exclusion; inspect remaining third-party files.
 - Complete OpenSfM assets and provenance and the other exact package/source
   reviews; retain owner-controlled gates until all decisions and tests exist.
+
+A further [bounded Git history review](odm-siftgpu-provenance-review.md)
+matched all 43 archive files to the pinned upstream Git tree. It does not
+resolve the source's earlier provenance or the notice/metadata discrepancy.

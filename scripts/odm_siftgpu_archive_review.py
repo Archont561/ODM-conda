@@ -48,7 +48,8 @@ def review(path: Path) -> dict:
                 digest = hashlib.sha256(data).hexdigest()
                 if digest != inventory['files'][relative]['sha256']:
                     raise ScaffoldError('Subtree member differs from verified snapshot')
-                records[relative] = {'sha256': digest, 'size': len(data),
+                blob = hashlib.sha1(b'blob ' + str(len(data)).encode('ascii') + b'\0' + data).hexdigest()
+                records[relative] = {'sha256': digest, 'git_blob_sha1': blob, 'size': len(data),
                                      'grant_phrase_match': bool(EDUCATIONAL_GRANT.search(data))}
                 if relative == PREFIX + 'vcpkg.json':
                     metadata = json.loads(data)
