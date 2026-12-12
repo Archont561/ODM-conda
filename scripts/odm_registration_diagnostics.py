@@ -209,7 +209,9 @@ def registration_probe(base, repeat, gdal):
                                                        'repeat':neighborhood(repeat,other_band,invr)}
     return result
 
-def run(prefix, dataset, root):
+def run(prefix, dataset, root, repeats=4):
+    if type(repeats) is not int or not 1 <= repeats <= 4:
+        raise ValueError('repeats must be an integer between 1 and 4')
     from osgeo import gdal, osr
     from osgeo import gdal_array  # noqa: F401 - verifies installed raster bindings
     gdal.UseExceptions()
@@ -234,7 +236,7 @@ def run(prefix, dataset, root):
     env.update({'PATH':str(prefix/'bin')+os.pathsep+os.defpath, 'PROJ_DATA':str(prefix/'share/proj'),
                 'PROJ_LIB':str(prefix/'share/proj'), 'PROJ_NETWORK':'OFF', 'PYTHONNOUSERSITE':'1'})
     projects = root / 'projects'; projects.mkdir(parents=True)
-    cases = [(f'repeat{i}', initial, 60) for i in range(4)]
+    cases = [(f'repeat{i}', initial, 60) for i in range(repeats)]
     samples, sizes, configs, raster_paths, coverage, failures = [], [], [], [], [], []
     master_hashes = None
     for name, gcp, altitude in cases:
@@ -363,8 +365,9 @@ def main():
     parser.add_argument('--prefix', type=Path, required=True)
     parser.add_argument('--dataset', type=Path, required=True)
     parser.add_argument('--work', type=Path, required=True)
+    parser.add_argument('--repeats', type=int, choices=range(1, 5), default=4)
     args = parser.parse_args()
-    result = run(args.prefix.resolve(), args.dataset.resolve(), args.work.resolve())
+    result = run(args.prefix.resolve(), args.dataset.resolve(), args.work.resolve(), args.repeats)
     # Keep each sanitized pair below hosted annotation size limits. A wrapper
     # must explicitly forward these lines, rather than only the combined report.
     for index, probe in enumerate(result['registration_probes'], 1):

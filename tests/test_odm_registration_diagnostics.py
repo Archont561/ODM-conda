@@ -134,7 +134,7 @@ def test_main_emits_separate_sanitized_pair_lines(monkeypatch, capsys, tmp_path)
 
     result = {'registration_probes': [{'spatial_holdout': {'test_count': 2}},
                                       {'spatial_holdout': {'test_count': 3}}]}
-    monkeypatch.setattr(fixture, 'run', lambda prefix, dataset, root: result)
+    monkeypatch.setattr(fixture, 'run', lambda prefix, dataset, root, repeats: result)
     monkeypatch.setattr(sys, 'argv', ['fixture', '--prefix', str(tmp_path),
                                       '--dataset', str(tmp_path), '--work', str(tmp_path)])
     fixture.main()
@@ -143,3 +143,10 @@ def test_main_emits_separate_sanitized_pair_lines(monkeypatch, capsys, tmp_path)
     assert [json.loads(line.split(' ', 1)[1])['repeat_index'] for line in pair_lines] == [1, 2]
     assert all(len(line) < 4096 for line in pair_lines)
     assert lines[-1].startswith('REGISTRATION_DIAGNOSTIC_REPORT ')
+
+
+def test_repeat_count_is_bounded_before_any_raster_dependency():
+    from odm_registration_diagnostics import run
+    for value in (0, 5, True, '1'):
+        with pytest.raises(ValueError, match='repeats'):
+            run(None, None, None, repeats=value)
