@@ -30,9 +30,11 @@ def package_metadata(index, info, payload, digest):
         license_value = 'UNRECOGNIZED_METADATA'
     notices = [name for name in info if name.startswith('info/licenses/')]
     installed = [name for name in payload if name.startswith('share/licenses/')]
+    dist_info = [name for name in payload if re.search(r'(?:^|/)[^/]+\.dist-info/licenses/', name)]
     return {'name': index['name'], 'version': index['version'], 'build': index['build'],
             'sha256': digest, 'declared_license': license_value,
-            'metadata_license_file_count': len(notices), 'installed_share_license_file_count': len(installed)}
+            'metadata_license_file_count': len(notices), 'installed_share_license_file_count': len(installed),
+            'installed_dist_info_license_file_count': len(dist_info)}
 
 
 def summarize(bundle, manifest_sha):

@@ -10,9 +10,10 @@ def test_metadata_counts_are_not_license_approval():
     index = {'name': 'sample', 'version': '1', 'build': 'research_0',
              'subdir': 'linux-64', 'license': 'LicenseRef-Unreviewed'}
     result = review.package_metadata(index, {'info/licenses/LICENSE': b'license'},
-                                     {'share/licenses/sample/NOTICE': b'notice'}, 'a'*64)
+                                     {'share/licenses/sample/NOTICE': b'notice', 'lib/python/site-packages/sample.dist-info/licenses/LICENSE': b'license'}, 'a'*64)
     assert result['declared_license'] == 'LicenseRef-Unreviewed'
     assert result['metadata_license_file_count'] == result['installed_share_license_file_count'] == 1
+    assert result['installed_dist_info_license_file_count'] == 1
     assert review.package_metadata(index | {'license': 'unsafe\nvalue'}, {}, {}, 'a'*64)['declared_license'] == 'UNRECOGNIZED_METADATA'
     with pytest.raises(ScaffoldError):
         review.package_metadata(index | {'name': '../unsafe'}, {}, {}, 'a'*64)
