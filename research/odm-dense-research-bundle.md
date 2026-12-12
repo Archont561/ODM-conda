@@ -46,3 +46,5 @@ separate fixture. Offline replay, independent-machine replay, a complete source
 bundle, licensing clearance, full ODM capability and release approval are not
 established. [Evidence](odm-dense-research-bundle-evidence.json) includes exact
 candidate identities and limitations.
+
+For a complete walkthrough, including an optional independent reconstruction, see [testing on another VM](odm-dense-vm-testing.md).
