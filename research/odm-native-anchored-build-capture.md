@@ -40,3 +40,7 @@ same verified inputs, run the existing audits and compare complete packages and
 ELFs with each other and the anchors. The previous fresh-solve comparisons
 remain valid observations but are not controlled rebuilds. Rights and owner
 release gates remain separate.
+
+A later [VM report and local follow-up](odm-native-vm-followup.md) distinguish
+the correct dense-alternative and reduced-OpenSfM source graphs from the
+historical/full graphs. The reported VM run did not finish either package.
