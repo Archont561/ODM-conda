@@ -34,3 +34,26 @@ def test_manifest_rejects_wrong_identity_or_unsafe_paths():
         member_records({'bin/a\nsecret': b'a'})
     with pytest.raises(ScaffoldError, match='Unsafe'):
         member_records({'../escape': b'a'})
+
+
+def test_hosted_pm1_manifest_is_anchored_and_bounded():
+    import hashlib
+    import json
+    from common import ROOT
+    from opensfm_assets_fixture import ASSETS
+
+    report = json.loads((ROOT/'research/opensfm-full-pm1-payload-manifest.json').read_text())
+    canonical = json.dumps(report, sort_keys=True, separators=(',', ':')).encode()
+    assert hashlib.sha256(canonical).hexdigest() == '5ad9d1c89a8f7ba7f23ecd92ffa841e7b844d3cb634d2f260c81991c30c68201'
+    assert report['package']['sha256'] == '79f98f17e8d517d3cd9a22c7c77209e8e2b54dba5990286c69d318f17a74703f'
+    assert report['package']['build'] == 'research_opencv413_pm1_873e7db_5'
+    assert report['payload_count'] == len(report['payload']) == 134
+    assert report['info_count'] == len(report['info']) == 9
+    assert sum(entry['kind'] == 'elf' for entry in report['payload']) == 8
+    entries = {entry['path']: entry for entry in report['payload']}
+    for name, digest in ASSETS.items():
+        assert entries['lib/python3.12/site-packages/opensfm/' + name]['sha256'] == digest
+    db = entries['lib/python3.12/site-packages/opensfm/data/sensor_data.sqlite']
+    assert db['sha256'] == '45e7b0ed2d9978ae236ae522497514ded59ffd83f76bc0180555a36b2562fa31'
+    assert db['kind'] == 'sqlite'
+    assert report['validation']['fresh_retest'] == 'passed'
