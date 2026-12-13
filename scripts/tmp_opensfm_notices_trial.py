@@ -25,5 +25,7 @@ with tempfile.TemporaryDirectory(prefix='opensfm-notices-trial-', dir='/tmp') as
                'runtime_depends': index['depends'], 'payload_count': len(payload),
                'info_count': len(info), 'notices': NOTICES,
                'validation': ['build_and_package_tests', 'fresh_retest', 'bounded_existing_audit', 'two_notice_hashes']}
-    print('NOTICE_TRIAL_METADATA=' + json.dumps(records, sort_keys=True), flush=True)
+    compact = json.dumps(records, sort_keys=True, separators=(',', ':'))
+    print('NOTICE_TRIAL_METADATA=' + compact, flush=True)
+    print('::notice title=OpenSfM notice trial metadata::' + compact, flush=True)
 print('Temporary package and sources discarded; no artifact uploaded.', flush=True)
