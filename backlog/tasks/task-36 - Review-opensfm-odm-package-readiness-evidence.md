@@ -4,7 +4,7 @@ title: Review opensfm-odm package-readiness evidence
 status: In Progress
 assignee: []
 created_date: '2026-10-26 20:59'
-updated_date: '2026-12-13 15:03'
+updated_date: '2026-12-13 15:09'
 labels:
   - packaging
   - review
@@ -61,4 +61,6 @@ Compared the README-pinned 2017 OpenMVS header against the 2017 OpenSfM header: 
 Focused grant review: GitHub reports the two pinned vocabulary Git blob IDs match Mapillary introduction/rename commits; those commits carry a Mapillary BSD-style two-condition root LICENSE (SHA256 541dafb605fb0f23df51c92cd6c8970a4d10d5e7bb7be9e6f91df798d997ec9e), and pinned fork setup.py lists both assets and declares BSD. This is affirmative upstream evidence, not proof of every third-party grant. Training inputs remain unidentified; uncertainty is not proof of infringement or that permission from each input owner is necessarily required. See research/opensfm-full-pm1-payload-review.md. Qualified review and owner decisions remain open.
 
 Reconciled the user-supplied independent review against the pm1 manifest, source-copy logic and overlap scanner in research/opensfm-full-pm1-payload-review.md. Fork AGPL text is present in upstream-LICENSE.txt; no separately named OpenMVS notice was recorded. Independent 3800/3801 sensor result differs from our 3814/3815 and the reviewer code was not supplied, so exact reproduction remains open. Documented precise starts-with normalization and exact value join. A written source offer is not universally the only compliance method. No qualified grant determination or release approval is inferred.
+
+Independent reviewer withdrew their divergent sensor counts and reported exact reproduction of the 3814/3815 count after correcting make-prefix handling and whitespace collapsing; their reimplementation was not supplied. Updated denominator, heuristic limitations and unmatched row in research/odm-sensor-source-overlap.md. Independently checked supplied unmatched key/value against hash-verified pinned inputs; rights and attribution remain unresolved.
 <!-- SECTION:NOTES:END -->

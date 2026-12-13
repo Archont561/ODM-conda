@@ -14,9 +14,12 @@ committed or uploaded.
   normalized keys, all matching SQLite values; SQLite has **3,815** other keys.
 - The historical AliceVision file yields **7,445** normalized keys after
   retaining the first valid occurrence; 27 duplicate keys were ignored.
-  **3,814 of the 3,815** SQLite-only keys match its normalized key and numeric
-  value. Matching is evidence of overlap, **not proof of direct copying**,
-  source lineage, database rights or authority to sublicense.
+  **3,814 of the 3,815 SQLite keys absent from JSON** (50.7% of all 7,523
+  SQLite rows) match its normalized key and numeric value. The single unmatched
+  SQLite key is `hasselblad l2d-20c`, with focal value `17.5`; the historical
+  AliceVision input has no `l2d-20c` substring. Matching is evidence of overlap,
+  **not proof of direct copying**, source lineage, database rights or authority
+  to sublicense.
 - The matching historical AliceVision rows contain multiple source labels.
   The evidence counts label **occurrences** among the 3,814 matches; a row can
   have more than one label, and spelling variants are left separate. The
@@ -52,7 +55,9 @@ model, then lowercases. It retains the first valid row for each normalized key.
 The final join requires exact equality of both the normalized key and numeric
 value; it is not an arbitrary substring/containment join. It emits only aggregate
 counts and source labels. Different normalization, duplicate handling, parsing,
-input versions or join policies can produce different results. Snapshot checks
+input versions or join policies can produce different results. The starts-with
+rule is a deliberate heuristic, not a general camera-name equivalence rule;
+always prepending `make + ' ' + model` would change the counts. Snapshot checks
 do not establish who authored data or its license. No owner release gate changes
 follow.
 

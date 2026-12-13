@@ -145,18 +145,17 @@ scripts were not provided, so differing methods cannot yet be rerun side by side
   `20b067f86de375aae6db0f283ab2e65de24d537733b89bd58432c101259d84cf`,
   copied from the fork's AGPLv3 root LICENSE. Its presence does not settle the
   header's grant or all required copyright/attribution notices.
-- **Sensor comparison:** the independent review reports 3,800/3,801 matches,
-  7,509 normalized SQLite keys and calls this a reproduction of 3,814/3,815.
-  These are different results, not an exact reproduction. Our scanner rejects
-  lowercase key collisions, records 7,523 normalized SQLite keys and uses the
-  specific starts-with construction and exact key/value comparison documented
-  in the [overlap review](odm-sensor-source-overlap.md#reproduce-locally), not
-  a general containment join. The report's alternative figures use different
-  stated denominators and lack code, so they cannot yet be directly compared
-  or independently verified. Normalization and duplicate policy matter; neither
-  result proves copying, an applicable grant or infringement. Request the
-  reviewer's code, exact input hashes, parsing rules and denominators for a
-  reproducible comparison if this discrepancy is to be resolved.
+- **Sensor comparison:** the reviewer subsequently withdrew their earlier
+  3,800/3,801 and 7,509-key figures and reported exactly reproducing all our
+  figures from hash-matched inputs, after correcting their make-prefix and
+  whitespace normalization. This is a reviewer-reported reproduction; their
+  reimplementation was not supplied. Our scanner rejects lowercase key
+  collisions, records 7,523 normalized SQLite keys, and uses the starts-with
+  construction and exact key/value comparison documented in the
+  [overlap review](odm-sensor-source-overlap.md#reproduce-locally), not a general
+  containment join. The reported count discrepancy is resolved; different
+  normalization and duplicate policies can still change results. Matching
+  does not prove copying, an applicable grant or infringement.
 - **Source handoff:** `SOURCE.txt` expressly says local research only, and the
   disposable package was not a corresponding-source distribution. A complete
   source-compliance plan for the final actual distribution remains needed. Do
