@@ -275,6 +275,64 @@ notices verbatim; add clarifications separately where necessary. Do not rely on
    binary ordering. A written offer is not universally the only mechanism;
    ephemeral CI artifacts and this metadata manifest are not the source handoff.
 
+### Manual VM capture (private research only)
+
+The VM is not assumed to be connected to this session. The following prepares a
+**new** private research trial, not the discarded run above or a production
+release. Replace `/path/to/private-disk` with an existing private directory.
+Use a disk-backed directory with sufficient RAM/disk; do not upload
+sources, databases, binaries, build prefixes or unreviewed logs. Keep existing
+owner release gates closed. Commands assume a clean checkout of this branch and
+Pixi; the VM operator must select or create a fresh runtime prefix containing
+this exact local candidate before capture. Do not submit credentials or signed
+URLs in reports.
+
+```sh
+pixi install --locked
+WORK="$(mktemp -d /path/to/private-disk/opensfm-trial.XXXXXXXX)"
+export WORK
+PYTHONPATH=scripts pixi run python -c 'from pathlib import Path; import os; from prepare_opensfm_notices_trial import prepare_trial; prepare_trial(Path(os.environ["WORK"])/"stage")'
+pixi run rattler-build build --recipe "$WORK/stage/research/recipes/opensfm-odm/recipe.yaml" \
+  --target-platform linux-64 --variant-config recipes/variants.yaml \
+  --channel conda-forge --channel-priority strict --keep-build \
+  --output-dir "$WORK/output" --log-style plain
+```
+
+The preparation module is in `scripts`; use `PYTHONPATH=scripts` on the
+preparation command when it is not already on the Python path. Identify the
+single produced `.conda` file and run `pixi run rattler-build test
+--package-file "$PACKAGE" --channel conda-forge --channel-priority strict`
+and `pixi run python scripts/audit_open_research.py opensfm-odm "$PACKAGE"`.
+The latter includes the payload checks and RPATH audit. Independently install
+the exact package in a fresh runtime prefix and find the retained build and host
+prefixes under the output build tree. Then use:
+
+```sh
+pixi run python scripts/opensfm_private_candidate_inventory.py \
+  --package "$PACKAGE" --build "$BUILD_PREFIX" --host "$HOST_PREFIX" \
+  --runtime "$RUNTIME_PREFIX" > "$WORK/candidate-metadata.json"
+```
+
+This tool snapshots and verifies candidate identity, bounded payload, SQLite
+and two notice hashes; records only selected package identity, license metadata
+and Conda metadata SHA256 values for the three supplied prefixes; and rejects
+missing hashes. It requires distinct prefixes and runtime metadata matching the
+candidate's version, build, platform and archive hash. Some Conda installations
+may omit SHA256 metadata, including for a local package; such inputs are rejected
+rather than silently accepted, and need independent investigation. The tool
+has only synthetic unit tests, not a completed VM run.
+It deliberately omits URLs and file lists. **Review the JSON before sharing**:
+package names, versions, builds and license metadata still reveal environment
+information. The supplied prefixes are caller assertions, not proven to be the
+ones used to build/test the candidate; metadata hashes are not independent
+verification of archive or installed bytes. The tool does not check RPATH,
+source closure, license rights, relocation, full BoW/VLAD, ODM integration or
+reproducibility. Capture the actual source references, binary archive hashes,
+exact solver records and appropriately licensed integration evidence separately;
+revalidate final production inputs and corresponding-source delivery once rights
+and owner decisions are in place. A shared metadata record is not permission to
+publish the underlying files.
+
 No source archive, dataset or binary is being published by this plan. A qualified
 reviewer and the owner must settle which grants and obligations apply, whether
 these inputs can be distributed and which notices/source must accompany the

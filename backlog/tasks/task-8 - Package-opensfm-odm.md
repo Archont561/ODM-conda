@@ -4,7 +4,7 @@ title: Package opensfm-odm
 status: In Progress
 assignee: []
 created_date: '2026-10-26 19:05'
-updated_date: '2026-10-28 22:29'
+updated_date: '2026-12-13 16:27'
 labels:
   - component
   - opensfm-odm
@@ -62,4 +62,6 @@ Further research (2026-10-28): adding a temporary -DGLOG_USE_GLOG_EXPORT flag an
 2026-10-28: local-only research build 1 now includes the SHA256-pinned historical psutil BSD-3-Clause notice alongside vmem GPL text, and research audit fails on missing or altered notice. This is conservative notice inclusion, not proof of exact provenance or license compatibility. Full attribution, vocabulary and sensor rights, corresponding source, qualified review and a new native OpenSfM build/retest/audit remain open; no release gate changed.
 
 2026-10-28: owner-dispatched local-only OpenSfM build 1 run https://github.com/Archont561/ODM-conda/actions/runs/40779183804 at 147b0584b42977b1f52e6cc65aeeb56ce1a99fc7 passed native build, fresh retest and limited research audit, including the new notice checks. Temporary outputs removed and no artifact uploaded; provenance, licensing and release approval remain open.
+
+Prepared a manual, private VM research procedure and scripts/opensfm_private_candidate_inventory.py to snapshot and audit a distinct OpenCV 4.13 notice-trial package, verify full SQLite and added notice hashes, and inventory caller-supplied build/host/runtime Conda metadata with no URLs. Runtime identity and SHA256 metadata must match; prefixes must be distinct. Unit tests use synthetic data; no VM execution, dependency source closure, corresponding-source offer, legal clearance, production candidate or release approval is asserted. See research/opensfm-full-pm1-payload-review.md.
 <!-- SECTION:NOTES:END -->
