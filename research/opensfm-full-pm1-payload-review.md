@@ -56,10 +56,44 @@ These comparisons establish bounded byte correspondence, not authorship, a
 complete history, the actual applicable grant or redistribution permission.
 Qualified review must determine the exact notice and source obligations.
 
+### Earlier README-pinned header comparison
+
+The fork's `README.opensfm` names OpenMVS revision
+[`a3b360016660a1397f6eb6c070c2c19bbb4c7590`](https://github.com/cdcseacave/openMVS/tree/a3b360016660a1397f6eb6c070c2c19bbb4c7590)
+and states BSD. At that revision, `libs/MVS/Interface.h` is 13,749 bytes,
+SHA256 `dfc08353c52f141430176453d9fd579965f85dd8973f90232a7a9beb6be61e79`;
+it is byte-for-byte identical to the header in the OpenSfM tree at
+[`77d21a4396a5e8c046ed495eb8744b27ec59acc6`](https://github.com/mapillary/OpenSfM/commit/77d21a4396a5e8c046ed495eb8744b27ec59acc6).
+The current pinned OpenSfM header is 21,818 bytes and is **not** the same file
+as that older header. OpenSfM's path history includes later updates, including
+`bb804ad32acb`. The root OpenMVS `LICENSE` at both the README-pinned 2017
+revision and the 2021 revision above contains AGPLv3 text; both root license
+files have SHA256 `0f072d4a0ef59e7f6864bb45629c37417ccef63025b58f4073109d1c830bc55f`.
+These bounded comparisons establish that the README's version identifies an
+older matching header, not the version now shipped as source input. They do not
+resolve any file-specific or separate grant, identify all copyright holders, or
+prove how much header code enters a compiled binary. Reviewers should determine
+whether a separate BSD grant covers the old and later versions, the source and
+notice treatment for the actual compiled header, and the evidence supporting
+that determination. No upstream contact or authorization is implied.
+
 ## Next steps
 
 Review the header grant and source handoff, full sensor and vocabulary rights,
-vmem, dependency closure and notices. Build a new production identity only
-when source and owner decisions support it; retest the final exact artifacts in
-fresh/relocated prefixes and ODM integration, then obtain separate owner gate
-and publication approvals. The captured metadata does not change any gate.
+vmem, dependency closure and notices. The specific questions below remain open;
+no response or approval is recorded for any of them.
+
+| Input | Evidence to review | Decision needed before distribution |
+| --- | --- | --- |
+| OpenMVS `Interface.h` | Pinned header hashes and historical comparisons above; `README.opensfm`; relevant upstream grants | What grant covers each version actually compiled, which notice and corresponding source must be provided? |
+| Sensor SQLite, JSON and calibration | [Asset notice review](odm-opensfm-asset-notice-review.md) and [SQLite overlap](odm-sensor-source-overlap.md) | What grants cover the initial and later contributions, including SQLite-only rows and calibration; what attribution and source apply? |
+| Both vocabularies | [Vocabulary history](open-components-license-review.md#opensfm-asset-and-vmem-provenance-leads-2026-10-29), hashes in the manifest | What were the training inputs, and what evidence authorizes redistribution of each trained asset? |
+| OpenSfM, vmem and dependencies | [Git scan](odm-opensfm-git-license-scan.md), [vmem evidence](open-components-license-review.md#vmem-provenance-follow-up-2026-10-28), exact final solve | Which grants apply, which notices must ship, and what is the complete corresponding-source and modification handoff? |
+
+If acceptable evidence cannot be obtained, a replacement must be separately
+sourced, reviewed and functionally tested; a scoped package is a different
+product decision, not an automatic substitute for the requested full assets.
+Build a new production identity only when source and owner decisions support
+it; retest the final exact artifacts in fresh/relocated prefixes and ODM
+integration, then obtain separate owner gate and publication approvals. The
+captured metadata does not change any gate.

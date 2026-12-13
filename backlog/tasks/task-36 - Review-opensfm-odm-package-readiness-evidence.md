@@ -4,7 +4,7 @@ title: Review opensfm-odm package-readiness evidence
 status: In Progress
 assignee: []
 created_date: '2026-10-26 20:59'
-updated_date: '2026-10-30 15:12'
+updated_date: '2026-12-13 14:06'
 labels:
   - packaging
   - review
@@ -55,4 +55,6 @@ Pinned SQLite has 7523 rows: all 3708 lowercased OpenSfM JSON entries match exac
 Run 40973960114 completed one Seneca fast-orthophoto scenario after verified vocabularies and SQLite were deleted from the disposable installed prefix; JSON fallback confirmed. No modified package or corresponding-source archive built; modes requiring the vocabularies, cameras outside JSON and source/data rights remain open. See research/odm-fast-orthophoto-prototype.md.
 
 Run 41072814562 used the actual scoped package built from reduced source for successful Seneca; mode guards, JSON fallback and audit passed. Source graph still requires private original, pybind11, vmem and external dependencies; rights and corresponding-source review remain open.
+
+Compared the README-pinned 2017 OpenMVS header against the 2017 OpenSfM header: exact SHA256 match dfc08353c52f141430176453d9fd579965f85dd8973f90232a7a9beb6be61e79. The current pinned header differs; the 2017 and 2021 OpenMVS root LICENSE files both contain AGPLv3 text and have SHA256 0f072d4a0ef59e7f6864bb45629c37417ccef63025b58f4073109d1c830bc55f. See research/opensfm-full-pm1-payload-review.md for bounded comparisons and unanswered review questions. No file-specific grant, source closure or release approval is inferred.
 <!-- SECTION:NOTES:END -->
