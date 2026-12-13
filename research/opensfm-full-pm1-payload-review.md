@@ -188,6 +188,56 @@ remain open. The reviewer identifies useful engineering work; none of this
 reconciliation changes a gate or converts the discarded research build into a
 release artifact.
 
+## Prepared notice and corresponding-source plan
+
+This is preparation for independent rights review and a later production
+candidate. **It is not a complete notice set, source offer, permission to
+redistribute, or a change to the research recipe or release gates.** The two
+verbatim historical texts below have been prepared in the repository with
+regression-tested SHA256s. They were **not** present as separately named
+notices in the discarded pm1 payload, and are not yet wired into a package.
+
+| Prepared text | Source and SHA256 | Use and limitation |
+| --- | --- | --- |
+| [Mapillary OpenSfM BSD text](notices/mapillary-opensfm-2019-BSD-2-Clause.txt) | [Mapillary `d8cabec` LICENSE](https://github.com/mapillary/OpenSfM/blob/d8cabec9e8a510d0c1c3a5be97dd8f6657ef09f9/LICENSE), `541dafb605fb0f23df51c92cd6c8970a4d10d5e7bb7be9e6f91df798d997ec9e` | Historical evidence and a candidate notice for reviewed upstream contributions; applicability to every asset requires review. |
+| [OpenSfM third-party OpenMVS README](notices/opensfm-openmvs-README.opensfm.txt) | [Pinned ODM fork README](https://github.com/OpenDroneMap/OpenSfM/blob/c5328439465e6ace011f39077d1077d7b1cdd65d/opensfm/src/third_party/openmvs/README.opensfm), `92939dfef2397588f3f7969b991b8b70a1d7eaaf43dac55d21a696d507bb0c39` | Preserve the original BSD assertion for the old header as evidence; this is **not a license text or resolution** for the newer header. |
+
+The existing pm1 manifest lists the fork AGPL text, packaging MIT, sensor
+readme, vmem GPL, psutil BSD, AKAZE, VLFeat and pybind11 notices. Review their
+scope and required copyright/attribution, add any missing applicable texts to
+the final package, and test exact installed and Conda metadata contents. The
+manifest establishes file hashes, not full license coverage. Preserve upstream
+notices verbatim; add clarifications separately where necessary. Do not rely on
+`licenses.csv` as the final dependency inventory.
+
+### Source material to identify and retain privately
+
+1. The exact primary OpenSfM archive at `c5328439465e6ace011f39077d1077d7b1cdd65d`
+   (SHA256 `2bd9ec9ed20c5b426ff2808734e0a8849e2375038e378105f97128e48d704f8e`),
+   separately pinned pybind11 and vmem archives in the research recipe, all
+   recipe patches and their source-revision correspondence. The Ceres-config
+   patch changes OpenSfM CMake files, not Ceres itself.
+2. Exact recipe, builder, fixtures, variants, configuration and scripts used to
+   compile and install the candidate, plus modification notices where applicable.
+   Include the selected full sensor and vocabulary assets in the scope of the
+   rights and source review; do not assume they can be separately redistributed.
+3. A record of the final **actual** build, host and run solve, with versions,
+   builds, channels and verified source identities. Inventory dynamic libraries,
+   linked static code and relevant headers. Evaluate obligations for each input
+   and how it is distributed; not every dependency necessarily requires its
+   notice or source inside the OpenSfM archive. The earlier fresh solve is not a
+   lock or a complete source inventory for a future candidate.
+4. A reviewed, durable source-availability method appropriate to the applicable
+   grants, distribution channel and deployment. Verify the mechanism, access,
+   content and retention before any binary release, and preserve source-before-
+   binary ordering. A written offer is not universally the only mechanism;
+   ephemeral CI artifacts and this metadata manifest are not the source handoff.
+
+No source archive, dataset or binary is being published by this plan. A qualified
+reviewer and the owner must settle which grants and obligations apply, whether
+these inputs can be distributed and which notices/source must accompany the
+exact candidate. No affirmative grant or approval is inferred from preparation.
+
 ## Next steps
 
 Review the header grant and source handoff, full sensor and vocabulary rights,
