@@ -1,0 +1,880 @@
+{
+  "info": [
+    {
+      "kind": "other",
+      "path": "info/about.json",
+      "sha256": "3281ab3ab3ec8996096df9290d29a3a2ea092d86183a8bbffff616be8f4acb70",
+      "size": 231
+    },
+    {
+      "kind": "other",
+      "path": "info/hash_input.json",
+      "sha256": "13ba2c98c7415bf4f9dd5a1ada77d980b5a282b0fa203e14b460ee01c11e0afa",
+      "size": 184
+    },
+    {
+      "kind": "other",
+      "path": "info/index.json",
+      "sha256": "abb6eb9b3d4f903111d65bc3ab4e1e9cd5547e1a262df77c393d769cc268bd38",
+      "size": 1576
+    },
+    {
+      "kind": "other",
+      "path": "info/paths.json",
+      "sha256": "1ea3e87332eb8b890b45f9759004ea6d38d9efb80aa3356fa1ea118365173888",
+      "size": 32318
+    },
+    {
+      "kind": "other",
+      "path": "info/recipe/patches/0001-ceres-config.patch",
+      "sha256": "1cbf2c8044e0281368c8802205f14816fc3b635fb419a7d8fa3570603fdfd773",
+      "size": 2386
+    },
+    {
+      "kind": "other",
+      "path": "info/recipe/recipe.yaml",
+      "sha256": "b3d4b4dd6a831244e9a532498de344ac6f4d103c7abc9ef75824d5ccdd280069",
+      "size": 3118
+    },
+    {
+      "kind": "other",
+      "path": "info/recipe/rendered_recipe.yaml",
+      "sha256": "8207ea325c8df970261379e2f48a07db78afb888e06ecb29c9ff22917f1eca9c",
+      "size": 223278
+    },
+    {
+      "kind": "other",
+      "path": "info/recipe/variant_config.yaml",
+      "sha256": "d9ce0bffdd625cf0375d03fb38b67387ae85fd552a631b03e020ae727d730985",
+      "size": 155
+    },
+    {
+      "kind": "other",
+      "path": "info/tests/tests.yaml",
+      "sha256": "ba1b8bbc19aee3630aaf6f2eb7e7b04529dae51ed34850e3b615d08990b34d10",
+      "size": 680
+    }
+  ],
+  "info_count": 9,
+  "package": {
+    "build": "research_opencv413_pm1_873e7db_5",
+    "name": "opensfm-odm",
+    "sha256": "79f98f17e8d517d3cd9a22c7c77209e8e2b54dba5990286c69d318f17a74703f",
+    "subdir": "linux-64",
+    "version": "0.5.2"
+  },
+  "payload": [
+    {
+      "kind": "other",
+      "path": "bin/opensfm",
+      "sha256": "64899a75c7d272f93fd5003c3013d59da2c2dc73272edecc1b2b4f63053ed272",
+      "size": 142
+    },
+    {
+      "kind": "other",
+      "path": "bin/opensfm_run_all",
+      "sha256": "3fe5e5665048e5146665cfacabcc930c0ba85ebbb8dcbc9acfa2c2338441ff80",
+      "size": 351
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/__init__.py",
+      "sha256": "83ad5009a0f6dfa55d0eb85df4f5623487211ea067695e92d087408fa853a3ef",
+      "size": 371
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/align_submodels.py",
+      "sha256": "0032747e22ca05f014edf8f15ecdabd47de4b9589d48f286e68df48ec3c2d952",
+      "size": 514
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/bundle.py",
+      "sha256": "96681bbde13031fa94e1a44ff2d02ba4c1f9a66e26d4327520a20d62e5586447",
+      "size": 1055
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/compute_depthmaps.py",
+      "sha256": "66cdbdc15b7a2ceb181e4c9a3ad30e53fa8901afd83be7a716be15fccbaf15a7",
+      "size": 763
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/compute_statistics.py",
+      "sha256": "1eb0fafc068b50595342e985472c0538736478c4d086b6eec83f8862196023a6",
+      "size": 1440
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/create_rig.py",
+      "sha256": "1bebc454190a585ad6c161bccd692cb704e2e64e71bf1e55147c3ab2ba63e903",
+      "size": 2515
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/create_submodels.py",
+      "sha256": "218d934be90a8ad6f9d7b772839444fdfb25953d2e2ca7ba6b38cd042522ea22",
+      "size": 4969
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/create_tracks.py",
+      "sha256": "93c128068a48edfea833f6d9ec1142973b477b67b86e0331c00ac4b919ab6b9c",
+      "size": 1572
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/detect_features.py",
+      "sha256": "153296578d84fa25bc5db0c6b7907b736b28442543d48ecee8a2f4332215a051",
+      "size": 924
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/export_bundler.py",
+      "sha256": "b0ceedbcf23bb5bcec681890a9000d4754819956ed99039ba4326ba9189e2d5a",
+      "size": 4133
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/export_colmap.py",
+      "sha256": "45290af74da5181fc7e8ed9e27f2776a3e6a128a9c640d91e05e962d14d18e93",
+      "size": 21204
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/export_geocoords.py",
+      "sha256": "0a3d4262afeb18516eeabf4baf96246d5b1fb1de940583931fd04dd3f4d2187b",
+      "size": 7689
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/export_openmvs.py",
+      "sha256": "84e8624291531fb0bab5b9683fcce585ca9532a2730a3dd5c04c1d05442b1337",
+      "size": 2911
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/export_ply.py",
+      "sha256": "ad88192783e3f00ebd040d9815b6544218ce3899838ad0e663f6cdf2198113d7",
+      "size": 1579
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/export_pmvs.py",
+      "sha256": "dc92add122e1cb87ad2ecec511b55269b1498dc7567fccb36b1ee9818c2e487e",
+      "size": 5092
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/export_report.py",
+      "sha256": "68b7021c528241786a84b30a0effe6d083f485fe229d59460342481d712841d3",
+      "size": 334
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/export_visualsfm.py",
+      "sha256": "368877701e63abe9e5d78c79fe14a08bbed0a41c8f260bafc3a3442c6c33c215",
+      "size": 4450
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/extend_reconstruction.py",
+      "sha256": "82f6831ee29e771f71b169e255ee13bdd190bab4f632e3ddebdeb68cd3d0581e",
+      "size": 1061
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/extract_metadata.py",
+      "sha256": "93b447b87975aee0504e9d7520e5cd157f5ed1db93aab2ba63673fdfacb06172",
+      "size": 2358
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/match_features.py",
+      "sha256": "5727c533439cde7a3a46eb8b89a34f384b1044c1dee371986def92dc1cbad58f",
+      "size": 802
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/mesh.py",
+      "sha256": "3fb99dae1a2309cf28d2d5117825146ac55ec97e3233591506ad0807daba86f3",
+      "size": 710
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/reconstruct.py",
+      "sha256": "0f3b248bbc43be373c3c0fef936786751b55279414d7dde55d7ca2eafc228ac6",
+      "size": 987
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/reconstruct_from_prior.py",
+      "sha256": "fbc10d29c1df02e4f5982899be01172de02f8680fa79dc56cdfddd200f675177",
+      "size": 590
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/rs_correct.py",
+      "sha256": "cf2f811b417097f6f910b29edc9fa7cf66079288d3860cb4e7a53f75b26c1705",
+      "size": 6717
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/actions/undistort.py",
+      "sha256": "cc19fe7d82dcf3f6a0c9d6a91118d1c1048d464960015613f86404b1b879ad1a",
+      "size": 1367
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/align.py",
+      "sha256": "60ae0c10e46dd7469f328651a2218bd01db7bd8c01e39b2fe8d17ec2e372e30f",
+      "size": 15406
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/bow.py",
+      "sha256": "e605a914e810b4f5df562f3b74e9668c7d167ad210a7b6cf709d706a82cbdc2e",
+      "size": 2206
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/__init__.py",
+      "sha256": "c79bb671d0b6ca114db73485c163e37f88008deef6e5c866f5500829c7ec1c28",
+      "size": 1022
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/align_submodels.py",
+      "sha256": "3cb0538c5523ee5a5deb3092c1271bb1167a454637c2d429d2044c1f47d301c5",
+      "size": 441
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/bundle.py",
+      "sha256": "203bd576a8d55d99c94e036948d12cb10de1d6dcd7c0199fe3544547029681fd",
+      "size": 630
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/command.py",
+      "sha256": "81e126e5409b626671c1cf4acfa34562698587a282dab244d09acebd19e53810",
+      "size": 931
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/command_runner.py",
+      "sha256": "562f989dc907cacc4765b240ae7af6e259b553dca118dd21ef9dac086bb2265f",
+      "size": 1186
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/compute_depthmaps.py",
+      "sha256": "bb5b32a0573e920586c2c410ddd45ae98aa3616a18191234d5c0cd8a93792eff",
+      "size": 787
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/compute_statistics.py",
+      "sha256": "0cdabb338cf3207d1af9864cc53e6ec0723e622769eb9dea875e2058a97cdf9a",
+      "size": 767
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/create_rig.py",
+      "sha256": "766fb6dca889e01e1005cfd6c8a1acd80db58c7cb5d71c96638a63c0b636bd5e",
+      "size": 1063
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/create_submodels.py",
+      "sha256": "5af4a36f180ca536a68fcd2d454fcfeb5805feada4500f65c2b506249b881832",
+      "size": 454
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/create_tracks.py",
+      "sha256": "0574900b3d15eb0fc70e11c7e81785826e773b6813766a077b08375b4b5932a8",
+      "size": 447
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/detect_features.py",
+      "sha256": "ce7ae050f5faccc3d46a190e5ed6d7e93ae36cc1d440ae8e6506ad7f24e5cb9a",
+      "size": 442
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/export_bundler.py",
+      "sha256": "5e530b91b9021f33244ebc3832ec7cc336058cd532ba1f259b55a31ebb234024",
+      "size": 825
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/export_colmap.py",
+      "sha256": "bbc6b39b3fb19dbfe3775acb42230cba32b022539b0584f1bd3802017e70ee5d",
+      "size": 561
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/export_geocoords.py",
+      "sha256": "10c0deac19fdf3a2b2233665953ff9518cf155d32400dc6256b95ef951c412e6",
+      "size": 2132
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/export_openmvs.py",
+      "sha256": "91f10fb90f0295b9af98c9e8a425adf7a59f6411155cccf8466a289059eb31ed",
+      "size": 624
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/export_ply.py",
+      "sha256": "fca8f47e0d8eed2dcd9b73dd387a50dac3ab4efd233eba6193c402c8b4d160b0",
+      "size": 1193
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/export_pmvs.py",
+      "sha256": "604e238fcf03a70f8a3340fa7e3ed6dc5261b38b58e7e193ac4af1730b86b6f0",
+      "size": 983
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/export_report.py",
+      "sha256": "3c61ad1d9cb385f1b1661fb0f2e3cb5b7f5ca61d29035bc89b2e303256a35456",
+      "size": 465
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/export_visualsfm.py",
+      "sha256": "bb9f205e701846667e0acc40cee71042eea1cace53e31c3d98d14e25836a8b3e",
+      "size": 740
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/extend_reconstruction.py",
+      "sha256": "d4c721c4c6e863a50b6de20117ce5c4ba6eb3913ac5a7debce9959d72eab770a",
+      "size": 663
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/extract_metadata.py",
+      "sha256": "39e0b700c5065c17ca79be5f530e37ad1ae2d42842c32bc4775e25559c932ae9",
+      "size": 452
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/match_features.py",
+      "sha256": "a126331636b2e361db4d650601c842cf05c78dc6e1e44e02b13402310abec837",
+      "size": 442
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/mesh.py",
+      "sha256": "f93fa1921c09184bb480c8b7abd2e61642af361669d807b6ddbe87d349138f46",
+      "size": 419
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/reconstruct.py",
+      "sha256": "c186e4ff6b965384669d42da6d30af681b4ac325d29ef6bf729974bd97b1d2c2",
+      "size": 460
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/reconstruct_from_prior.py",
+      "sha256": "188bdf5be0b8617e2eb03e6b1ea0f107c3f70d6b8b58424928ceb330b8338c6a",
+      "size": 680
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/rs_correct.py",
+      "sha256": "baadeb388d7d68b04688043b629cc509d5c7a9c28a9462cb8eea9ee8295db7e6",
+      "size": 619
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/commands/undistort.py",
+      "sha256": "4bd04b3f81e036751fb349a869367f6ee9698ae4a6faa96008a94ec926b90ad3",
+      "size": 1373
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/config.py",
+      "sha256": "41879326a6353cc13b092dcb6b0660911792bc87d7004b022ef23e99bbcdfbf8",
+      "size": 17981
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/context.py",
+      "sha256": "bae559f3a663b7fe07f340b7200ba6edf25c287f74822ea61227dc271b4c1738",
+      "size": 4117
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/data/bow/bow_hahog_root_uchar_10000.npz",
+      "sha256": "474a88e67ea717acf96dd5d151df7a90724e84300153a339d1fdc23ba4133b7c",
+      "size": 4569140
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/data/bow/bow_hahog_root_uchar_64.npz",
+      "sha256": "e2df17d92ebfba50fcbfc934e1805e474dd4095f5ed4e1cbeae1ef1caaeb3749",
+      "size": 33662
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/data/camera_calibration.yaml",
+      "sha256": "98cce9327b2d00edd77bfa227b0c0ded436003b92d76a9b035b7a29060c1321a",
+      "size": 2812
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/data/sensor_data.json",
+      "sha256": "ecc564167bb1e7f01648094a5a9a1a3f43d7b00b3bd9afa0afca2913fd2620d8",
+      "size": 118478
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/data/sensor_data.readme.txt",
+      "sha256": "f46b641594d0a183c69554dbcdf47c2eae25a44fb9b7f1414a2b67ff8928bc1a",
+      "size": 1412
+    },
+    {
+      "kind": "sqlite",
+      "path": "lib/python3.12/site-packages/opensfm/data/sensor_data.sqlite",
+      "sha256": "45e7b0ed2d9978ae236ae522497514ded59ffd83f76bc0180555a36b2562fa31",
+      "size": 483328
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/data/sensor_data_detailed.json",
+      "sha256": "25033c02e2dab83012a6c5377a30d146634bd96d8fbd9e5cda85bbdfbbf5dc60",
+      "size": 849985
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/dataset.py",
+      "sha256": "b592b1c0a67390680116050a71631837e73830094c057b6fd5832332c27448b0",
+      "size": 41152
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/dataset_base.py",
+      "sha256": "d9eb0e777240f11909eb70370cf24d7abc59ef391c1f87ee9cac485480d88a67",
+      "size": 5759
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/dense.py",
+      "sha256": "a9bdf8c69a0b32c1f84b3093b6b96e0dd201ec60e37123197aa0e8538929498f",
+      "size": 16305
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/exif.py",
+      "sha256": "ada50cd9e0878c5de5c0676961aa0965119198f3c93d5f19e41be90d508f6a37",
+      "size": 29272
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/feature_loader.py",
+      "sha256": "ff72f93de2f112a603def33058b839740dde23bd65d3b9d4c47570a66c600f36",
+      "size": 81
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/feature_loading.py",
+      "sha256": "5e9c008e830e062abf39ab869a0c9dc37c121a1e41ebd65bd96086fe13189d28",
+      "size": 6728
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/features.py",
+      "sha256": "fd9f544c376d14829477fcb9520768139c642d0e12b51858f5c5c09ca30bcd45",
+      "size": 26149
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/features_processing.py",
+      "sha256": "daa8830c95a42878ac27ca698a2407ff91480d2861ef578681102c61fd275bbf",
+      "size": 10398
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/geo.py",
+      "sha256": "8848629edd996190dceb4f79ffd2e655404e49be01682b8703210a2a0c2118b5",
+      "size": 6038
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/geometry.py",
+      "sha256": "bc0c604e5a9970f2c98a7f0cec9964f7d5a676ad847b2c87d30a01e7a0bff80c",
+      "size": 3676
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/geotag_from_gpx.py",
+      "sha256": "d6daac14273f580b037ba8a790fb53ef1bbd92ac9e3353b88ef5b628a26ce8f8",
+      "size": 13085
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/io.py",
+      "sha256": "d01397e864c0f86c218cc4372e9e755e0b98582a7b84437a70934dc6728f9d80",
+      "size": 48284
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/large/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/large/lru_cache.py",
+      "sha256": "cf901385d50135a5ea1d02639d81075bb3eeb1c36ebe8bcff60388fe333a25c1",
+      "size": 11600
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/large/metadataset.py",
+      "sha256": "6691cf7d5be2d7fd227d8cecf27cf4bd554a824f2f782c8f48ada4e112fa0f4a",
+      "size": 8103
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/large/tools.py",
+      "sha256": "ad3a499e4d6e54db2f8264d594be54123530b3333de1a2107e0e4e92170dd045",
+      "size": 9896
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/log.py",
+      "sha256": "0d2554a6dd28bc15fd4f240826f61123308881245ca8e9e881aa8bafe5e7712a",
+      "size": 436
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/masking.py",
+      "sha256": "510dad39b61d423a8b15334d0e664e59b7492132075cfff522313b7c7ada1afa",
+      "size": 3685
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/matching.py",
+      "sha256": "6c3fe737073816699722125401e876f30d1ca218660fabbacd7ed7b7e680b73a",
+      "size": 33085
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/mesh.py",
+      "sha256": "22aa051f36a2f2f453f3139f0e7d9a16f7ce6e6ad7cc38dffe846a5f646320e4",
+      "size": 5943
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/multiview.py",
+      "sha256": "9c6330afdf5b21c4d73a8bab53b4de5377d8a5a0998ca8d07321a3254b23c71d",
+      "size": 21812
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/pairs_selection.py",
+      "sha256": "6d73d5c61cb608e536138aa83ee0cc45a808cadcb3ed9049ffb8a906f7ad56f1",
+      "size": 26543
+    },
+    {
+      "kind": "elf",
+      "path": "lib/python3.12/site-packages/opensfm/pybundle.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "15c1eb1b6722b52dc2b2c0bfac5bf6798c6cd8c83ef9dd335dc4506b4c8076d2",
+      "size": 1321200
+    },
+    {
+      "kind": "elf",
+      "path": "lib/python3.12/site-packages/opensfm/pydense.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "7d4dc7183f6f916341866e342e63ab2362bb71109b4890d2b5da0d630dbc77e7",
+      "size": 272624
+    },
+    {
+      "kind": "elf",
+      "path": "lib/python3.12/site-packages/opensfm/pyfeatures.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "10db6c0f684f9cfd37438febd428578b8447160397d5975649e27f3c673e3ca2",
+      "size": 523192
+    },
+    {
+      "kind": "elf",
+      "path": "lib/python3.12/site-packages/opensfm/pygeo.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "fc31f52c946b081d045097365946fa0f8050097f9798854fd98f0f9f0a1e19dd",
+      "size": 198896
+    },
+    {
+      "kind": "elf",
+      "path": "lib/python3.12/site-packages/opensfm/pygeometry.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "f933abc229f240e0e220d6cc6073861dff97fab9c53bbee43ac1654209a0ea4d",
+      "size": 854256
+    },
+    {
+      "kind": "elf",
+      "path": "lib/python3.12/site-packages/opensfm/pymap.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "8504af238c5aa0f30b7d6309402a65d3acae8913b7581357d899c4d816b47ae3",
+      "size": 1030384
+    },
+    {
+      "kind": "elf",
+      "path": "lib/python3.12/site-packages/opensfm/pyrobust.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "9cd3b996adf0b838a9ba9b9721d574ac89a60cb8bb4f68ec358e35917052cfd2",
+      "size": 661752
+    },
+    {
+      "kind": "elf",
+      "path": "lib/python3.12/site-packages/opensfm/pysfm.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "7f752ad528c235d093c8e1568e5908ac420c706a2a43d1dd8c4a21cc38cc2e00",
+      "size": 1259768
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/reconstruction.py",
+      "sha256": "88f7db95ad2b6ad1995c420ee01aa30063e6c0d65e50cd7a38f1d33903818d4a",
+      "size": 71586
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/reconstruction_helpers.py",
+      "sha256": "3d34d35a713ebbcc3f25114992a81dc5fe5bf007d6051e20f1545229d5da5fef",
+      "size": 6446
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/report.py",
+      "sha256": "657fa6febd16976f8698da07d5da7ed9e7be453398f289b702cc7624f4b0c233",
+      "size": 26860
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/rig.py",
+      "sha256": "10870504b3f177b304d5f4f776486681382eb5712ff1fa780b22e6fec2ec0c63",
+      "size": 15422
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/sensors.py",
+      "sha256": "4ca5126ab050630318bae8554a92e1b00383c0870739834f2cada388698df9c3",
+      "size": 1026
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/stats.py",
+      "sha256": "3e4ee98155a7c3c56f6942a5b1fd5d41b3ffb728da487e2d333772b12ca3c43f",
+      "size": 41023
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/synthetic_data/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/synthetic_data/synthetic_dataset.py",
+      "sha256": "5311bb265c479624487b50cee2650ab20259561ca5debf044b686665db3654b3",
+      "size": 6775
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/synthetic_data/synthetic_examples.py",
+      "sha256": "31d9f3f3be305a79041af0b08fa753ee802eaaee27e7a5f623644bfc4154383e",
+      "size": 2463
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/synthetic_data/synthetic_generator.py",
+      "sha256": "ceb0f35d21116c1f2b09a8b352203f62c1c679f09c5e16f0755c115ed3d54f38",
+      "size": 16740
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/synthetic_data/synthetic_metrics.py",
+      "sha256": "203ef0506effc44415fca1cc03cb11dea20e8c3c5bce895019d8d586d3a26ee8",
+      "size": 4691
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/synthetic_data/synthetic_scene.py",
+      "sha256": "ccfb5fd71276cefb5325ae3c65cb1e3699ec9af3815ec73f25b34d2726046975",
+      "size": 18984
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/tracking.py",
+      "sha256": "dda9f833669d0d1ccc473c1305f01260ce61090b361a42e629cfe5cbec664f44",
+      "size": 8645
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/transformations.py",
+      "sha256": "b5e4d2c05ffc9748337558592dbedc47dbf2837d2d72b58a9836446e79b59ad8",
+      "size": 63777
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/types.py",
+      "sha256": "4bc776f1f3b52638e240c070f7e0b8d5d60e70201a4a5605daa75f193b094c5f",
+      "size": 12483
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/undistort.py",
+      "sha256": "09a1bbf14f7db1700ed06e682770917052eda53adf509400b170fcbb95f80281",
+      "size": 18050
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/unionfind.py",
+      "sha256": "340bef048db86ef725d20ab3a3ca4c8e16b73b23455d63caa3ae71e34994edf5",
+      "size": 3816
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/upright.py",
+      "sha256": "64ae09bca0656ed9fc8d8489b94aa9c7d14ff1aa77415f7f838c4963b64dfe7a",
+      "size": 1799
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/video.py",
+      "sha256": "ec0ecca774db6bc35a503aa0dfad3c19b1c2d63de148bb963140a580b9907330",
+      "size": 3565
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/opensfm/vlad.py",
+      "sha256": "9d419132f7033643f8c46aa571c5c43eea59702fea8fd101deba093c438f0a9f",
+      "size": 2383
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/vmem/__init__.py",
+      "sha256": "03181bcbae4df55504c014db73e81fa7e93a960afa4554f8a5427eb335cc8251",
+      "size": 221
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/vmem/osx.py",
+      "sha256": "6c556be70dfc25ecbf08cbc00bf5ff321e27ab5fdf70242e23ea0050aab07db6",
+      "size": 1266
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/vmem/posix.py",
+      "sha256": "174a7c475334f6dd525ba21dd982d720710c0321e2255e047a7571f5b9d94bb6",
+      "size": 5170
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/vmem/utils.py",
+      "sha256": "17135d5f5b53e5525d2fff6be1369a19af2219b3ceb8cce68045c60ba74f0594",
+      "size": 591
+    },
+    {
+      "kind": "other",
+      "path": "lib/python3.12/site-packages/vmem/windows.py",
+      "sha256": "16b40a510b4cc37225cdfed23a11c0f1319563009f34afafc86d5ed91bd7d0b7",
+      "size": 1074
+    },
+    {
+      "kind": "other",
+      "path": "share/licenses/opensfm-odm/akaze-LICENSE.txt",
+      "sha256": "6cc8c0423679fc8c8e6d7e6b180c32ed3fa31bc5b5c1ae48fb842bec7e2a075f",
+      "size": 1565
+    },
+    {
+      "kind": "other",
+      "path": "share/licenses/opensfm-odm/packaging-MIT.txt",
+      "sha256": "c15a984a751b806989faa1cd801779c5cccf1ce7aea674f09842cdd30867e435",
+      "size": 1285
+    },
+    {
+      "kind": "other",
+      "path": "share/licenses/opensfm-odm/psutil-BSD-3-Clause.txt",
+      "sha256": "24c12984500caa07ffdce19eebc06396c5e6d244b573bc6c438f4a6ef8e56c1b",
+      "size": 1549
+    },
+    {
+      "kind": "other",
+      "path": "share/licenses/opensfm-odm/pybind11-LICENSE.txt",
+      "sha256": "83965b843b98f670d3a85bd041ed4b372c8ec50d7b4a5995a83ac697ba675dcb",
+      "size": 1684
+    },
+    {
+      "kind": "other",
+      "path": "share/licenses/opensfm-odm/sensor-data-notice.txt",
+      "sha256": "f46b641594d0a183c69554dbcdf47c2eae25a44fb9b7f1414a2b67ff8928bc1a",
+      "size": 1412
+    },
+    {
+      "kind": "other",
+      "path": "share/licenses/opensfm-odm/upstream-LICENSE.txt",
+      "sha256": "20b067f86de375aae6db0f283ab2e65de24d537733b89bd58432c101259d84cf",
+      "size": 34522
+    },
+    {
+      "kind": "other",
+      "path": "share/licenses/opensfm-odm/vlfeat-COPYING.txt",
+      "sha256": "33b9f7703327199088d74f884b19997a0084180f984724720095a7cb412c4d89",
+      "size": 1365
+    },
+    {
+      "kind": "other",
+      "path": "share/licenses/opensfm-odm/vmem-LICENSE.txt",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149
+    },
+    {
+      "kind": "other",
+      "path": "share/odm-conda/opensfm-odm/SOURCE.txt",
+      "sha256": "4851b5d1abaa4c6c6a4c51b2f2115e1e25764789d86a0bc4a51f510978afa20c",
+      "size": 91
+    },
+    {
+      "kind": "other",
+      "path": "share/odm-conda/opensfm-odm/opensfm_assets_fixture.py",
+      "sha256": "9ffd8ae147f69487823035728f936117af52de7b3f0a4a4ee5f25a622cb00d41",
+      "size": 2117
+    },
+    {
+      "kind": "other",
+      "path": "share/odm-conda/opensfm-odm/opensfm_fixture.py",
+      "sha256": "b3b03694ca8b85f2d4be5fd0488cbaf1d7816fa89625ea7c67627b40f760812d",
+      "size": 2048
+    },
+    {
+      "kind": "other",
+      "path": "share/odm-conda/opensfm-odm/opensfm_full_assets_fixture.py",
+      "sha256": "29fbf2ad2d2e89b65350c285b70f4438bb26eeb503550c210d0f0812ca23bec2",
+      "size": 3069
+    },
+    {
+      "kind": "other",
+      "path": "share/odm-conda/opensfm-odm/opensfm_main.py",
+      "sha256": "a1d37a7e4f78c115e3074829a9f52b5bae464e2bef92a3629f29de8ec041db32",
+      "size": 642
+    }
+  ],
+  "payload_count": 134,
+  "schema_version": 1,
+  "scope": "research metadata only; not rights, source, release or reproducibility clearance",
+  "validation": {
+    "bounded_payload_rpath_audit": "passed",
+    "fresh_retest": "passed",
+    "research_build_and_tests": "passed"
+  }
+}

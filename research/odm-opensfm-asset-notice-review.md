@@ -53,3 +53,7 @@ outside this review.
   binary; neither package metadata nor upstream statements are a substitute.
 - Continue OpenMVS/TetraFlow, other package and transitive source reviews, then
   test a final exact release solve. Keep owner gates unchanged.
+
+A later [pinned Git tree scan](odm-opensfm-git-license-scan.md) independently
+inventoried tracked text and notice filenames; binary data and separately pinned
+submodule/dependency sources were outside its scan.
