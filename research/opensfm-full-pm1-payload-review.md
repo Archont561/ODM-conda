@@ -224,7 +224,9 @@ include the two notices under `share/licenses/opensfm-odm/`; the prior pm1
 candidate had 134. Run metadata and declared runtime dependency specifications
 are in [sanitized evidence](opensfm-notices-trial-evidence.json). Runtime
 specifications are **not** a solved dependency inventory, and this count is not
-a full content diff between candidates.
+a full content diff between candidates. The trial index contains 53 runtime
+specifications but only 48 distinct names, including the `__glibc` virtual
+package; these constraints are not 53 independently resolved packages.
 
 The package and sources were discarded on the runner; the run retained zero
 artifacts. This is **not a retained production candidate**, comprehensive
@@ -237,7 +239,10 @@ OpenMVS license. The older OpenMVS README's unqualified BSD label could be
 misleading if presented without context. A future package must not present it as
 an established grant for the newer header; qualified review must determine the
 correct notices and an accurate accompanying explanation. Preparing a production
-recipe, durable source handoff and a new exact release package remains open.
+recipe, durable source handoff and a new exact release package remains open. After that trial,
+the research audit was strengthened to verify the fork root license SHA256 for
+both full and scoped OpenSfM; this new check was unit-tested, but it was not run
+on the discarded candidate and does not establish OpenMVS-specific attribution.
 
 The existing pm1 manifest lists the fork AGPL text, packaging MIT, sensor
 readme, vmem GPL, psutil BSD, AKAZE, VLFeat and pybind11 notices. Review their

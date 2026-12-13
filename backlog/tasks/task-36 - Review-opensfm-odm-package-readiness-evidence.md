@@ -4,7 +4,7 @@ title: Review opensfm-odm package-readiness evidence
 status: In Progress
 assignee: []
 created_date: '2026-10-26 20:59'
-updated_date: '2026-12-13 16:11'
+updated_date: '2026-12-13 16:19'
 labels:
   - packaging
   - review
@@ -71,4 +71,6 @@ Hosted private full-asset notice trial 49130166081 at d668b3b passed build/tests
 Identified exact SQLite bytes in DroneDB/ddb_data commit 0b07fa8 (2022-11-29), before ODM fork import cca015d (2022-12-13): SHA256 45e7b0ed2d9978ae236ae522497514ded59ffd83f76bc0180555a36b2562fa31, Git blob eae1209623283452e4d9d4d7836d0453d5802b45. The historic data repository root LICENSE contains MPL 2.0; contemporaneous DroneDB generator references moving OpenSfM and AliceVision data and local additions. Identity does not prove generator execution or clear data rights. Reproducible metadata-only script/evidence and limits in research/odm-sensor-source-overlap.md. Qualified review and final source handoff remain open.
 
 Independently reimplemented the 2022 DroneDB generator merge on hash-pinned OpenSfM JSON, historical AliceVision, DroneDB additions and exact target SQLite: 7523 rows, identical rowid order and SQLite logical dump. Added metadata-only replay evidence and tests; no historical execution, original moving-branch identity, byte reproduction, provenance grant or rights claim. DroneDB additions hash 4e08c335d8341e67abdef2db967f95651a7ea02362fc639be3b477040077e610. The disposable notice trial copied the fork AGPL license as well as the old README, but the audit did not hash-check it as an OpenMVS license; preserve context and have qualified review settle final notice.
+
+Reconciled independent replay review: the downloaded generator is hash-verified as reference only and never executed or interpreted; metadata now labels it separately and tests verify tampering is rejected. Strengthened research audit to verify pinned OpenSfM root LICENSE SHA256 for both full/scoped packages, with tampering regression test. This is not an OpenMVS-specific grant or attribution decision; the old discarded trial was not re-audited. Final source-delivery mechanism, qualified license/rights decisions and release gates remain open.
 <!-- SECTION:NOTES:END -->

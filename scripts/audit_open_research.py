@@ -21,6 +21,7 @@ VMEM_FILES = {
     'utils.py': '17135d5f5b53e5525d2fff6be1369a19af2219b3ceb8cce68045c60ba74f0594',
     'windows.py': '16b40a510b4cc37225cdfed23a11c0f1319563009f34afafc86d5ed91bd7d0b7',
 }
+OPENSFM_UPSTREAM_LICENSE_SHA256 = '20b067f86de375aae6db0f283ab2e65de24d537733b89bd58432c101259d84cf'
 VMEM_LICENSE_SHA256 = '3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986'
 SCOPED_DATASET_SHA256 = '17da2621fcebcc9ad469bbb2041fbfbe522eeee98b86e37a1e86e573f5cb2746'
 SCOPED_GUARD_SHA256 = '27ea62a3ee8540e3aa4706ce98f444f59e40a9051ef4fab5101d0e5ebc454e11'
@@ -125,7 +126,8 @@ def verify_payload(name: str, payload: dict[str, bytes]) -> list[str]:
             if raw is None or hashlib.sha256(raw).hexdigest() != expected:
                 raise ScaffoldError(f'Missing or modified vmem file: {filename}')
         verify_notices(payload, {licenses + dest: digest for dest, (_, digest) in OPENSFM_NOTICES.items()})
-        verify_notices(payload, {licenses + 'psutil-BSD-3-Clause.txt': PSUTIL_NOTICE_SHA256})
+        verify_notices(payload, {licenses + 'psutil-BSD-3-Clause.txt': PSUTIL_NOTICE_SHA256,
+                                 licenses + 'upstream-LICENSE.txt': OPENSFM_UPSTREAM_LICENSE_SHA256})
         license_bytes = payload.get(licenses + 'vmem-LICENSE.txt')
         if license_bytes is None or hashlib.sha256(license_bytes).hexdigest() != VMEM_LICENSE_SHA256:
             raise ScaffoldError('Missing or modified vmem license')

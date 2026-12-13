@@ -1,4 +1,8 @@
 {
+  "generator_reference_only": {
+    "sha256": "0da673e74a7ffc7b3a3c68ace85ea521dee5cb7c25063d24a5cc4957a6b1714c",
+    "size": 2120
+  },
   "inputs": {
     "additions": {
       "sha256": "4e08c335d8341e67abdef2db967f95651a7ea02362fc639be3b477040077e610",
@@ -7,10 +11,6 @@
     "alicevision": {
       "sha256": "86969c1eed031294065f65d94a49d83560f78c7524f18a04eee24dbce3fc316e",
       "size": 366193
-    },
-    "generator": {
-      "sha256": "0da673e74a7ffc7b3a3c68ace85ea521dee5cb7c25063d24a5cc4957a6b1714c",
-      "size": 2120
     },
     "opensfm_json": {
       "sha256": "ecc564167bb1e7f01648094a5a9a1a3f43d7b00b3bd9afa0afca2913fd2620d8",

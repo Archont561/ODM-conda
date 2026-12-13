@@ -78,7 +78,10 @@ row in this replay. [Replay evidence](odm-sensor-generator-replay-evidence.json)
 contains only hashes, counts and comparison results; no source input or database
 is published. The replay rejects malformed focal rows rather than reproducing
 the upstream script's ambiguous error handling, and no such rows occurred in
-these inputs. It does not execute the downloaded generator.
+these inputs. It does not execute or interpret the downloaded generator: that
+file is verified by SHA256 as a **reference only**, not a data input driving the
+reimplementation. A correct reference hash verifies identity, not that the
+reimplementation is faithful; the code and its limits must be reviewed.
 
 This establishes **logical equivalence for these particular pinned inputs**, not
 that the historical generator execution actually used them, that the result is

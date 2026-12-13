@@ -7,7 +7,6 @@ is not proof of historical execution, byte reproducibility, or rights.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import sqlite3
 import tempfile
@@ -21,8 +20,8 @@ INPUTS = {
     'opensfm_json': ('ecc564167bb1e7f01648094a5a9a1a3f43d7b00b3bd9afa0afca2913fd2620d8', 118478),
     'alicevision': ('86969c1eed031294065f65d94a49d83560f78c7524f18a04eee24dbce3fc316e', 366193),
     'additions': ('4e08c335d8341e67abdef2db967f95651a7ea02362fc639be3b477040077e610', 34),
-    'generator': ('0da673e74a7ffc7b3a3c68ace85ea521dee5cb7c25063d24a5cc4957a6b1714c', 2120),
 }
+GENERATOR_REFERENCE = ('0da673e74a7ffc7b3a3c68ace85ea521dee5cb7c25063d24a5cc4957a6b1714c', 2120)
 
 
 def replay(data: dict[str, bytes]) -> dict:
@@ -71,17 +70,20 @@ def replay(data: dict[str, bytes]) -> dict:
 
 
 def compare(paths: dict[str, Path]) -> dict:
-    if set(paths) != set(INPUTS):
+    if set(paths) != set(INPUTS) | {'generator'}:
         raise ScaffoldError('Expected all five exact inputs')
-    return replay({name: snapshot(paths[name], spec) for name, spec in INPUTS.items()})
+    snapshot(paths['generator'], GENERATOR_REFERENCE)
+    result = replay({name: snapshot(paths[name], spec) for name, spec in INPUTS.items()})
+    result['generator_reference_only'] = {'sha256': GENERATOR_REFERENCE[0], 'size': GENERATOR_REFERENCE[1]}
+    return result
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    for name in INPUTS:
+    for name in (*INPUTS, 'generator'):
         parser.add_argument('--' + name.replace('_', '-'), type=Path, required=True)
     args = parser.parse_args()
-    print(json.dumps(compare({name: getattr(args, name) for name in INPUTS}), indent=2, sort_keys=True))
+    print(json.dumps(compare({name: getattr(args, name) for name in (*INPUTS, 'generator')}), indent=2, sort_keys=True))
 
 
 if __name__ == '__main__':
