@@ -38,6 +38,48 @@ The earlier OpenSfM sensor readme's Simplified BSD assertion likewise does not
 by itself establish rights for the SQLite-only entries. No legal conclusion is
 made about the database as a whole or whether any particular entry is protected.
 
+## Historical DroneDB identity follow-up
+
+The SQLite in ODM OpenSfM's [2022-12-13 import](https://github.com/OpenDroneMap/OpenSfM/commit/cca015d1b11c276d1ff61526b0d460f6544c7c7b)
+is **byte-identical** to `sensor_data.sqlite` already present in
+[DroneDB/ddb_data at `0b07fa8`](https://github.com/DroneDB/ddb_data/commit/0b07fa8a7ee693e4f341455045ec813adb43513b)
+on 2022-11-29. Both are 483,328 bytes, SHA256
+`45e7b0ed2d9978ae236ae522497514ded59ffd83f76bc0180555a36b2562fa31`
+and Git blob ID `eae1209623283452e4d9d4d7836d0453d5802b45`. The pinned fork
+retains those same SQLite bytes. The earlier DroneDB data repository's
+[LICENSE.md at `0b07fa8`](https://github.com/DroneDB/ddb_data/blob/0b07fa8a7ee693e4f341455045ec813adb43513b/LICENSE.md)
+contains MPL 2.0 text, SHA256
+`86299535d4d06830eb8e53a37d074d7b51345eedfbe7edd89a1656bf35077662`.
+This is meaningful project-level evidence relevant to review, not by itself a
+determination of the SQLite's effective grant, third-party data rights, or the
+legal obligations of redistribution.
+
+A [DroneDB generator at `c4e2659`](https://github.com/DroneDB/DroneDB/blob/c4e2659e14e4f09a6341677f66c441f6d22f4f99/scripts/create_sensor_data.py),
+committed 2022-11-29 at 18:26 UTC, predates the database update at 18:30 UTC.
+Its SHA256 is `0da673e74a7ffc7b3a3c68ace85ea521dee5cb7c25063d24a5cc4957a6b1714c`.
+The script refers to OpenSfM JSON and AliceVision data via moving branch URLs,
+then adds local DroneDB data with first-source precedence. Its make/model rule
+resembles the comparison above. This is a contemporaneous possible generation
+path, **not proof that this particular script execution produced those exact
+SQLite bytes**, or that the referenced branch snapshots match our historical
+inputs. It does not resolve underlying contributions, permissions, attribution
+or database rights. The older MPL notice and newer fork's BSD/AGPL statements
+must be considered with the exact chain of rights by qualified review.
+
+The four exact local inputs can be checked without exporting the database:
+
+```sh
+pixi run --frozen python scripts/odm_sensor_dronedb_identity.py \
+  --opensfm-sqlite /private/opensfm-sensor.sqlite \
+  --dronedb-sqlite /private/dronedb-sensor.sqlite \
+  --dronedb-generator /private/create_sensor_data.py \
+  --dronedb-root-license /private/LICENSE.md
+```
+
+The [metadata-only evidence](odm-sensor-dronedb-identity-evidence.json)
+records hashes, lengths and equality, not sensor rows or the SQLite files.
+Input identity and dates do not establish authorship or a legal grant.
+
 ## Reproduce locally
 
 With the two separately obtained files kept in private storage:

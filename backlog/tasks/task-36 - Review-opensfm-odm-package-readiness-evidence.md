@@ -4,7 +4,7 @@ title: Review opensfm-odm package-readiness evidence
 status: In Progress
 assignee: []
 created_date: '2026-10-26 20:59'
-updated_date: '2026-12-13 15:55'
+updated_date: '2026-12-13 15:58'
 labels:
   - packaging
   - review
@@ -67,4 +67,6 @@ Independent reviewer withdrew their divergent sensor counts and reported exact r
 Prepared verbatim Mapillary 2019 BSD notice and pinned OpenSfM OpenMVS README as SHA256-verified review materials; neither is asserted sufficient or installed in the discarded pm1 package. Added candidate-specific notice and corresponding-source planning checklist for exact source/patches, assets, final resolved dependency graph and durable owner-reviewed handoff. Sensor, header, vocabulary grants and qualified/owner release decisions remain open; no source archives or binary were published.
 
 Hosted private full-asset notice trial 49130166081 at d668b3b passed build/tests, fresh retest, bounded research audit and exact hashes for the Mapillary BSD text and OpenSfM OpenMVS README; candidate 4bd4ee0e8a83bcd369638adaceee45e27cad74cde2c38a60708c2843fe3dccd4 contained 136 payload files. Package and sources were discarded; zero uploaded artifacts. These conservative notices do not establish grants or source-completeness and no gates changed. See research/opensfm-full-pm1-payload-review.md and metadata-only trial evidence.
+
+Identified exact SQLite bytes in DroneDB/ddb_data commit 0b07fa8 (2022-11-29), before ODM fork import cca015d (2022-12-13): SHA256 45e7b0ed2d9978ae236ae522497514ded59ffd83f76bc0180555a36b2562fa31, Git blob eae1209623283452e4d9d4d7836d0453d5802b45. The historic data repository root LICENSE contains MPL 2.0; contemporaneous DroneDB generator references moving OpenSfM and AliceVision data and local additions. Identity does not prove generator execution or clear data rights. Reproducible metadata-only script/evidence and limits in research/odm-sensor-source-overlap.md. Qualified review and final source handoff remain open.
 <!-- SECTION:NOTES:END -->

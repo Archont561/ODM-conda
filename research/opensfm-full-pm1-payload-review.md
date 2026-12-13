@@ -120,7 +120,12 @@ The sensor README's simplified-BSD statement is direct positive evidence for
 the database it describes, not a guarantee about every later component. The
 fork [added SQLite in 2022](https://github.com/OpenDroneMap/OpenSfM/commit/cca015d1b11c276d1ff61526b0d460f6544c7c7b);
 the documented AliceVision overlap is substantial, but does not prove copying,
-protection of individual facts or that site labels are rights holders. Review
+protection of individual facts or that site labels are rights holders. A later
+[historical identity comparison](odm-sensor-source-overlap.md#historical-dronedb-identity-follow-up)
+found the exact SQLite bytes in DroneDB's data repository before the ODM import;
+that repository included MPL 2.0 text and a contemporaneous generator referenced
+OpenSfM and AliceVision inputs. This strengthens the provenance trail, not a
+conclusive grant or proof of how the exact database was generated. Review
 the database as a whole, actual lineage, attribution and applicable law before
 a release decision; do not assume that an overlap is a license violation.
 
