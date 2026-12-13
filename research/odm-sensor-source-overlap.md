@@ -66,6 +66,40 @@ inputs. It does not resolve underlying contributions, permissions, attribution
 or database rights. The older MPL notice and newer fork's BSD/AGPL statements
 must be considered with the exact chain of rights by qualified review.
 
+An independent reviewer supplied an offline replay claim. We separately
+reimplemented the pinned generator's merge logic against the hash-verified
+OpenSfM JSON, historical AliceVision file and DroneDB local additions at the
+same 2022 generator commit. The replay produced **7,523 rows in exactly the
+same rowid order**, and the same SQLite logical dump as the pinned database.
+The additions file is 34 bytes, SHA256
+`4e08c335d8341e67abdef2db967f95651a7ea02362fc639be3b477040077e610`;
+its matching `hasselblad l2d-20c` value accounts for the earlier unmatched
+row in this replay. [Replay evidence](odm-sensor-generator-replay-evidence.json)
+contains only hashes, counts and comparison results; no source input or database
+is published. The replay rejects malformed focal rows rather than reproducing
+the upstream script's ambiguous error handling, and no such rows occurred in
+these inputs. It does not execute the downloaded generator.
+
+This establishes **logical equivalence for these particular pinned inputs**, not
+that the historical generator execution actually used them, that the result is
+byte-reproducible, or that contributions are licensed. The generator's branch
+URLs were not pinned; a current branch's content or availability must not be
+used as a substitute for the 2022 inputs. Preserve the original readme and
+attribution; if needed, supply an accurate separate explanation rather than
+silently replacing or editing an upstream notice. Qualified review of the
+applicable grants, attribution and source obligations remains open.
+
+Reproduce the logical check locally with the five hash-matched files:
+
+```sh
+pixi run --frozen python scripts/odm_sensor_generator_replay.py \
+  --target /private/sensor_data.sqlite \
+  --opensfm-json /private/sensor_data.json \
+  --alicevision /private/cameraSensors.db \
+  --additions /private/ddb_sensor_data.json \
+  --generator /private/create_sensor_data.py
+```
+
 The four exact local inputs can be checked without exporting the database:
 
 ```sh

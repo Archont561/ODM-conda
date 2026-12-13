@@ -124,8 +124,10 @@ protection of individual facts or that site labels are rights holders. A later
 [historical identity comparison](odm-sensor-source-overlap.md#historical-dronedb-identity-follow-up)
 found the exact SQLite bytes in DroneDB's data repository before the ODM import;
 that repository included MPL 2.0 text and a contemporaneous generator referenced
-OpenSfM and AliceVision inputs. This strengthens the provenance trail, not a
-conclusive grant or proof of how the exact database was generated. Review
+OpenSfM and AliceVision inputs. An offline replay matched all rows, insertion
+order and the logical dump using the pinned comparison inputs, but does not
+prove historical execution or branch versions. This strengthens the provenance
+trail, not a conclusive grant. Review
 the database as a whole, actual lineage, attribution and applicable law before
 a release decision; do not assume that an overlap is a license violation.
 
@@ -228,8 +230,14 @@ The package and sources were discarded on the runner; the run retained zero
 artifacts. This is **not a retained production candidate**, comprehensive
 notice/source audit, legal clearance, full BoW/VLAD or ODM integration test,
 or evidence of reproducibility. The two notices are conservative evidence,
-not a finding of applicable grants. Preparing a production recipe, durable
-source handoff and a new exact release package remains open.
+not a finding of applicable grants. The research builder also copies the
+fork's AGPL root LICENSE as `upstream-LICENSE.txt`; the trial's bounded audit
+checks that the file exists but does not independently hash-check it as the
+OpenMVS license. The older OpenMVS README's unqualified BSD label could be
+misleading if presented without context. A future package must not present it as
+an established grant for the newer header; qualified review must determine the
+correct notices and an accurate accompanying explanation. Preparing a production
+recipe, durable source handoff and a new exact release package remains open.
 
 The existing pm1 manifest lists the fork AGPL text, packaging MIT, sensor
 readme, vmem GPL, psutil BSD, AKAZE, VLFeat and pybind11 notices. Review their
