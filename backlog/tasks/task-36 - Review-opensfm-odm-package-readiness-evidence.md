@@ -4,7 +4,7 @@ title: Review opensfm-odm package-readiness evidence
 status: In Progress
 assignee: []
 created_date: '2026-10-26 20:59'
-updated_date: '2026-12-13 14:06'
+updated_date: '2026-12-13 14:23'
 labels:
   - packaging
   - review
@@ -57,4 +57,6 @@ Run 40973960114 completed one Seneca fast-orthophoto scenario after verified voc
 Run 41072814562 used the actual scoped package built from reduced source for successful Seneca; mode guards, JSON fallback and audit passed. Source graph still requires private original, pybind11, vmem and external dependencies; rights and corresponding-source review remain open.
 
 Compared the README-pinned 2017 OpenMVS header against the 2017 OpenSfM header: exact SHA256 match dfc08353c52f141430176453d9fd579965f85dd8973f90232a7a9beb6be61e79. The current pinned header differs; the 2017 and 2021 OpenMVS root LICENSE files both contain AGPLv3 text and have SHA256 0f072d4a0ef59e7f6864bb45629c37417ccef63025b58f4073109d1c830bc55f. See research/opensfm-full-pm1-payload-review.md for bounded comparisons and unanswered review questions. No file-specific grant, source closure or release approval is inferred.
+
+Focused grant review: GitHub reports the two pinned vocabulary Git blob IDs match Mapillary introduction/rename commits; those commits carry a Mapillary BSD-style two-condition root LICENSE (SHA256 541dafb605fb0f23df51c92cd6c8970a4d10d5e7bb7be9e6f91df798d997ec9e), and pinned fork setup.py lists both assets and declares BSD. This is affirmative upstream evidence, not proof of every third-party grant. Training inputs remain unidentified; uncertainty is not proof of infringement or that permission from each input owner is necessarily required. See research/opensfm-full-pm1-payload-review.md. Qualified review and owner decisions remain open.
 <!-- SECTION:NOTES:END -->

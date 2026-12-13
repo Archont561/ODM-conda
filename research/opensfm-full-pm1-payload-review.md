@@ -77,6 +77,60 @@ whether a separate BSD grant covers the old and later versions, the source and
 notice treatment for the actual compiled header, and the evidence supporting
 that determination. No upstream contact or authorization is implied.
 
+## Focused review of asset grants and notices
+
+This is an engineering evidence assessment, not legal advice or a finding that
+any particular permission is legally required. It concerns the exact fork
+`c5328439465e6ace011f39077d1077d7b1cdd65d` and the discarded pm1 candidate.
+
+### Vocabulary: affirmative upstream evidence and limits
+
+The 10,000-word vocabulary's Git blob ID `0e600eef552c30fdb3ed0504d47c3188c370201a`
+appears under its original name at [introduction commit c686ad2](https://github.com/mapillary/OpenSfM/commit/c686ad2e8c62664c63115968d86c605c83f8b04a)
+and under its current name at [d8cabec](https://github.com/mapillary/OpenSfM/commit/d8cabec9e8a510d0c1c3a5be97dd8f6657ef09f9).
+The 64-word vocabulary's Git blob ID `a48ec10b76d81efd2ceffa2da63bb723a47022f2`
+appears at d8cabec. GitHub reports the same respective blob IDs and sizes at
+the pinned ODM fork. The earlier commits' root [LICENSE](https://github.com/mapillary/OpenSfM/blob/d8cabec9e8a510d0c1c3a5be97dd8f6657ef09f9/LICENSE)
+contains a Mapillary copyright and two-condition BSD-style redistribution
+terms (SHA256 `541dafb605fb0f23df51c92cd6c8970a4d10d5e7bb7be9e6f91df798d997ec9e`).
+The pinned fork's [setup.py](https://github.com/OpenDroneMap/OpenSfM/blob/c5328439465e6ace011f39077d1077d7b1cdd65d/setup.py)
+lists both NPZ files as package data and declares BSD. This is **affirmative
+project-level evidence**, stronger than merely finding filenames in a tree,
+that must be weighed in evaluating the model assets' terms. Git blob identity
+is a source-control identity comparison; the package manifest separately
+records SHA256 for the shipped assets.
+
+There are limits: the pinned ODM fork states its own changes are AGPLv3, its
+root LICENSE is AGPL text, and the old upstream grant does not by itself prove
+who held every right in training inputs or resolve every applicable obligation.
+The reviewed PR descriptions and bounded search did not identify the training
+corpus. Unknown training inputs are a provenance uncertainty, **not proof**
+that a model is infringing, that permission from every input owner is necessarily
+required, or that a license grant cannot apply. Assess the scope and authority
+of the upstream grant, relevant jurisdictions and any obligations with qualified
+review; use a replacement only if that assessment or owner policy requires one.
+The pm1 manifest has no separately named Mapillary BSD notice; it does not
+record the contents of every other notice, so it cannot establish whether that
+exact text appeared elsewhere. Verify this against the actual final package and
+supply notices determined to be applicable.
+
+### Sensor data and header: decision assessment
+
+The sensor README's simplified-BSD statement is direct positive evidence for
+the database it describes, not a guarantee about every later component. The
+fork [added SQLite in 2022](https://github.com/OpenDroneMap/OpenSfM/commit/cca015d1b11c276d1ff61526b0d460f6544c7c7b);
+the documented AliceVision overlap is substantial, but does not prove copying,
+protection of individual facts or that site labels are rights holders. Review
+the database as a whole, actual lineage, attribution and applicable law before
+a release decision; do not assume that an overlap is a license violation.
+
+For `Interface.h`, the old README's BSD assertion is positive evidence, and
+the upstream root AGPL text is competing context; neither determines the
+file-specific grant. The current header differs from the 2017 version referenced
+by that README. Assess the authority and scope of the assertion, the later
+changes and the header's contribution to the final binaries, then determine
+notices and source obligations. No automated check here resolves this question.
+
 ## Next steps
 
 Review the header grant and source handoff, full sensor and vocabulary rights,
