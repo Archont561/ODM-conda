@@ -195,12 +195,36 @@ candidate. **It is not a complete notice set, source offer, permission to
 redistribute, or a change to the research recipe or release gates.** The two
 verbatim historical texts below have been prepared in the repository with
 regression-tested SHA256s. They were **not** present as separately named
-notices in the discarded pm1 payload, and are not yet wired into a package.
+notices in the discarded pm1 payload, and are not wired into the checked-in
+research or a production recipe. The separate disposable trial below added them.
 
 | Prepared text | Source and SHA256 | Use and limitation |
 | --- | --- | --- |
 | [Mapillary OpenSfM BSD text](notices/mapillary-opensfm-2019-BSD-2-Clause.txt) | [Mapillary `d8cabec` LICENSE](https://github.com/mapillary/OpenSfM/blob/d8cabec9e8a510d0c1c3a5be97dd8f6657ef09f9/LICENSE), `541dafb605fb0f23df51c92cd6c8970a4d10d5e7bb7be9e6f91df798d997ec9e` | Historical evidence and a candidate notice for reviewed upstream contributions; applicability to every asset requires review. |
 | [OpenSfM third-party OpenMVS README](notices/opensfm-openmvs-README.opensfm.txt) | [Pinned ODM fork README](https://github.com/OpenDroneMap/OpenSfM/blob/c5328439465e6ace011f39077d1077d7b1cdd65d/opensfm/src/third_party/openmvs/README.opensfm), `92939dfef2397588f3f7969b991b8b70a1d7eaaf43dac55d21a696d507bb0c39` | Preserve the original BSD assertion for the old header as evidence; this is **not a license text or resolution** for the newer header. |
+
+### Private candidate with prepared notices
+
+[Hosted research run 49130166081](https://github.com/Archont561/ODM-conda/actions/runs/49130166081)
+built a distinct full-asset OpenCV 4.13 trial from repository revision
+`d668b3b5b91b051c7657306ee23f60bcb1a4f944`, staging the existing research
+recipe and builder without modifying the production recipe or release gates.
+The candidate `opensfm-odm 0.5.2 research_notices_opencv413_873e7db_5`
+has SHA256 `4bd4ee0e8a83bcd369638adaceee45e27cad74cde2c38a60708c2843fe3dccd4`.
+Its package tests, separate fresh retest, existing bounded payload/RPATH audit
+and exact checks for both added notice hashes passed. The 136 payload files
+include the two notices under `share/licenses/opensfm-odm/`; the prior pm1
+candidate had 134. Run metadata and declared runtime dependency specifications
+are in [sanitized evidence](opensfm-notices-trial-evidence.json). Runtime
+specifications are **not** a solved dependency inventory, and this count is not
+a full content diff between candidates.
+
+The package and sources were discarded on the runner; the run retained zero
+artifacts. This is **not a retained production candidate**, comprehensive
+notice/source audit, legal clearance, full BoW/VLAD or ODM integration test,
+or evidence of reproducibility. The two notices are conservative evidence,
+not a finding of applicable grants. Preparing a production recipe, durable
+source handoff and a new exact release package remains open.
 
 The existing pm1 manifest lists the fork AGPL text, packaging MIT, sensor
 readme, vmem GPL, psutil BSD, AKAZE, VLFeat and pybind11 notices. Review their

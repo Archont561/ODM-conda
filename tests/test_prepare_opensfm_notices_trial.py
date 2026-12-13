@@ -41,3 +41,14 @@ def test_trial_stage_has_distinct_identity_and_full_only_notices(tmp_path):
     builder = (stage / 'scripts/build_open_research.py').read_text()
     assert "if name == 'opensfm-odm':\n            copy_notices" in builder
     compile(builder, str(stage / 'scripts/build_open_research.py'), 'exec')
+
+
+def test_recorded_hosted_candidate_metadata():
+    import json
+    evidence = json.loads((ROOT / 'research/opensfm-notices-trial-evidence.json').read_text())
+    assert evidence['package_sha256'] == '4bd4ee0e8a83bcd369638adaceee45e27cad74cde2c38a60708c2843fe3dccd4'
+    assert evidence['build'] == 'research_notices_opencv413_873e7db_5'
+    assert evidence['license'] == 'LicenseRef-Unreviewed'
+    assert evidence['payload_count'] == 136
+    assert evidence['notices'] == NOTICES
+    assert 'two_notice_hashes' in evidence['validation']
