@@ -131,6 +131,64 @@ by that README. Assess the authority and scope of the assertion, the later
 changes and the header's contribution to the final binaries, then determine
 notices and source obligations. No automated check here resolves this question.
 
+## Reconciliation of independent review
+
+An independent review supplied by the owner examined PR #125 head `a198cb3`
+and reached a not-ready-to-distribute verdict. This is our assessment of its
+claims, **not** a statement that the independent reviewer has accepted these
+corrections. Its reported reproductions are reviewer claims; the reviewer's
+scripts were not provided, so differing methods cannot yet be rerun side by side.
+
+- **AGPL notice:** the review correctly identifies no separately named OpenMVS
+  notice in this payload, but also says no AGPL text was shipped. That latter
+  statement conflicts with the manifest's `upstream-LICENSE.txt` SHA256
+  `20b067f86de375aae6db0f283ab2e65de24d537733b89bd58432c101259d84cf`,
+  copied from the fork's AGPLv3 root LICENSE. Its presence does not settle the
+  header's grant or all required copyright/attribution notices.
+- **Sensor comparison:** the independent review reports 3,800/3,801 matches,
+  7,509 normalized SQLite keys and calls this a reproduction of 3,814/3,815.
+  These are different results, not an exact reproduction. Our scanner rejects
+  lowercase key collisions, records 7,523 normalized SQLite keys and uses the
+  specific starts-with construction and exact key/value comparison documented
+  in the [overlap review](odm-sensor-source-overlap.md#reproduce-locally), not
+  a general containment join. The report's alternative figures use different
+  stated denominators and lack code, so they cannot yet be directly compared
+  or independently verified. Normalization and duplicate policy matter; neither
+  result proves copying, an applicable grant or infringement. Request the
+  reviewer's code, exact input hashes, parsing rules and denominators for a
+  reproducible comparison if this discrepancy is to be resolved.
+- **Source handoff:** `SOURCE.txt` expressly says local research only, and the
+  disposable package was not a corresponding-source distribution. A complete
+  source-compliance plan for the final actual distribution remains needed. Do
+  not assume every GPL/AGPL distribution requires a *written offer*: available
+  compliance mechanisms depend on the applicable license, facts and delivery
+  method. Map each included work, patch, build/install material, dependency and
+  its applicable obligations with qualified review. The Ceres-config patch
+  modifies OpenSfM CMake files; it is not itself a patch to Ceres source.
+- **Notices:** the manifest records the eight named notices and a sensor readme
+  copied twice, including as `sensor-data-notice.txt`. Duplication does not by
+  itself make that text invalid. Preserve original notices; determine if a
+  separate clarification is appropriate rather than silently altering an
+  upstream notice. No notice named for Mapillary's historical BSD text appears
+  in the inventory; determine whether it is present elsewhere and include it
+  in a future candidate if applicable. The manifest alone inventories names and
+  hashes, not all notice text. A historic `licenses.csv` is not a current
+  dependency SBOM; assess each actual resolved package and how it is distributed
+  rather than assuming each dependency's notice must be embedded in OpenSfM.
+- **Grant conclusions:** the old OpenMVS README and historical Mapillary BSD
+  license are meaningful affirmative evidence. Neither proves the grant for
+  every later header change or every right in the assets. Header inclusion is
+  evidence relevant to analysis, not by itself proof of what survives in the
+  final ELF or of a legal conclusion. An unidentified model training corpus is
+  not itself proof of infringement. The review's definitive grant and source
+  claims should therefore be read as issues for qualified evaluation.
+
+The report and the existing evidence agree that a final production candidate,
+verified source/notice closure, qualified rights decisions and owner approvals
+remain open. The reviewer identifies useful engineering work; none of this
+reconciliation changes a gate or converts the discarded research build into a
+release artifact.
+
 ## Next steps
 
 Review the header grant and source handoff, full sensor and vocabulary rights,

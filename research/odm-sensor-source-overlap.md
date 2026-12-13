@@ -45,12 +45,16 @@ pixi run --frozen python scripts/odm_sensor_source_overlap.py \
   --alicevision /private/cameraSensors.db
 ```
 
-The tool verifies input hashes and SQLite integrity, normalizes make/model names
-using the documented first-occurrence policy, compares numeric values and emits
-only aggregate counts and source labels. Normalization and equality are bounded
-heuristics; duplicates, different versions and data not in either input can
-change the result. Snapshot checks do not establish who authored data or its
-license. No owner release gate changes follow.
+The tool verifies input hashes and SQLite integrity. It lowercases SQLite and
+JSON keys; for each AliceVision row it uses the model alone **if the lowercased
+model starts with the lowercased make**, otherwise it joins make, a space and
+model, then lowercases. It retains the first valid row for each normalized key.
+The final join requires exact equality of both the normalized key and numeric
+value; it is not an arbitrary substring/containment join. It emits only aggregate
+counts and source labels. Different normalization, duplicate handling, parsing,
+input versions or join policies can produce different results. Snapshot checks
+do not establish who authored data or its license. No owner release gate changes
+follow.
 
 ## Next steps
 
