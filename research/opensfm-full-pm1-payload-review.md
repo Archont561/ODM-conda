@@ -422,3 +422,16 @@ GPS-based pair filtering: the upstream default `matching_gps_distance` is 150.
 The experiment did not establish why 0455 failed, why components split, spatial
 accuracy or a package defect. Image selection and larger sample effects are not
 isolated; no full ODM integration or release clearance is implied.
+
+A follow-up [run 49243030433](https://github.com/Archont561/ODM-conda/actions/runs/49243030433)
+explicitly set `matching_gps_distance: 0` as well as zero GPS neighbors. All
+66/66 and 276/276 possible pairs were then attempted, versus 51 and 193 above.
+The 12-image run again produced components with 5, 3 and 3 shots and left
+0455 unregistered; the 24-image run again produced the *same membership* in
+20- and 3-shot components and left 0455 unregistered. Nonempty pair counts
+were 19 and 62, respectively. Thus, in these runs, relaxing this pair filter
+alone did not resolve the fragmentation or register 0455. Matching and
+reconstruction are not proven deterministic; differences in nonempty-pair
+counts between runs cannot be attributed solely to this setting. Further
+investigation should inspect track consistency, camera/EXIF and reconstruction
+reports rather than treating pair counts as evidence of physical overlap.

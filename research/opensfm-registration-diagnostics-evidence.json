@@ -1,4 +1,204 @@
 {
+  "all_pairs_results": [
+    {
+      "attempted_pairs": 66,
+      "component_shot_counts": [
+        5,
+        3,
+        3
+      ],
+      "cross_reconstruction_nonempty_pairs": [
+        [
+          "IMG_0448.jpg",
+          "IMG_0449.jpg",
+          492
+        ],
+        [
+          "IMG_0449.jpg",
+          "IMG_0451.jpg",
+          34
+        ],
+        [
+          "IMG_0450.jpg",
+          "IMG_0451.jpg",
+          174
+        ]
+      ],
+      "dataset_commit": "9220acfdca75cc5e2dd6d27fe48550c5ae0877f2",
+      "features_max": 5767,
+      "features_min": 4812,
+      "image_count": 12,
+      "images": 12,
+      "largest_shot_count": 5,
+      "match_graph_components": [
+        [
+          "IMG_0446.jpg",
+          "IMG_0447.jpg",
+          "IMG_0448.jpg",
+          "IMG_0449.jpg",
+          "IMG_0450.jpg",
+          "IMG_0451.jpg",
+          "IMG_0452.jpg",
+          "IMG_0453.jpg",
+          "IMG_0454.jpg",
+          "IMG_0455.jpg",
+          "IMG_0456.jpg",
+          "IMG_0457.jpg"
+        ]
+      ],
+      "matching_gps_distance": 0,
+      "nonempty_pairs": 19,
+      "package_sha256": "decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a",
+      "point_count": 5350,
+      "possible_pairs": 66,
+      "reconstruction_components": [
+        [
+          "IMG_0451.jpg",
+          "IMG_0452.jpg",
+          "IMG_0453.jpg",
+          "IMG_0454.jpg",
+          "IMG_0456.jpg"
+        ],
+        [
+          "IMG_0446.jpg",
+          "IMG_0447.jpg",
+          "IMG_0448.jpg"
+        ],
+        [
+          "IMG_0449.jpg",
+          "IMG_0450.jpg",
+          "IMG_0457.jpg"
+        ]
+      ],
+      "reconstructions": 3,
+      "registered_unique_images": 11,
+      "scope": "OpenSfM sparse reconstruction; pair records do not measure physical overlap or accuracy",
+      "unregistered": [
+        "IMG_0455.jpg"
+      ],
+      "unregistered_feature_counts": {
+        "IMG_0455.jpg": 4940
+      },
+      "unregistered_nonempty_pair_counts": {
+        "IMG_0455.jpg": 2
+      }
+    },
+    {
+      "attempted_pairs": 276,
+      "component_shot_counts": [
+        20,
+        3
+      ],
+      "cross_reconstruction_nonempty_pairs": [
+        [
+          "IMG_0451.jpg",
+          "IMG_0452.jpg",
+          401
+        ],
+        [
+          "IMG_0451.jpg",
+          "IMG_0453.jpg",
+          126
+        ],
+        [
+          "IMG_0452.jpg",
+          "IMG_0456.jpg",
+          99
+        ],
+        [
+          "IMG_0453.jpg",
+          "IMG_0456.jpg",
+          136
+        ],
+        [
+          "IMG_0454.jpg",
+          "IMG_0456.jpg",
+          196
+        ]
+      ],
+      "dataset_commit": "9220acfdca75cc5e2dd6d27fe48550c5ae0877f2",
+      "features_max": 5938,
+      "features_min": 4753,
+      "image_count": 24,
+      "images": 24,
+      "largest_shot_count": 20,
+      "match_graph_components": [
+        [
+          "IMG_0446.jpg",
+          "IMG_0447.jpg",
+          "IMG_0448.jpg",
+          "IMG_0449.jpg",
+          "IMG_0450.jpg",
+          "IMG_0451.jpg",
+          "IMG_0452.jpg",
+          "IMG_0453.jpg",
+          "IMG_0454.jpg",
+          "IMG_0455.jpg",
+          "IMG_0456.jpg",
+          "IMG_0457.jpg",
+          "IMG_0458.jpg",
+          "IMG_0459.jpg",
+          "IMG_0460.jpg",
+          "IMG_0461.jpg",
+          "IMG_0462.jpg",
+          "IMG_0463.jpg",
+          "IMG_0464.jpg",
+          "IMG_0465.jpg",
+          "IMG_0466.jpg",
+          "IMG_0467.jpg",
+          "IMG_0468.jpg",
+          "IMG_0469.jpg"
+        ]
+      ],
+      "matching_gps_distance": 0,
+      "nonempty_pairs": 62,
+      "package_sha256": "decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a",
+      "point_count": 13058,
+      "possible_pairs": 276,
+      "reconstruction_components": [
+        [
+          "IMG_0446.jpg",
+          "IMG_0447.jpg",
+          "IMG_0448.jpg",
+          "IMG_0449.jpg",
+          "IMG_0450.jpg",
+          "IMG_0451.jpg",
+          "IMG_0456.jpg",
+          "IMG_0457.jpg",
+          "IMG_0458.jpg",
+          "IMG_0459.jpg",
+          "IMG_0460.jpg",
+          "IMG_0461.jpg",
+          "IMG_0462.jpg",
+          "IMG_0463.jpg",
+          "IMG_0464.jpg",
+          "IMG_0465.jpg",
+          "IMG_0466.jpg",
+          "IMG_0467.jpg",
+          "IMG_0468.jpg",
+          "IMG_0469.jpg"
+        ],
+        [
+          "IMG_0452.jpg",
+          "IMG_0453.jpg",
+          "IMG_0454.jpg"
+        ]
+      ],
+      "reconstructions": 2,
+      "registered_unique_images": 23,
+      "scope": "OpenSfM sparse reconstruction; pair records do not measure physical overlap or accuracy",
+      "unregistered": [
+        "IMG_0455.jpg"
+      ],
+      "unregistered_feature_counts": {
+        "IMG_0455.jpg": 4940
+      },
+      "unregistered_nonempty_pair_counts": {
+        "IMG_0455.jpg": 2
+      }
+    }
+  ],
+  "all_pairs_run_url": "https://github.com/Archont561/ODM-conda/actions/runs/49243030433",
   "results": [
     {
       "attempted_pairs": 51,
