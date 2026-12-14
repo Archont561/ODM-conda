@@ -460,3 +460,32 @@ membership also vary across runs (earlier 20+3 versus 19+4 here). These results
 identify a concrete shortage of usable final-model correspondences, not why the
 tracks failed to triangulate or whether this is a package defect. No dataset or
 model was uploaded; accuracy, full ODM integration and legal gates remain open.
+
+### Trace of the unregistered image's tracks
+
+[Run 49244935509](https://github.com/Archont561/ODM-conda/actions/runs/49244935509)
+repeated the 24-image all-pairs test with the same artifact and traced every
+track observed by `IMG_0455.jpg`. This run had **65**, rather than the earlier
+run's 72, target tracks; match and reconstruction results can vary. The
+[metadata-only trace](opensfm-track-trace-evidence.json) found:
+
+- The 65 tracks had observations in 0455 and only three other images: 0453
+  (1 track), 0454 (26), and 0456 (44). These counts overlap because six tracks
+  have three observations; the other 59 have two.
+- None of the 65 tracks had an observation in the 19-shot final model. In the
+  separate 4-shot model, 59 tracks had one registered view and six had two;
+  all six two-view tracks were already represented by 3D points. Thus there
+  were **no additional tracks with two registered views** in either model to
+  probe for post-hoc triangulation. The probe did not triangulate any tracks.
+- In a separate post-hoc resection probe against the 4-shot model, six 2D–3D
+  correspondences produced five inliers, below the configured ten-inlier
+  threshold. The 19-shot model had no correspondences. This is a final-model
+  probe, not a recorded incremental failure or a validated threshold change.
+
+In this run, sparse multi-view support for 0455 within each existing component
+explains the observed final-model resection limitation more specifically than
+an absence of detected features. It does **not** establish why pair matches or
+tracks are sparse, why the two components split, whether the image physically
+lacks overlap, or a package defect. No pixels, image coordinates, model or
+source archive were uploaded. Full ODM integration, accuracy and rights remain
+unverified.
