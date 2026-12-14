@@ -358,3 +358,19 @@ Build a new production identity only when source and owner decisions support
 it; retest the final exact artifacts in fresh/relocated prefixes and ODM
 integration, then obtain separate owner gate and publication approvals. The
 captured metadata does not change any gate.
+
+### Retained candidate: Seneca sparse reconstruction
+
+Hosted run [49241352001](https://github.com/Archont561/ODM-conda/actions/runs/49241352001)
+downloaded the research artifact from run 49145444267, installed it in a fresh
+Pixi environment and checked the installed Conda record against the downloaded
+package SHA256 `decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a`.
+The pinned Seneca dataset commit was `9220acfdca75cc5e2dd6d27fe48550c5ae0877f2`;
+the test used twelve images (IMG_0446 through IMG_0457), with two processes and
+feature process size 1024. Metadata extraction, feature detection, matching,
+track creation and sparse reconstruction passed. Three reconstructions contained
+5,120 points in total; the largest had five shots. The test did not assert all
+12 images registered, accuracy, full ODM integration, reproducibility, source
+completeness or license clearance. No dataset or reconstruction was uploaded.
+The temporary one-off cross-run test workflow was removed after execution because
+its source artifact expires; the test helper remains available for adaptation.
