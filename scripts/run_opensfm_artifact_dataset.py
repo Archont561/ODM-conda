@@ -2,6 +2,7 @@
 """Run a bounded Seneca reconstruction with one downloaded research artifact."""
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -14,6 +15,7 @@ from private_odm_bundle import loopback
 DATASET = 'https://github.com/OpenDroneMap/odm_data_seneca.git'
 REVISION = '9220acfdca75cc5e2dd6d27fe48550c5ae0877f2'
 BUILD = 'research_notices_opencv413_873e7db_5'
+EXPECTED_SHA256 = 'decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a'
 
 
 def summarize(path: Path) -> dict:
@@ -22,11 +24,13 @@ def summarize(path: Path) -> dict:
         if not isinstance(reconstructions, list):
             raise ValueError('Expected reconstruction list')
         counts = [(len(item['shots']), len(item['points'])) for item in reconstructions]
+        registered = {name for item in reconstructions for name in item['shots']}
     except (OSError, ValueError, KeyError, TypeError) as error:
         raise ScaffoldError('Missing or invalid reconstruction') from error
     if not any(shots >= 2 and points >= 1 for shots, points in counts):
         raise ScaffoldError('Reconstruction has fewer than two shots or no points')
     return {'reconstructions': len(counts), 'largest_shot_count': max(x[0] for x in counts),
+            'component_shot_counts': [x[0] for x in counts], 'registered_unique_images': len(registered),
             'point_count': sum(x[1] for x in counts)}
 
 
@@ -41,6 +45,8 @@ def main() -> None:
     if (index.get('name'), index.get('version'), index.get('build'), index.get('license')) != ('opensfm-odm', '0.5.2', BUILD, 'LicenseRef-Unreviewed'):
         raise ScaffoldError('Unexpected candidate identity')
     digest = sha256(package)
+    if digest != EXPECTED_SHA256:
+        raise ScaffoldError('Artifact differs from the previously tested candidate')
     with tempfile.TemporaryDirectory(prefix='opensfm-dataset-test-') as tmp:
         root = Path(tmp)
         channel = root/'channel'
@@ -75,17 +81,24 @@ def main() -> None:
                 name = f'IMG_{number:04d}.jpg'
                 with (dataset/'images'/name).open('wb') as stream:
                     subprocess.run(['git', '-C', str(repo), 'show', REVISION + ':images/' + name], stdout=stream, check=True)
-            (dataset/'config.yaml').write_text('processes: 2\nfeature_process_size: 1024\nmatching_gps_neighbors: 0\n')
             clean_env = env.copy()
             clean_env.pop('PYTHONPATH', None)
             clean_env.pop('PYTHONHOME', None)
             clean_env['PATH'] = str(prefix/'bin') + os.pathsep + os.defpath
-            for command in ('extract_metadata', 'detect_features', 'match_features', 'create_tracks', 'reconstruct'):
-                run([str(prefix/'bin/opensfm'), command, str(dataset)], env=clean_env)
-            result = summarize(dataset/'reconstruction.json')
-            result.update({'package_sha256': digest, 'dataset_commit': REVISION, 'image_count': 12,
-                           'scope': 'OpenSfM sparse reconstruction only; not full ODM integration or rights clearance'})
-            print('::notice title=OpenSfM exact artifact dataset test::' + json.dumps(result, sort_keys=True, separators=(',', ':')), flush=True)
+            settings = {'baseline': 'processes: 2\nfeature_process_size: 1024\nmatching_gps_neighbors: 0\n',
+                        'higher_resolution': 'processes: 2\nfeature_process_size: 2048\nmatching_gps_neighbors: 0\n'}
+            for name, config in settings.items():
+                variant = root/name
+                shutil.copytree(dataset, variant)
+                (variant/'config.yaml').write_text(config)
+                for command in ('extract_metadata', 'detect_features', 'match_features', 'create_tracks', 'reconstruct'):
+                    run([str(prefix/'bin/opensfm'), command, str(variant)], env=clean_env)
+                result = summarize(variant/'reconstruction.json')
+                result.update({'package_sha256': digest, 'dataset_commit': REVISION, 'image_count': 12,
+                               'config': name,
+                               'scope': 'OpenSfM sparse reconstruction only; not full ODM integration or rights clearance'})
+                print('::notice title=OpenSfM registration experiment::' + json.dumps(result, sort_keys=True, separators=(',', ':')), flush=True)
+
 
 
 if __name__ == '__main__':
