@@ -489,3 +489,35 @@ tracks are sparse, why the two components split, whether the image physically
 lacks overlap, or a package defect. No pixels, image coordinates, model or
 source archive were uploaded. Full ODM integration, accuracy and rights remain
 unverified.
+
+### Image and feature-distribution inspection
+
+The four pinned Seneca images 0453–0456 were downloaded locally and checked
+against Git blob IDs `bcd84bd0ac6619ec233970ef8ee9a582febb6925`,
+`96fbda8a086529db197528f28c7b7a2275adc3d4`,
+`0ee5c1a0a44ceab5872620e14e05bd0703c58574`, and
+`adebe1613692dfe693d1f89eb300fe0f927dfb1f`, respectively. A visual inspection
+of downscaled images found that 0455 is dominated by a patterned field and
+vegetated boundary, with substantial viewpoint/orientation differences among
+these frames. This is qualitative: apparent texture and viewpoint do not prove
+actual overlap, bad matches or the reason reconstruction failed. No image,
+thumbnail or model was uploaded or committed.
+
+On the same artifact, [run 49246172003](https://github.com/Archont561/ODM-conda/actions/runs/49246172003)
+computed 3×3 image-grid aggregates for 0455 from the 24-image all-pairs test;
+[metadata-only evidence](opensfm-feature-inspection-evidence.json) records
+all grids. All 4,940 detected features populated every grid cell. However, 61
+of 63 track observations fell in the bottom image third, and 57 of 63 in its
+bottom-left cell. For the two nonempty saved pair-match records, 23/24 matches
+with 0454 and 39/44 with 0456 lay in that same bottom-left cell. Match records
+and tracks are different quantities and their counts must not be added as
+independent observations. These are positions in the original EXIF-orientation-1
+image, not measurements of geographic coverage or match correctness.
+
+The concentration supports a hypothesis that the available matching support
+for 0455 is spatially limited, despite features across the frame; it does not
+show *why*, establish physical overlap or prove a package defect. The model
+split 20+3 and 0455 again remained unregistered; configurations and results can
+vary between runs. A geometric match visualization or independent overlap
+assessment and a representative dataset are needed before changing thresholds
+or drawing conclusions about accuracy and release readiness.
