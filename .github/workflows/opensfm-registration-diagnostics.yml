@@ -1,4 +1,4 @@
-name: OpenSfM registration diagnostics
+name: OpenSfM all-pairs investigation
 on:
   push:
     paths:

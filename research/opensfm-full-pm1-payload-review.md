@@ -390,3 +390,35 @@ counts in repeated runs do not by themselves diagnose a cause. These settings
 and one small dataset do not establish accuracy, full ODM integration,
 reproducibility or release readiness. No dataset or outputs were uploaded. The
 one-off cross-run workflow was removed because its input artifact expires.
+
+### Match-graph investigation
+
+Run [49242533679](https://github.com/Archont561/ODM-conda/actions/runs/49242533679)
+reinstalled the same exact artifact and inspected the pinned Seneca images with
+`feature_process_size: 1024`, two processes and `matching_gps_neighbors: 0`.
+The [metadata-only evidence](opensfm-registration-diagnostics-evidence.json)
+records attempted pair counts, nonempty robust match records, detected features
+and reconstruction membership; no image pixels, coordinates or output model
+were uploaded.
+
+- **12 images (0446–0457):** 51 of 66 possible pairs were attempted, 20 had
+  nonempty saved matches. The nonempty match graph connected all 12 images,
+  yet reconstruction remained split into 5-, 3- and 3-shot components. The
+  unregistered image was `IMG_0455.jpg`; it had 4,940 detected features and
+  two nonempty pair records. Four nonempty pair records joined images placed
+  in different reconstruction components, including a record of 490 matches.
+- **24 images (0446–0469):** 193 of 276 possible pairs were attempted, 63 had
+  nonempty records and the match graph was connected. The largest reconstruction
+  grew to 20 shots, plus a separate 3-shot component; `IMG_0455.jpg` remained
+  unregistered despite 4,940 features and two nonempty pair records. Five
+  nonempty records crossed the reconstructed component boundary.
+
+These results show that fragmentation is **not explained solely by a disconnected
+nonempty-match graph or absent detected features**. Nonempty pair records are
+not proof that 3D geometry is suitable or that matches are correct; attempted
+pair selection, camera geometry, track consistency and incremental registration
+remain possible factors. `matching_gps_neighbors: 0` alone does not disable all
+GPS-based pair filtering: the upstream default `matching_gps_distance` is 150.
+The experiment did not establish why 0455 failed, why components split, spatial
+accuracy or a package defect. Image selection and larger sample effects are not
+isolated; no full ODM integration or release clearance is implied.

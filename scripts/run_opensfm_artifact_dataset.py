@@ -91,13 +91,13 @@ def main() -> None:
                 for number in range(446, 446 + count):
                     name = f'IMG_{number:04d}.jpg'
                     shutil.copyfile(dataset/'images'/name, variant/'images'/name)
-                (variant/'config.yaml').write_text('processes: 2\nfeature_process_size: 1024\nmatching_gps_neighbors: 0\n')
+                (variant/'config.yaml').write_text('processes: 2\nfeature_process_size: 1024\nmatching_gps_neighbors: 0\nmatching_gps_distance: 0\n')
                 for command in ('extract_metadata', 'detect_features', 'match_features', 'create_tracks', 'reconstruct'):
                     run([str(prefix/'bin/opensfm'), command, str(variant)], env=clean_env)
                 result = summarize(variant/'reconstruction.json')
                 output = subprocess.check_output([str(prefix/'bin/python'), str(ROOT/'scripts/opensfm_registration_diagnostics.py'), str(variant)], env=clean_env, text=True)
                 result.update(json.loads(output))
-                result.update({'package_sha256': digest, 'dataset_commit': REVISION, 'image_count': count,
+                result.update({'package_sha256': digest, 'dataset_commit': REVISION, 'image_count': count, 'matching_gps_distance': 0,
                                'scope': 'OpenSfM sparse reconstruction; pair records do not measure physical overlap or accuracy'})
                 print('::notice title=OpenSfM registration diagnostics::' + json.dumps(result, sort_keys=True, separators=(',', ':')), flush=True)
 
