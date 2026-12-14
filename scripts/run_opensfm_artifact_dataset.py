@@ -85,7 +85,7 @@ def main() -> None:
             clean_env.pop('PYTHONPATH', None)
             clean_env.pop('PYTHONHOME', None)
             clean_env['PATH'] = str(prefix/'bin') + os.pathsep + os.defpath
-            for count in (12, 24):
+            for count in (24,):
                 variant = root/f'images-{count}'
                 (variant/'images').mkdir(parents=True)
                 for number in range(446, 446 + count):
@@ -100,6 +100,12 @@ def main() -> None:
                 result.update({'package_sha256': digest, 'dataset_commit': REVISION, 'image_count': count, 'matching_gps_distance': 0,
                                'scope': 'OpenSfM sparse reconstruction; pair records do not measure physical overlap or accuracy'})
                 print('::notice title=OpenSfM registration diagnostics::' + json.dumps(result, sort_keys=True, separators=(',', ':')), flush=True)
+                diagnostic = root/'resection-metadata.json'
+                run([str(prefix/'bin/python'), str(ROOT/'scripts/opensfm_resection_diagnostics.py'), str(variant), 'IMG_0455.jpg', str(diagnostic)], env=clean_env)
+                metadata = json.loads(diagnostic.read_text())
+                metadata['package_sha256'] = digest
+                metadata['dataset_commit'] = REVISION
+                print('::notice title=OpenSfM resection diagnostics::' + json.dumps(metadata, sort_keys=True, separators=(',', ':')), flush=True)
 
 
 
