@@ -435,3 +435,28 @@ reconstruction are not proven deterministic; differences in nonempty-pair
 counts between runs cannot be attributed solely to this setting. Further
 investigation should inspect track consistency, camera/EXIF and reconstruction
 reports rather than treating pair counts as evidence of physical overlap.
+
+### Track and resection follow-up
+
+In [run 49244334988](https://github.com/Archont561/ODM-conda/actions/runs/49244334988),
+the same artifact and 24-image all-pairs configuration produced two partial
+reconstructions of 19 and 4 shots; `IMG_0455.jpg` again remained unregistered.
+The [metadata-only evidence](opensfm-resection-diagnostics-evidence.json)
+reports 72 track observations for that image, but only **1** track already had
+a 3D point in the final 19-shot model and **4** in the final 4-shot model.
+Post-hoc calls to the same resection function returned false for both. In this
+pinned OpenSfM implementation, fewer than five 2D–3D correspondences causes an
+early return; its configured acceptance threshold is ten inliers. Neither
+post-hoc call reached the RANSAC inlier calculation.
+
+All images were assigned the same camera ID; 0455 reported 4000×3000 pixels,
+orientation 1 and focal ratio approximately 0.694. This rules out a *different
+assigned camera ID* for that image in this run, not incorrect calibration,
+EXIF, geometry or track quality. The reconstruction report lists two successful
+bootstraps, neither using 0455, and marks 0455 unregistered. The grow report
+omits failed resection attempts, so these **final-model** probes are not a
+record of exactly what happened during incremental growth. Counts and component
+membership also vary across runs (earlier 20+3 versus 19+4 here). These results
+identify a concrete shortage of usable final-model correspondences, not why the
+tracks failed to triangulate or whether this is a package defect. No dataset or
+model was uploaded; accuracy, full ODM integration and legal gates remain open.
