@@ -112,6 +112,12 @@ def main() -> None:
                 trace['package_sha256'] = digest
                 trace['dataset_commit'] = REVISION
                 print('::notice title=OpenSfM track trace::' + json.dumps(trace, sort_keys=True, separators=(',', ':')), flush=True)
+                distribution_path = root/'feature-distribution.json'
+                run([str(prefix/'bin/python'), str(ROOT/'scripts/opensfm_feature_distribution.py'), str(variant), 'IMG_0455.jpg', str(distribution_path)], env=clean_env)
+                distribution = json.loads(distribution_path.read_text())
+                distribution['package_sha256'] = digest
+                distribution['dataset_commit'] = REVISION
+                print('::notice title=OpenSfM feature distribution::' + json.dumps(distribution, sort_keys=True, separators=(',', ':')), flush=True)
 
 
 
