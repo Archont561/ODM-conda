@@ -374,3 +374,19 @@ track creation and sparse reconstruction passed. Three reconstructions contained
 completeness or license clearance. No dataset or reconstruction was uploaded.
 The temporary one-off cross-run test workflow was removed after execution because
 its source artifact expires; the test helper remains available for adaptation.
+
+### Registration coverage follow-up
+
+Hosted [run 49241857592](https://github.com/Archont561/ODM-conda/actions/runs/49241857592)
+reinstalled the **same** retained candidate (SHA256
+`decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a`)
+and ran the same twelve Seneca images twice. At `feature_process_size: 1024`,
+11 distinct images registered across three disconnected reconstructions with
+5, 3 and 3 shots and 5,336 points total. At size 2048, 11 registered across
+components of the same sizes, with 4,747 points total. Both used two processes
+and `matching_gps_neighbors: 0`. One image remained unregistered in each run;
+the result does not establish whether it was the same image. Different point
+counts in repeated runs do not by themselves diagnose a cause. These settings
+and one small dataset do not establish accuracy, full ODM integration,
+reproducibility or release readiness. No dataset or outputs were uploaded. The
+one-off cross-run workflow was removed because its input artifact expires.
