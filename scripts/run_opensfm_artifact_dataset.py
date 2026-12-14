@@ -106,6 +106,12 @@ def main() -> None:
                 metadata['package_sha256'] = digest
                 metadata['dataset_commit'] = REVISION
                 print('::notice title=OpenSfM resection diagnostics::' + json.dumps(metadata, sort_keys=True, separators=(',', ':')), flush=True)
+                trace_path = root/'track-trace-metadata.json'
+                run([str(prefix/'bin/python'), str(ROOT/'scripts/opensfm_track_trace.py'), str(variant), 'IMG_0455.jpg', str(trace_path)], env=clean_env)
+                trace = json.loads(trace_path.read_text())
+                trace['package_sha256'] = digest
+                trace['dataset_commit'] = REVISION
+                print('::notice title=OpenSfM track trace::' + json.dumps(trace, sort_keys=True, separators=(',', ':')), flush=True)
 
 
 
