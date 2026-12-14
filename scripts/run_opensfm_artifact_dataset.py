@@ -77,7 +77,7 @@ def main() -> None:
                 raise ScaffoldError('Unexpected dataset commit')
             dataset = root/'dataset'
             (dataset/'images').mkdir(parents=True)
-            for number in range(446, 458):
+            for number in range(446, 470):
                 name = f'IMG_{number:04d}.jpg'
                 with (dataset/'images'/name).open('wb') as stream:
                     subprocess.run(['git', '-C', str(repo), 'show', REVISION + ':images/' + name], stdout=stream, check=True)
@@ -85,19 +85,22 @@ def main() -> None:
             clean_env.pop('PYTHONPATH', None)
             clean_env.pop('PYTHONHOME', None)
             clean_env['PATH'] = str(prefix/'bin') + os.pathsep + os.defpath
-            settings = {'baseline': 'processes: 2\nfeature_process_size: 1024\nmatching_gps_neighbors: 0\n',
-                        'higher_resolution': 'processes: 2\nfeature_process_size: 2048\nmatching_gps_neighbors: 0\n'}
-            for name, config in settings.items():
-                variant = root/name
-                shutil.copytree(dataset, variant)
-                (variant/'config.yaml').write_text(config)
+            for count in (12, 24):
+                variant = root/f'images-{count}'
+                (variant/'images').mkdir(parents=True)
+                for number in range(446, 446 + count):
+                    name = f'IMG_{number:04d}.jpg'
+                    shutil.copyfile(dataset/'images'/name, variant/'images'/name)
+                (variant/'config.yaml').write_text('processes: 2\nfeature_process_size: 1024\nmatching_gps_neighbors: 0\n')
                 for command in ('extract_metadata', 'detect_features', 'match_features', 'create_tracks', 'reconstruct'):
                     run([str(prefix/'bin/opensfm'), command, str(variant)], env=clean_env)
                 result = summarize(variant/'reconstruction.json')
-                result.update({'package_sha256': digest, 'dataset_commit': REVISION, 'image_count': 12,
-                               'config': name,
-                               'scope': 'OpenSfM sparse reconstruction only; not full ODM integration or rights clearance'})
-                print('::notice title=OpenSfM registration experiment::' + json.dumps(result, sort_keys=True, separators=(',', ':')), flush=True)
+                output = subprocess.check_output([str(prefix/'bin/python'), str(ROOT/'scripts/opensfm_registration_diagnostics.py'), str(variant)], env=clean_env, text=True)
+                result.update(json.loads(output))
+                result.update({'package_sha256': digest, 'dataset_commit': REVISION, 'image_count': count,
+                               'scope': 'OpenSfM sparse reconstruction; pair records do not measure physical overlap or accuracy'})
+                print('::notice title=OpenSfM registration diagnostics::' + json.dumps(result, sort_keys=True, separators=(',', ':')), flush=True)
+
 
 
 
