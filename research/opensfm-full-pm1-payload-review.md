@@ -551,3 +551,25 @@ The restricted support is consistent with the earlier track/resection findings,
 but its ultimate cause and the effect on representative datasets remain
 unresolved. Do not reduce match or resection thresholds based on this single
 bounded test. This is not full ODM integration or release clearance.
+
+### Independent COPR image-set test
+
+[Run 49830936038](https://github.com/Archont561/ODM-conda/actions/runs/49830936038)
+installed the exact retained candidate (SHA256
+`decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a`) in a
+fresh environment and processed all **41** images in the distinct pinned
+[OpenDroneMap COPR dataset](https://github.com/OpenDroneMap/odm_data_copr),
+commit `97cd18478ca1885f5713a11bf98d4bf96308b399`. The dataset credits Michele
+M. Tobias and Alex Mandel and its repository declares CC BY-SA 4.0. No source
+images or output models were uploaded. With two processes, feature process size
+1024, and both GPS matching limits set to zero, metadata extraction, feature
+detection, matching, track creation and sparse reconstruction passed. All 820
+possible pairs were attempted; 267 had nonempty saved matches, and their match
+graph included all 41 images. One reconstruction registered **39 of 41** images
+and contained 37,852 points; two images remained unregistered. Metadata is in
+[opensfm-copr-artifact-test-evidence.json](opensfm-copr-artifact-test-evidence.json).
+
+This is a second dataset and better coverage than the small Seneca subsets, not
+proof that it represents the owner's target dataset or that all images will
+register. No ground control was used; accuracy, reproducibility, full ODM
+integration, dependency/source closure and package rights remain unverified.
