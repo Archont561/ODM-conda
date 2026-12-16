@@ -1,0 +1,36 @@
+name: ODM dense full OpenSfM trial
+on:
+  push:
+    paths:
+      - .github/workflows/odm-dense-full-opensfm-trial.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94 # v0.11.2
+        with:
+          pixi-version: v0.82.0
+          locked: true
+          environments: default agent-tools
+      - name: Shared local and CI gate
+        run: pixi run check
+      - name: Download original full OpenSfM research package
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: opensfm-full-research-unreviewed
+          path: ${{ runner.temp }}/opensfm-research-artifact
+          github-token: ${{ github.token }}
+          run-id: 49145444267
+      - name: Build and test private dense ODM research candidate
+        env:
+          ARTIFACT_DIR: ${{ runner.temp }}/opensfm-research-artifact
+        run: pixi run python scripts/run_odm_dense_full_opensfm_trial.py
