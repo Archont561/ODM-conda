@@ -118,6 +118,12 @@ def main() -> None:
                 distribution['package_sha256'] = digest
                 distribution['dataset_commit'] = REVISION
                 print('::notice title=OpenSfM feature distribution::' + json.dumps(distribution, sort_keys=True, separators=(',', ':')), flush=True)
+                geometry_path = root/'pair-geometry.json'
+                run([str(prefix/'bin/python'), str(ROOT/'scripts/opensfm_pair_geometry.py'), str(variant), 'IMG_0455.jpg', str(geometry_path)], env=clean_env)
+                geometry = json.loads(geometry_path.read_text())
+                geometry['package_sha256'] = digest
+                geometry['dataset_commit'] = REVISION
+                print('::notice title=OpenSfM pair geometry::' + json.dumps(geometry, sort_keys=True, separators=(',', ':')), flush=True)
 
 
 
