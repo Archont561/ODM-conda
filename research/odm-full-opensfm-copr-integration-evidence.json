@@ -1,0 +1,28 @@
+{
+  "dataset": {
+    "commit": "97cd18478ca1885f5713a11bf98d4bf96308b399",
+    "credits": "Michele M. Tobias and Alex Mandel",
+    "declared_license": "CC BY-SA 4.0",
+    "repository": "https://github.com/OpenDroneMap/odm_data_copr"
+  },
+  "initial_failure": {
+    "cause": "trial adapter invoked scoped-package audit on the full package; identity check rejected it; corrected by invoking full audit",
+    "diagnosis_run": "https://github.com/Archont561/ODM-conda/actions/runs/49835507491",
+    "run_url": "https://github.com/Archont561/ODM-conda/actions/runs/49832811134"
+  },
+  "result": {
+    "dataset_commit": "97cd18478ca1885f5713a11bf98d4bf96308b399",
+    "image_count": 41,
+    "package_sha256": "decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a",
+    "scope": "Private research fast orthophoto only; no dense pipeline, GCP/accuracy validation, full ODM, reproducibility, rights or release approval",
+    "validation": [
+      "build_component_packages",
+      "odm_package_retest",
+      "fresh_locked_relocated_replay",
+      "odm_fast_orthophoto_copr",
+      "raster_sanity"
+    ]
+  },
+  "run_url": "https://github.com/Archont561/ODM-conda/actions/runs/49835922072",
+  "scope": "Private fast-orthophoto research smoke; no dense/full ODM, ground control accuracy, source or rights completeness, production candidate or release approval."
+}

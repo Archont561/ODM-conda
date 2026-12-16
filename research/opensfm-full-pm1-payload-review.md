@@ -573,3 +573,32 @@ This is a second dataset and better coverage than the small Seneca subsets, not
 proof that it represents the owner's target dataset or that all images will
 register. No ground control was used; accuracy, reproducibility, full ODM
 integration, dependency/source closure and package rights remain unverified.
+
+### ODM fast-orthophoto integration with the exact full artifact
+
+[Run 49835922072](https://github.com/Archont561/ODM-conda/actions/runs/49835922072)
+substituted the exact downloaded full OpenSfM candidate (SHA256
+`decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a`)
+for the scoped component in a private **fast-orthophoto** ODM research build.
+The trial explicitly changed the temporary ODM recipe dependency and audited
+the full package and prepared notices. It used the TetraFlow research variant,
+reduced JPEG XL and reduced runtime profile; these are research choices, not
+production selection. The private bundle helper required the fresh Pixi lock
+to select exactly the local package set, including this candidate. It built the
+component packages, retested the ODM package, replayed the locked solve in a
+fresh relocated prefix, ran the ODM fast-orthophoto pipeline on all 41 pinned
+COPR images, and required a nonempty orthophoto and report plus bounded GDAL
+raster sanity checks. The job passed and uploaded **zero artifacts**; inputs,
+bundle and outputs were discarded. Results are in
+[metadata-only evidence](odm-full-opensfm-copr-integration-evidence.json).
+COPR is credited to Michele M. Tobias and Alex Mandel; its repository declares
+CC BY-SA 4.0.
+
+The first trial [49832811134](https://github.com/Archont561/ODM-conda/actions/runs/49832811134)
+failed because the trial adapter passed the full package to the **scoped**
+identity audit. A sanitized log diagnosis identified this harness error; the
+adapter was corrected to invoke the full audit, not to bypass it, and the
+second trial passed. Neither run tested the full dense ODM pipeline, surveyed
+ground-control accuracy, production packaging, dependency/source closure,
+legal rights or reproducibility; no release gate was changed. The COPR input
+is not demonstrated to represent the owner's target data.
