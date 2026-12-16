@@ -521,3 +521,33 @@ split 20+3 and 0455 again remained unregistered; configurations and results can
 vary between runs. A geometric match visualization or independent overlap
 assessment and a representative dataset are needed before changing thresholds
 or drawing conclusions about accuracy and release readiness.
+
+### Pair-geometry and local visualization follow-up
+
+[Run 49829213693](https://github.com/Archont561/ODM-conda/actions/runs/49829213693)
+retested the exact retained artifact with the same 24-image subset and computed
+2D RANSAC summaries on its own saved matches. Coordinates were normalized to a
+maximum image dimension of 1024 pixels; thresholds were 3 pixels for homography
+and 1.5 pixels for the fundamental matrix. For 0455→0454, 27 of 29 saved
+matches fit the estimated homography and their convex hull covered 2.256% of the
+0455 image; 27 fit the estimated fundamental matrix. For 0455→0456, 49 of 50
+fit the homography with a 6.594% target-image hull, and 49 fit the fundamental
+matrix. These are fitted-consensus and footprint metrics, **not** independently
+verified correct matches, 3D triangulability or spatial accuracy. Repetitive
+patterns and planar geometry can produce misleading consensus.
+
+Separately, a local diagnostic used OpenCV 4.10 SIFT (5,000 feature limit),
+1024×768 resized copies, a 0.75 ratio test and 3-pixel homography RANSAC. It
+found 6 inliers from 13 ratio-test matches for 0455→0454, and 50 from 55 for
+0455→0456. A visual inspection of those *independent SIFT* overlays showed the
+0455→0456 consensus concentrated in a narrow part of the patterned field; the
+0455→0454 overlay had very few lines and some looked questionable. These are
+not the artifact's HAHOG correspondences, and neither visualization nor a
+RANSAC mask proves match correctness or physical overlap. No image, overlay,
+model or coordinates were uploaded. Aggregate results and limitations are in
+[metadata evidence](opensfm-pair-geometry-evidence.json).
+
+The restricted support is consistent with the earlier track/resection findings,
+but its ultimate cause and the effect on representative datasets remain
+unresolved. Do not reduce match or resection thresholds based on this single
+bounded test. This is not full ODM integration or release clearance.
