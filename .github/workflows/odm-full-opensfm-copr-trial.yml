@@ -1,4 +1,5 @@
 name: ODM full OpenSfM COPR trial
+run-name: "ODM full OpenSfM integration: corrected audit"
 on:
   push:
     paths:

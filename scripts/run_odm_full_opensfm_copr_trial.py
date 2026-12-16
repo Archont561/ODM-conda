@@ -42,6 +42,15 @@ def verify_candidate(path: Path) -> None:
     run([sys.executable, str(ROOT/'scripts/audit_open_research.py'), 'opensfm-odm', str(path)])
 
 
+def retarget_audit(command: list, candidate: Path) -> tuple[list, bool]:
+    if (len(command) == 4 and command[1] == str(ROOT/'scripts/audit_open_research.py')
+            and command[2] == 'opensfm-scoped-odm'):
+        if Path(command[3]) != candidate:
+            raise ScaffoldError('Unexpected scoped OpenSfM audit target')
+        return [command[0], command[1], 'opensfm-odm', command[3]], True
+    return command, False
+
+
 def main() -> None:
     artifact = Path(os.environ['ARTIFACT_DIR'])
     packages = list(artifact.glob('*.conda'))
@@ -50,11 +59,15 @@ def main() -> None:
     candidate = packages[0]
     verify_candidate(candidate)
     original_build = bundle.build_recipe
+    original_run = bundle.run
     original_configure = bundle.configure_odm_research_recipe
     substitutions = []
     configured = []
+    audited = []
+    phase = ["setup"]
 
     def build_recipe(recipe, name, work, *, skip_tests=False):
+        phase[0] = 'build_' + name
         if name == 'opensfm-scoped-odm':
             if skip_tests or substitutions:
                 raise ScaffoldError('Unexpected OpenSfM substitution')
@@ -63,9 +76,19 @@ def main() -> None:
         return original_build(recipe, name, work, skip_tests=skip_tests)
 
     def configure(recipe, **kwargs):
+        phase[0] = 'configure_odm'
         original_configure(recipe, **kwargs)
         change_spec(recipe)
         configured.append(True)
+
+    def run_bundle_command(command, **kwargs):
+        command, changed = retarget_audit(command, candidate)
+        if changed:
+            if audited:
+                raise ScaffoldError('Full OpenSfM audit was invoked more than once')
+            audited.append(True)
+            phase[0] = 'full_opensfm_audit'
+        return original_run(command, **kwargs)
 
     with tempfile.TemporaryDirectory(prefix='odm-full-opensfm-copr-') as tmp:
         root = Path(tmp)
@@ -84,11 +107,15 @@ def main() -> None:
         for path in names:
             with (dataset/path).open('wb') as output:
                 subprocess.run(['git', '-C', str(repo), 'show', REVISION + ':' + path], stdout=output, check=True)
-        with patch.object(bundle, 'build_recipe', build_recipe), patch.object(bundle, 'configure_odm_research_recipe', configure), patch.object(bundle, 'verify_opensfm_opencv413_index', verify_candidate_index):
-            bundle.build(root/'bundle', bundle.PORT, dataset, runtime_profile='reduced',
-                         reduced_jxl=True, openmvs_variant='tetraflow')
-        if len(substitutions) != 1 or len(configured) != 1:
-            raise ScaffoldError('Full candidate substitution was not performed exactly once')
+        try:
+            with patch.object(bundle, 'build_recipe', build_recipe), patch.object(bundle, 'configure_odm_research_recipe', configure), patch.object(bundle, 'verify_opensfm_opencv413_index', verify_candidate_index), patch.object(bundle, 'run', run_bundle_command):
+                bundle.build(root/'bundle', bundle.PORT, dataset, runtime_profile='reduced',
+                             reduced_jxl=True, openmvs_variant='tetraflow')
+        except (ScaffoldError, OSError, ValueError, subprocess.CalledProcessError) as error:
+            print('::error title=ODM integration phase::' + json.dumps({'phase': phase[0], 'error_type': type(error).__name__}, sort_keys=True), flush=True)
+            raise
+        if len(substitutions) != 1 or len(configured) != 1 or len(audited) != 1:
+            raise ScaffoldError('Full candidate substitution and audit were not performed exactly once')
         result = {'package_sha256': EXPECTED_SHA256, 'dataset_commit': REVISION, 'image_count': len(names),
                   'validation': ['build_component_packages', 'odm_package_retest', 'fresh_locked_relocated_replay',
                                  'odm_fast_orthophoto_copr', 'raster_sanity'],
