@@ -1,0 +1,24 @@
+name: ODM Boruszyn DSM validation trial
+on:
+  push:
+    paths:
+      - .github/workflows/odm-boruszyn-dsm-trial.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@ad1da6449d9e506fd127fd67ab2d054a769f6a94 # v0.11.2
+        with:
+          pixi-version: v0.82.0
+          locked: true
+          environments: default agent-tools
+      - name: Shared local and CI gate
+        run: pixi run check
+      - name: Build and test fresh private research candidate
+        run: pixi run --frozen python scripts/run_odm_boruszyn_fresh_trial.py
