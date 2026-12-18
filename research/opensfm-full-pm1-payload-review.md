@@ -646,3 +646,22 @@ quality and skipped the 3D model and report. Ground-control survey precision
 and vertical datum are unknown; no independent checkpoints or accuracy test
 were used. No input, package or output artifacts were uploaded. No release,
 rights, reproducibility or full ODM claim follows.
+
+### Corrected Boruszyn dense diagnostic
+
+[Run 50270827461](https://github.com/Archont561/ODM-conda/actions/runs/50270827461)
+passed after separating the Pixi project and ODM input project paths. A fresh
+full OpenSfM candidate was built and audited, then independently retested; its
+SHA256 is `f7ec10a5d32b3c474a735aa587216c5b67013e82b066b65d7d343de6ac73ade6`.
+The private component build, ODM package retest and 443-package relocated locked
+replay passed. ODM returned zero for all 46 pinned Boruszyn images; a DSM file
+was present and the four-band orthophoto passed bounded raster sanity. The six
+control locations were unchanged, including one inconsistent height. Details
+are in [metadata-only evidence](odm-boruszyn-corrected-trial-evidence.json).
+The previous run remains an overall failure as documented above.
+
+The DSM was checked for presence only, not content or accuracy. This single CPU
+research smoke used lowest point-cloud quality and skipped 3D model and report.
+No independent checkpoints, verified survey precision or vertical datum were
+available. It does not establish surveyed accuracy, full ODM, repeatability,
+rights or release readiness; no binary, dataset or output artifact was uploaded.
