@@ -63,3 +63,8 @@ def test_dsm_rejects_unmasked_nonfinite_and_empty():
         inspect(Raster([[2., float('nan')], [3., 4.]], [[1, 1], [1, 1]]), OSR)
     with pytest.raises(ValueError):
         inspect(Raster([[2., 3.], [3., 4.]], [[0, 0], [0, 0]]), OSR)
+
+
+def test_dsm_rejects_constant_surface():
+    with pytest.raises(ValueError, match='constant'):
+        inspect(Raster([[7., 7.], [7., 7.]], [[1, 1], [1, 1]]), OSR)

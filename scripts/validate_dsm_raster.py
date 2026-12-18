@@ -39,6 +39,8 @@ def inspect(dataset, osr):
             high = value if high is None else max(high, value)
     if not valid or nonfinite:
         raise ValueError('DSM has no valid pixels or has unmasked nonfinite pixels')
+    if low == high:
+        raise ValueError('DSM is constant; no elevation variation')
     return {'dimensions': [width, height], 'bands': 1, 'projected_crs': True,
             'valid_pixels': valid, 'masked_pixels': int(masked), 'unmasked_nonfinite': nonfinite,
             'elevation_range': high - low,

@@ -665,3 +665,23 @@ research smoke used lowest point-cloud quality and skipped 3D model and report.
 No independent checkpoints, verified survey precision or vertical datum were
 available. It does not establish surveyed accuracy, full ODM, repeatability,
 rights or release readiness; no binary, dataset or output artifact was uploaded.
+
+### Boruszyn DSM pixel inspection
+
+[Run 50277246152](https://github.com/Archont561/ODM-conda/actions/runs/50277246152)
+used a fresh full OpenSfM candidate, SHA256
+`29568af0bc237ecb15fb80782efb8ed6ce6e0843eedb93bad1783c61b3b22989`,
+not the candidate from the preceding run. The hosted job completed successfully
+with the original structural and finite-pixel validator, but the DSM is
+**constant**: 63 by 54 pixels, all 3,402 unmasked and finite, with zero
+elevation range. This is not an informative reconstructed elevation surface.
+The original validator checked finite data but did not reject constant rasters;
+it has been tightened afterward with a regression test. A constant raster can
+represent flat terrain in other contexts, but this diagnostic cannot establish
+a meaningful surface from it. The cause remains unknown: no point cloud or
+unreviewed logs were uploaded or inspected.
+
+See [metadata-only evidence](odm-boruszyn-dsm-validation-evidence.json). The
+unchanged source controls include one inconsistent height; ground survey
+accuracy and vertical datum remain unknown. No independent checkpoint,
+accuracy, full ODM, rights or release-readiness claim follows.
