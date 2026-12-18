@@ -685,3 +685,33 @@ See [metadata-only evidence](odm-boruszyn-dsm-validation-evidence.json). The
 unchanged source controls include one inconsistent height; ground survey
 accuracy and vertical datum remain unknown. No independent checkpoint,
 accuracy, full ODM, rights or release-readiness claim follows.
+
+### Boruszyn point-cloud and DEM investigation
+
+[Run 50314832106](https://github.com/Archont561/ODM-conda/actions/runs/50314832106)
+used a new full OpenSfM candidate, SHA256
+`10766716d9b556cc9586c4f4b0688c7b03fb64d69c974d351f01f53c73ddb8cb`.
+One OpenSfM component contained 46 registered shots and 19,912 sparse points.
+The OpenMVS dense PLY had only **142 points** and the filtered and georeferenced
+clouds each had **141**. The georeferenced cloud's x/y/z spans were approximately
+3.894, 3.495 and 2.695 coordinate units respectively; its CRS and units were
+not independently verified. The unregistered OpenMVS PLY had z-span
+about 4.169 in its own frame. These are bounds, not population distributions or
+accuracy. For context, the input GCP x/y spans are approximately 180.930 and
+296.420 m in EPSG:2180. These spans are not directly comparable without verifying
+the cloud CRS, and controls need not bound expected dense coverage.
+
+The DSM was 71×69, with GDAL-reported minimum and maximum both 0.684 and nodata
+-9999. The constant is not the declared nodata value. The stricter validator
+failed, so the job correctly **failed** rather than passing a constant DSM.
+Elevation variation therefore existed in the small dense and georeferenced
+clouds, but was absent in the generated raster's reported statistics. This
+narrows the investigation to sampling, rasterization, or the sparsity and
+coverage of the cloud, without proving the cause; the raster, point clouds and
+raw logs were not uploaded. The full [sanitized evidence]
+(odm-boruszyn-cloud-investigation-evidence.json) includes stage counts.
+
+This single private lowest-quality CPU run kept all six input controls, including
+the inconsistent height; survey precision and vertical datum are unverified.
+It is not an accuracy, repeatability, representative-hardware, full ODM, rights,
+or release-readiness validation.
