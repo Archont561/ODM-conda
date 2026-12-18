@@ -622,3 +622,27 @@ This is a single research smoke test, not surveyed ground-control accuracy:
 COPR's zero-valued Z lacks surveyed vertical provenance. It does not establish
 full ODM functionality, repeatability, representative target data or hardware,
 source or rights completeness, or release readiness. No release gate changed.
+
+### Fresh candidate Boruszyn dense diagnostic
+
+[Run 50265548259](https://github.com/Archont561/ODM-conda/actions/runs/50265548259)
+built and audited a fresh full OpenSfM research candidate (SHA256
+`681621f50d51b57b420748ffe2c1b7c0745362ae6535b7c72526dd5c0e3d5e07`),
+not the expired previously retained artifact. The baseline and dense OpenMVS
+packages were built and a locked prefix replayed in a fresh relocated location.
+On pinned Boruszyn, ODM returned zero, produced a DSM file and a four-band
+orthophoto that passed the bounded raster sanity check. The source GCP list
+was unchanged, including a 0.5 m height inconsistency at one of six horizontal
+locations. The DSM was checked for presence, not separately raster-validated.
+
+**The overall job failed**, after the diagnostic reported success, with a
+`FileNotFoundError` in the Boruszyn phase. Source inspection indicates the
+adapter reused `project` for the ODM dataset and then tried to read its
+`pixi.lock`; the hosted traceback was not independently inspected. This is a
+likely reporting-harness error, not evidence that the pipeline failed, but the
+job must not be reported as an end-to-end pass. See [metadata-only evidence]
+(odm-boruszyn-fresh-trial-evidence.json). The trial used CPU lowest point-cloud
+quality and skipped the 3D model and report. Ground-control survey precision
+and vertical datum are unknown; no independent checkpoints or accuracy test
+were used. No input, package or output artifacts were uploaded. No release,
+rights, reproducibility or full ODM claim follows.
