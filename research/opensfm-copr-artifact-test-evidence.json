@@ -1,0 +1,30 @@
+{
+  "dataset": {
+    "commit": "97cd18478ca1885f5713a11bf98d4bf96308b399",
+    "credits": "Michele M. Tobias and Alex Mandel",
+    "declared_license": "CC BY-SA 4.0",
+    "repository": "https://github.com/OpenDroneMap/odm_data_copr"
+  },
+  "result": {
+    "attempted_pairs": 820,
+    "component_shot_counts": [
+      39
+    ],
+    "dataset_commit": "97cd18478ca1885f5713a11bf98d4bf96308b399",
+    "image_count": 41,
+    "largest_shot_count": 39,
+    "match_graph_component_sizes": [
+      41
+    ],
+    "nonempty_pairs": 267,
+    "package_sha256": "decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a",
+    "point_count": 37852,
+    "possible_pairs": 820,
+    "reconstructions": 1,
+    "registered_unique_images": 39,
+    "scope": "Sparse OpenSfM research test, no GCP or accuracy validation, no full ODM integration, no rights or release approval",
+    "unregistered_count": 2
+  },
+  "run_url": "https://github.com/Archont561/ODM-conda/actions/runs/49830936038",
+  "scope": "Metadata only; no ground control, spatial accuracy, user-specific representativeness, full ODM integration, release or package rights determination."
+}

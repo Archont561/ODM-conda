@@ -1,0 +1,30 @@
+{
+  "candidate_sha256": "681621f50d51b57b420748ffe2c1b7c0745362ae6535b7c72526dd5c0e3d5e07",
+  "dataset": {
+    "commit": "f8e9eaba1a195ebcaab902f100df1edc8534b421",
+    "image_count": 46,
+    "photo_credit": "Andrew Zaborowski",
+    "readme_photo_license": "CC BY 3.0 with attribution to OpenStreetMap-PL",
+    "repository": "https://github.com/merkato/odm_boruszyn_kap"
+  },
+  "failure": {
+    "error_type": "FileNotFoundError",
+    "likely_cause": "The adapter reused project for the ODM input project, then read project/pixi.lock as if it were the Pixi project; the missing path follows from source inspection. No hosted traceback was independently inspected.",
+    "phase": "boruszyn_dense_pipeline"
+  },
+  "job_conclusion": "failure",
+  "observed": {
+    "baseline_packages_built": true,
+    "dense_openmvs_built": true,
+    "dsm_present": true,
+    "gcp_horizontal_locations": 6,
+    "gcp_unchanged": true,
+    "inconsistent_height_locations": 1,
+    "locked_relocated_prefix_replayed": true,
+    "odm_returncode": 0,
+    "orthophoto_bands": 4,
+    "orthophoto_sanity_passed": true
+  },
+  "run_url": "https://github.com/Archont561/ODM-conda/actions/runs/50265548259",
+  "scope": "Private single CPU research diagnostic; lowest point-cloud quality, skip 3D model and report; no independent checkpoints, validated accuracy, DSM raster sanity, repeatability, full ODM, legal clearance or release readiness. Candidate differs from expired artifact. No binary, data or output upload."
+}

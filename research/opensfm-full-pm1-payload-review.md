@@ -56,10 +56,684 @@ These comparisons establish bounded byte correspondence, not authorship, a
 complete history, the actual applicable grant or redistribution permission.
 Qualified review must determine the exact notice and source obligations.
 
+### Earlier README-pinned header comparison
+
+The fork's `README.opensfm` names OpenMVS revision
+[`a3b360016660a1397f6eb6c070c2c19bbb4c7590`](https://github.com/cdcseacave/openMVS/tree/a3b360016660a1397f6eb6c070c2c19bbb4c7590)
+and states BSD. At that revision, `libs/MVS/Interface.h` is 13,749 bytes,
+SHA256 `dfc08353c52f141430176453d9fd579965f85dd8973f90232a7a9beb6be61e79`;
+it is byte-for-byte identical to the header in the OpenSfM tree at
+[`77d21a4396a5e8c046ed495eb8744b27ec59acc6`](https://github.com/mapillary/OpenSfM/commit/77d21a4396a5e8c046ed495eb8744b27ec59acc6).
+The current pinned OpenSfM header is 21,818 bytes and is **not** the same file
+as that older header. OpenSfM's path history includes later updates, including
+`bb804ad32acb`. The root OpenMVS `LICENSE` at both the README-pinned 2017
+revision and the 2021 revision above contains AGPLv3 text; both root license
+files have SHA256 `0f072d4a0ef59e7f6864bb45629c37417ccef63025b58f4073109d1c830bc55f`.
+These bounded comparisons establish that the README's version identifies an
+older matching header, not the version now shipped as source input. They do not
+resolve any file-specific or separate grant, identify all copyright holders, or
+prove how much header code enters a compiled binary. Reviewers should determine
+whether a separate BSD grant covers the old and later versions, the source and
+notice treatment for the actual compiled header, and the evidence supporting
+that determination. No upstream contact or authorization is implied.
+
+## Focused review of asset grants and notices
+
+This is an engineering evidence assessment, not legal advice or a finding that
+any particular permission is legally required. It concerns the exact fork
+`c5328439465e6ace011f39077d1077d7b1cdd65d` and the discarded pm1 candidate.
+
+### Vocabulary: affirmative upstream evidence and limits
+
+The 10,000-word vocabulary's Git blob ID `0e600eef552c30fdb3ed0504d47c3188c370201a`
+appears under its original name at [introduction commit c686ad2](https://github.com/mapillary/OpenSfM/commit/c686ad2e8c62664c63115968d86c605c83f8b04a)
+and under its current name at [d8cabec](https://github.com/mapillary/OpenSfM/commit/d8cabec9e8a510d0c1c3a5be97dd8f6657ef09f9).
+The 64-word vocabulary's Git blob ID `a48ec10b76d81efd2ceffa2da63bb723a47022f2`
+appears at d8cabec. GitHub reports the same respective blob IDs and sizes at
+the pinned ODM fork. The earlier commits' root [LICENSE](https://github.com/mapillary/OpenSfM/blob/d8cabec9e8a510d0c1c3a5be97dd8f6657ef09f9/LICENSE)
+contains a Mapillary copyright and two-condition BSD-style redistribution
+terms (SHA256 `541dafb605fb0f23df51c92cd6c8970a4d10d5e7bb7be9e6f91df798d997ec9e`).
+The pinned fork's [setup.py](https://github.com/OpenDroneMap/OpenSfM/blob/c5328439465e6ace011f39077d1077d7b1cdd65d/setup.py)
+lists both NPZ files as package data and declares BSD. This is **affirmative
+project-level evidence**, stronger than merely finding filenames in a tree,
+that must be weighed in evaluating the model assets' terms. Git blob identity
+is a source-control identity comparison; the package manifest separately
+records SHA256 for the shipped assets.
+
+There are limits: the pinned ODM fork states its own changes are AGPLv3, its
+root LICENSE is AGPL text, and the old upstream grant does not by itself prove
+who held every right in training inputs or resolve every applicable obligation.
+The reviewed PR descriptions and bounded search did not identify the training
+corpus. Unknown training inputs are a provenance uncertainty, **not proof**
+that a model is infringing, that permission from every input owner is necessarily
+required, or that a license grant cannot apply. Assess the scope and authority
+of the upstream grant, relevant jurisdictions and any obligations with qualified
+review; use a replacement only if that assessment or owner policy requires one.
+The pm1 manifest has no separately named Mapillary BSD notice; it does not
+record the contents of every other notice, so it cannot establish whether that
+exact text appeared elsewhere. Verify this against the actual final package and
+supply notices determined to be applicable.
+
+### Sensor data and header: decision assessment
+
+The sensor README's simplified-BSD statement is direct positive evidence for
+the database it describes, not a guarantee about every later component. The
+fork [added SQLite in 2022](https://github.com/OpenDroneMap/OpenSfM/commit/cca015d1b11c276d1ff61526b0d460f6544c7c7b);
+the documented AliceVision overlap is substantial, but does not prove copying,
+protection of individual facts or that site labels are rights holders. A later
+[historical identity comparison](odm-sensor-source-overlap.md#historical-dronedb-identity-follow-up)
+found the exact SQLite bytes in DroneDB's data repository before the ODM import;
+that repository included MPL 2.0 text and a contemporaneous generator referenced
+OpenSfM and AliceVision inputs. An offline replay matched all rows, insertion
+order and the logical dump using the pinned comparison inputs, but does not
+prove historical execution or branch versions. This strengthens the provenance
+trail, not a conclusive grant. Review
+the database as a whole, actual lineage, attribution and applicable law before
+a release decision; do not assume that an overlap is a license violation.
+
+For `Interface.h`, the old README's BSD assertion is positive evidence, and
+the upstream root AGPL text is competing context; neither determines the
+file-specific grant. The current header differs from the 2017 version referenced
+by that README. Assess the authority and scope of the assertion, the later
+changes and the header's contribution to the final binaries, then determine
+notices and source obligations. No automated check here resolves this question.
+
+## Reconciliation of independent review
+
+An independent review supplied by the owner examined PR #125 head `a198cb3`
+and reached a not-ready-to-distribute verdict. This is our assessment of its
+claims, **not** a statement that the independent reviewer has accepted these
+corrections. Its reported reproductions are reviewer claims; the reviewer's
+scripts were not provided, so differing methods cannot yet be rerun side by side.
+
+- **AGPL notice:** the review correctly identifies no separately named OpenMVS
+  notice in this payload, but also says no AGPL text was shipped. That latter
+  statement conflicts with the manifest's `upstream-LICENSE.txt` SHA256
+  `20b067f86de375aae6db0f283ab2e65de24d537733b89bd58432c101259d84cf`,
+  copied from the fork's AGPLv3 root LICENSE. Its presence does not settle the
+  header's grant or all required copyright/attribution notices.
+- **Sensor comparison:** the reviewer subsequently withdrew their earlier
+  3,800/3,801 and 7,509-key figures and reported exactly reproducing all our
+  figures from hash-matched inputs, after correcting their make-prefix and
+  whitespace normalization. This is a reviewer-reported reproduction; their
+  reimplementation was not supplied. Our scanner rejects lowercase key
+  collisions, records 7,523 normalized SQLite keys, and uses the starts-with
+  construction and exact key/value comparison documented in the
+  [overlap review](odm-sensor-source-overlap.md#reproduce-locally), not a general
+  containment join. The reported count discrepancy is resolved; different
+  normalization and duplicate policies can still change results. Matching
+  does not prove copying, an applicable grant or infringement.
+- **Source handoff:** `SOURCE.txt` expressly says local research only, and the
+  disposable package was not a corresponding-source distribution. A complete
+  source-compliance plan for the final actual distribution remains needed. Do
+  not assume every GPL/AGPL distribution requires a *written offer*: available
+  compliance mechanisms depend on the applicable license, facts and delivery
+  method. Map each included work, patch, build/install material, dependency and
+  its applicable obligations with qualified review. The Ceres-config patch
+  modifies OpenSfM CMake files; it is not itself a patch to Ceres source.
+- **Notices:** the manifest records the eight named notices and a sensor readme
+  copied twice, including as `sensor-data-notice.txt`. Duplication does not by
+  itself make that text invalid. Preserve original notices; determine if a
+  separate clarification is appropriate rather than silently altering an
+  upstream notice. No notice named for Mapillary's historical BSD text appears
+  in the inventory; determine whether it is present elsewhere and include it
+  in a future candidate if applicable. The manifest alone inventories names and
+  hashes, not all notice text. A historic `licenses.csv` is not a current
+  dependency SBOM; assess each actual resolved package and how it is distributed
+  rather than assuming each dependency's notice must be embedded in OpenSfM.
+- **Grant conclusions:** the old OpenMVS README and historical Mapillary BSD
+  license are meaningful affirmative evidence. Neither proves the grant for
+  every later header change or every right in the assets. Header inclusion is
+  evidence relevant to analysis, not by itself proof of what survives in the
+  final ELF or of a legal conclusion. An unidentified model training corpus is
+  not itself proof of infringement. The review's definitive grant and source
+  claims should therefore be read as issues for qualified evaluation.
+
+The report and the existing evidence agree that a final production candidate,
+verified source/notice closure, qualified rights decisions and owner approvals
+remain open. The reviewer identifies useful engineering work; none of this
+reconciliation changes a gate or converts the discarded research build into a
+release artifact.
+
+## Prepared notice and corresponding-source plan
+
+This is preparation for independent rights review and a later production
+candidate. **It is not a complete notice set, source offer, permission to
+redistribute, or a change to the research recipe or release gates.** The two
+verbatim historical texts below have been prepared in the repository with
+regression-tested SHA256s. They were **not** present as separately named
+notices in the discarded pm1 payload, and are not wired into the checked-in
+research or a production recipe. The separate disposable trial below added them.
+
+| Prepared text | Source and SHA256 | Use and limitation |
+| --- | --- | --- |
+| [Mapillary OpenSfM BSD text](notices/mapillary-opensfm-2019-BSD-2-Clause.txt) | [Mapillary `d8cabec` LICENSE](https://github.com/mapillary/OpenSfM/blob/d8cabec9e8a510d0c1c3a5be97dd8f6657ef09f9/LICENSE), `541dafb605fb0f23df51c92cd6c8970a4d10d5e7bb7be9e6f91df798d997ec9e` | Historical evidence and a candidate notice for reviewed upstream contributions; applicability to every asset requires review. |
+| [OpenSfM third-party OpenMVS README](notices/opensfm-openmvs-README.opensfm.txt) | [Pinned ODM fork README](https://github.com/OpenDroneMap/OpenSfM/blob/c5328439465e6ace011f39077d1077d7b1cdd65d/opensfm/src/third_party/openmvs/README.opensfm), `92939dfef2397588f3f7969b991b8b70a1d7eaaf43dac55d21a696d507bb0c39` | Preserve the original BSD assertion for the old header as evidence; this is **not a license text or resolution** for the newer header. |
+
+### Private candidate with prepared notices
+
+[Hosted research run 49130166081](https://github.com/Archont561/ODM-conda/actions/runs/49130166081)
+built a distinct full-asset OpenCV 4.13 trial from repository revision
+`d668b3b5b91b051c7657306ee23f60bcb1a4f944`, staging the existing research
+recipe and builder without modifying the production recipe or release gates.
+The candidate `opensfm-odm 0.5.2 research_notices_opencv413_873e7db_5`
+has SHA256 `4bd4ee0e8a83bcd369638adaceee45e27cad74cde2c38a60708c2843fe3dccd4`.
+Its package tests, separate fresh retest, existing bounded payload/RPATH audit
+and exact checks for both added notice hashes passed. The 136 payload files
+include the two notices under `share/licenses/opensfm-odm/`; the prior pm1
+candidate had 134. Run metadata and declared runtime dependency specifications
+are in [sanitized evidence](opensfm-notices-trial-evidence.json). Runtime
+specifications are **not** a solved dependency inventory, and this count is not
+a full content diff between candidates. The trial index contains 53 runtime
+specifications but only 48 distinct names, including the `__glibc` virtual
+package; these constraints are not 53 independently resolved packages.
+
+The package and sources were discarded on the runner; the run retained zero
+artifacts. This is **not a retained production candidate**, comprehensive
+notice/source audit, legal clearance, full BoW/VLAD or ODM integration test,
+or evidence of reproducibility. The two notices are conservative evidence,
+not a finding of applicable grants. The research builder also copies the
+fork's AGPL root LICENSE as `upstream-LICENSE.txt`; the trial's bounded audit
+checks that the file exists but does not independently hash-check it as the
+OpenMVS license. The older OpenMVS README's unqualified BSD label could be
+misleading if presented without context. A future package must not present it as
+an established grant for the newer header; qualified review must determine the
+correct notices and an accurate accompanying explanation. Preparing a production
+recipe, durable source handoff and a new exact release package remains open. After that trial,
+the research audit was strengthened to verify the fork root license SHA256 for
+both full and scoped OpenSfM; this new check was unit-tested, but it was not run
+on the discarded candidate and does not establish OpenMVS-specific attribution.
+
+The existing pm1 manifest lists the fork AGPL text, packaging MIT, sensor
+readme, vmem GPL, psutil BSD, AKAZE, VLFeat and pybind11 notices. Review their
+scope and required copyright/attribution, add any missing applicable texts to
+the final package, and test exact installed and Conda metadata contents. The
+manifest establishes file hashes, not full license coverage. Preserve upstream
+notices verbatim; add clarifications separately where necessary. Do not rely on
+`licenses.csv` as the final dependency inventory.
+
+### Source material to identify and retain privately
+
+1. The exact primary OpenSfM archive at `c5328439465e6ace011f39077d1077d7b1cdd65d`
+   (SHA256 `2bd9ec9ed20c5b426ff2808734e0a8849e2375038e378105f97128e48d704f8e`),
+   separately pinned pybind11 and vmem archives in the research recipe, all
+   recipe patches and their source-revision correspondence. The Ceres-config
+   patch changes OpenSfM CMake files, not Ceres itself.
+2. Exact recipe, builder, fixtures, variants, configuration and scripts used to
+   compile and install the candidate, plus modification notices where applicable.
+   Include the selected full sensor and vocabulary assets in the scope of the
+   rights and source review; do not assume they can be separately redistributed.
+3. A record of the final **actual** build, host and run solve, with versions,
+   builds, channels and verified source identities. Inventory dynamic libraries,
+   linked static code and relevant headers. Evaluate obligations for each input
+   and how it is distributed; not every dependency necessarily requires its
+   notice or source inside the OpenSfM archive. The earlier fresh solve is not a
+   lock or a complete source inventory for a future candidate.
+4. A reviewed, durable source-availability method appropriate to the applicable
+   grants, distribution channel and deployment. Verify the mechanism, access,
+   content and retention before any binary release, and preserve source-before-
+   binary ordering. A written offer is not universally the only mechanism;
+   ephemeral CI artifacts and this metadata manifest are not the source handoff.
+
+### Manual VM capture (private research only)
+
+The VM is not assumed to be connected to this session. The following prepares a
+**new** private research trial, not the discarded run above or a production
+release. Replace `/path/to/private-disk` with an existing private directory.
+Use a disk-backed directory with sufficient RAM/disk; do not upload
+sources, databases, binaries, build prefixes or unreviewed logs. Keep existing
+owner release gates closed. Commands assume a clean checkout of this branch and
+Pixi; the VM operator must select or create a fresh runtime prefix containing
+this exact local candidate before capture. Do not submit credentials or signed
+URLs in reports.
+
+```sh
+pixi install --locked
+WORK="$(mktemp -d /path/to/private-disk/opensfm-trial.XXXXXXXX)"
+export WORK
+PYTHONPATH=scripts pixi run python -c 'from pathlib import Path; import os; from prepare_opensfm_notices_trial import prepare_trial; prepare_trial(Path(os.environ["WORK"])/"stage")'
+pixi run rattler-build build --recipe "$WORK/stage/research/recipes/opensfm-odm/recipe.yaml" \
+  --target-platform linux-64 --variant-config recipes/variants.yaml \
+  --channel conda-forge --channel-priority strict --keep-build \
+  --output-dir "$WORK/output" --log-style plain
+```
+
+The preparation module is in `scripts`; use `PYTHONPATH=scripts` on the
+preparation command when it is not already on the Python path. Identify the
+single produced `.conda` file and run `pixi run rattler-build test
+--package-file "$PACKAGE" --channel conda-forge --channel-priority strict`
+and `pixi run python scripts/audit_open_research.py opensfm-odm "$PACKAGE"`.
+The latter includes the payload checks and RPATH audit. Independently install
+the exact package in a fresh runtime prefix and find the retained build and host
+prefixes under the output build tree. Then use:
+
+```sh
+pixi run python scripts/opensfm_private_candidate_inventory.py \
+  --package "$PACKAGE" --build "$BUILD_PREFIX" --host "$HOST_PREFIX" \
+  --runtime "$RUNTIME_PREFIX" > "$WORK/candidate-metadata.json"
+```
+
+This tool snapshots and verifies candidate identity, bounded payload, SQLite
+and two notice hashes; records only selected package identity, license metadata
+and Conda metadata SHA256 values for the three supplied prefixes; and rejects
+missing hashes. It requires distinct prefixes and runtime metadata matching the
+candidate's version, build, platform and archive hash. Some Conda installations
+may omit SHA256 metadata, including for a local package; such inputs are rejected
+rather than silently accepted, and need independent investigation. The tool
+has only synthetic unit tests, not a completed VM run.
+It deliberately omits URLs and file lists. **Review the JSON before sharing**:
+package names, versions, builds and license metadata still reveal environment
+information. The supplied prefixes are caller assertions, not proven to be the
+ones used to build/test the candidate; metadata hashes are not independent
+verification of archive or installed bytes. The tool does not check RPATH,
+source closure, license rights, relocation, full BoW/VLAD, ODM integration or
+reproducibility. Capture the actual source references, binary archive hashes,
+exact solver records and appropriately licensed integration evidence separately;
+revalidate final production inputs and corresponding-source delivery once rights
+and owner decisions are in place. A shared metadata record is not permission to
+publish the underlying files.
+
+No source archive, dataset or binary is being published by this plan. A qualified
+reviewer and the owner must settle which grants and obligations apply, whether
+these inputs can be distributed and which notices/source must accompany the
+exact candidate. No affirmative grant or approval is inferred from preparation.
+
 ## Next steps
 
 Review the header grant and source handoff, full sensor and vocabulary rights,
-vmem, dependency closure and notices. Build a new production identity only
-when source and owner decisions support it; retest the final exact artifacts in
-fresh/relocated prefixes and ODM integration, then obtain separate owner gate
-and publication approvals. The captured metadata does not change any gate.
+vmem, dependency closure and notices. The specific questions below remain open;
+no response or approval is recorded for any of them.
+
+| Input | Evidence to review | Decision needed before distribution |
+| --- | --- | --- |
+| OpenMVS `Interface.h` | Pinned header hashes and historical comparisons above; `README.opensfm`; relevant upstream grants | What grant covers each version actually compiled, which notice and corresponding source must be provided? |
+| Sensor SQLite, JSON and calibration | [Asset notice review](odm-opensfm-asset-notice-review.md) and [SQLite overlap](odm-sensor-source-overlap.md) | What grants cover the initial and later contributions, including SQLite-only rows and calibration; what attribution and source apply? |
+| Both vocabularies | [Vocabulary history](open-components-license-review.md#opensfm-asset-and-vmem-provenance-leads-2026-10-29), hashes in the manifest | What were the training inputs, and what evidence authorizes redistribution of each trained asset? |
+| OpenSfM, vmem and dependencies | [Git scan](odm-opensfm-git-license-scan.md), [vmem evidence](open-components-license-review.md#vmem-provenance-follow-up-2026-10-28), exact final solve | Which grants apply, which notices must ship, and what is the complete corresponding-source and modification handoff? |
+
+If acceptable evidence cannot be obtained, a replacement must be separately
+sourced, reviewed and functionally tested; a scoped package is a different
+product decision, not an automatic substitute for the requested full assets.
+Build a new production identity only when source and owner decisions support
+it; retest the final exact artifacts in fresh/relocated prefixes and ODM
+integration, then obtain separate owner gate and publication approvals. The
+captured metadata does not change any gate.
+
+### Retained candidate: Seneca sparse reconstruction
+
+Hosted run [49241352001](https://github.com/Archont561/ODM-conda/actions/runs/49241352001)
+downloaded the research artifact from run 49145444267, installed it in a fresh
+Pixi environment and checked the installed Conda record against the downloaded
+package SHA256 `decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a`.
+The pinned Seneca dataset commit was `9220acfdca75cc5e2dd6d27fe48550c5ae0877f2`;
+the test used twelve images (IMG_0446 through IMG_0457), with two processes and
+feature process size 1024. Metadata extraction, feature detection, matching,
+track creation and sparse reconstruction passed. Three reconstructions contained
+5,120 points in total; the largest had five shots. The test did not assert all
+12 images registered, accuracy, full ODM integration, reproducibility, source
+completeness or license clearance. No dataset or reconstruction was uploaded.
+The temporary one-off cross-run test workflow was removed after execution because
+its source artifact expires; the test helper remains available for adaptation.
+
+### Registration coverage follow-up
+
+Hosted [run 49241857592](https://github.com/Archont561/ODM-conda/actions/runs/49241857592)
+reinstalled the **same** retained candidate (SHA256
+`decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a`)
+and ran the same twelve Seneca images twice. At `feature_process_size: 1024`,
+11 distinct images registered across three disconnected reconstructions with
+5, 3 and 3 shots and 5,336 points total. At size 2048, 11 registered across
+components of the same sizes, with 4,747 points total. Both used two processes
+and `matching_gps_neighbors: 0`. One image remained unregistered in each run;
+the result does not establish whether it was the same image. Different point
+counts in repeated runs do not by themselves diagnose a cause. These settings
+and one small dataset do not establish accuracy, full ODM integration,
+reproducibility or release readiness. No dataset or outputs were uploaded. The
+one-off cross-run workflow was removed because its input artifact expires.
+
+### Match-graph investigation
+
+Run [49242533679](https://github.com/Archont561/ODM-conda/actions/runs/49242533679)
+reinstalled the same exact artifact and inspected the pinned Seneca images with
+`feature_process_size: 1024`, two processes and `matching_gps_neighbors: 0`.
+The [metadata-only evidence](opensfm-registration-diagnostics-evidence.json)
+records attempted pair counts, nonempty robust match records, detected features
+and reconstruction membership; no image pixels, coordinates or output model
+were uploaded.
+
+- **12 images (0446–0457):** 51 of 66 possible pairs were attempted, 20 had
+  nonempty saved matches. The nonempty match graph connected all 12 images,
+  yet reconstruction remained split into 5-, 3- and 3-shot components. The
+  unregistered image was `IMG_0455.jpg`; it had 4,940 detected features and
+  two nonempty pair records. Four nonempty pair records joined images placed
+  in different reconstruction components, including a record of 490 matches.
+- **24 images (0446–0469):** 193 of 276 possible pairs were attempted, 63 had
+  nonempty records and the match graph was connected. The largest reconstruction
+  grew to 20 shots, plus a separate 3-shot component; `IMG_0455.jpg` remained
+  unregistered despite 4,940 features and two nonempty pair records. Five
+  nonempty records crossed the reconstructed component boundary.
+
+These results show that fragmentation is **not explained solely by a disconnected
+nonempty-match graph or absent detected features**. Nonempty pair records are
+not proof that 3D geometry is suitable or that matches are correct; attempted
+pair selection, camera geometry, track consistency and incremental registration
+remain possible factors. `matching_gps_neighbors: 0` alone does not disable all
+GPS-based pair filtering: the upstream default `matching_gps_distance` is 150.
+The experiment did not establish why 0455 failed, why components split, spatial
+accuracy or a package defect. Image selection and larger sample effects are not
+isolated; no full ODM integration or release clearance is implied.
+
+A follow-up [run 49243030433](https://github.com/Archont561/ODM-conda/actions/runs/49243030433)
+explicitly set `matching_gps_distance: 0` as well as zero GPS neighbors. All
+66/66 and 276/276 possible pairs were then attempted, versus 51 and 193 above.
+The 12-image run again produced components with 5, 3 and 3 shots and left
+0455 unregistered; the 24-image run again produced the *same membership* in
+20- and 3-shot components and left 0455 unregistered. Nonempty pair counts
+were 19 and 62, respectively. Thus, in these runs, relaxing this pair filter
+alone did not resolve the fragmentation or register 0455. Matching and
+reconstruction are not proven deterministic; differences in nonempty-pair
+counts between runs cannot be attributed solely to this setting. Further
+investigation should inspect track consistency, camera/EXIF and reconstruction
+reports rather than treating pair counts as evidence of physical overlap.
+
+### Track and resection follow-up
+
+In [run 49244334988](https://github.com/Archont561/ODM-conda/actions/runs/49244334988),
+the same artifact and 24-image all-pairs configuration produced two partial
+reconstructions of 19 and 4 shots; `IMG_0455.jpg` again remained unregistered.
+The [metadata-only evidence](opensfm-resection-diagnostics-evidence.json)
+reports 72 track observations for that image, but only **1** track already had
+a 3D point in the final 19-shot model and **4** in the final 4-shot model.
+Post-hoc calls to the same resection function returned false for both. In this
+pinned OpenSfM implementation, fewer than five 2D–3D correspondences causes an
+early return; its configured acceptance threshold is ten inliers. Neither
+post-hoc call reached the RANSAC inlier calculation.
+
+All images were assigned the same camera ID; 0455 reported 4000×3000 pixels,
+orientation 1 and focal ratio approximately 0.694. This rules out a *different
+assigned camera ID* for that image in this run, not incorrect calibration,
+EXIF, geometry or track quality. The reconstruction report lists two successful
+bootstraps, neither using 0455, and marks 0455 unregistered. The grow report
+omits failed resection attempts, so these **final-model** probes are not a
+record of exactly what happened during incremental growth. Counts and component
+membership also vary across runs (earlier 20+3 versus 19+4 here). These results
+identify a concrete shortage of usable final-model correspondences, not why the
+tracks failed to triangulate or whether this is a package defect. No dataset or
+model was uploaded; accuracy, full ODM integration and legal gates remain open.
+
+### Trace of the unregistered image's tracks
+
+[Run 49244935509](https://github.com/Archont561/ODM-conda/actions/runs/49244935509)
+repeated the 24-image all-pairs test with the same artifact and traced every
+track observed by `IMG_0455.jpg`. This run had **65**, rather than the earlier
+run's 72, target tracks; match and reconstruction results can vary. The
+[metadata-only trace](opensfm-track-trace-evidence.json) found:
+
+- The 65 tracks had observations in 0455 and only three other images: 0453
+  (1 track), 0454 (26), and 0456 (44). These counts overlap because six tracks
+  have three observations; the other 59 have two.
+- None of the 65 tracks had an observation in the 19-shot final model. In the
+  separate 4-shot model, 59 tracks had one registered view and six had two;
+  all six two-view tracks were already represented by 3D points. Thus there
+  were **no additional tracks with two registered views** in either model to
+  probe for post-hoc triangulation. The probe did not triangulate any tracks.
+- In a separate post-hoc resection probe against the 4-shot model, six 2D–3D
+  correspondences produced five inliers, below the configured ten-inlier
+  threshold. The 19-shot model had no correspondences. This is a final-model
+  probe, not a recorded incremental failure or a validated threshold change.
+
+In this run, sparse multi-view support for 0455 within each existing component
+explains the observed final-model resection limitation more specifically than
+an absence of detected features. It does **not** establish why pair matches or
+tracks are sparse, why the two components split, whether the image physically
+lacks overlap, or a package defect. No pixels, image coordinates, model or
+source archive were uploaded. Full ODM integration, accuracy and rights remain
+unverified.
+
+### Image and feature-distribution inspection
+
+The four pinned Seneca images 0453–0456 were downloaded locally and checked
+against Git blob IDs `bcd84bd0ac6619ec233970ef8ee9a582febb6925`,
+`96fbda8a086529db197528f28c7b7a2275adc3d4`,
+`0ee5c1a0a44ceab5872620e14e05bd0703c58574`, and
+`adebe1613692dfe693d1f89eb300fe0f927dfb1f`, respectively. A visual inspection
+of downscaled images found that 0455 is dominated by a patterned field and
+vegetated boundary, with substantial viewpoint/orientation differences among
+these frames. This is qualitative: apparent texture and viewpoint do not prove
+actual overlap, bad matches or the reason reconstruction failed. No image,
+thumbnail or model was uploaded or committed.
+
+On the same artifact, [run 49246172003](https://github.com/Archont561/ODM-conda/actions/runs/49246172003)
+computed 3×3 image-grid aggregates for 0455 from the 24-image all-pairs test;
+[metadata-only evidence](opensfm-feature-inspection-evidence.json) records
+all grids. All 4,940 detected features populated every grid cell. However, 61
+of 63 track observations fell in the bottom image third, and 57 of 63 in its
+bottom-left cell. For the two nonempty saved pair-match records, 23/24 matches
+with 0454 and 39/44 with 0456 lay in that same bottom-left cell. Match records
+and tracks are different quantities and their counts must not be added as
+independent observations. These are positions in the original EXIF-orientation-1
+image, not measurements of geographic coverage or match correctness.
+
+The concentration supports a hypothesis that the available matching support
+for 0455 is spatially limited, despite features across the frame; it does not
+show *why*, establish physical overlap or prove a package defect. The model
+split 20+3 and 0455 again remained unregistered; configurations and results can
+vary between runs. A geometric match visualization or independent overlap
+assessment and a representative dataset are needed before changing thresholds
+or drawing conclusions about accuracy and release readiness.
+
+### Pair-geometry and local visualization follow-up
+
+[Run 49829213693](https://github.com/Archont561/ODM-conda/actions/runs/49829213693)
+retested the exact retained artifact with the same 24-image subset and computed
+2D RANSAC summaries on its own saved matches. Coordinates were normalized to a
+maximum image dimension of 1024 pixels; thresholds were 3 pixels for homography
+and 1.5 pixels for the fundamental matrix. For 0455→0454, 27 of 29 saved
+matches fit the estimated homography and their convex hull covered 2.256% of the
+0455 image; 27 fit the estimated fundamental matrix. For 0455→0456, 49 of 50
+fit the homography with a 6.594% target-image hull, and 49 fit the fundamental
+matrix. These are fitted-consensus and footprint metrics, **not** independently
+verified correct matches, 3D triangulability or spatial accuracy. Repetitive
+patterns and planar geometry can produce misleading consensus.
+
+Separately, a local diagnostic used OpenCV 4.10 SIFT (5,000 feature limit),
+1024×768 resized copies, a 0.75 ratio test and 3-pixel homography RANSAC. It
+found 6 inliers from 13 ratio-test matches for 0455→0454, and 50 from 55 for
+0455→0456. A visual inspection of those *independent SIFT* overlays showed the
+0455→0456 consensus concentrated in a narrow part of the patterned field; the
+0455→0454 overlay had very few lines and some looked questionable. These are
+not the artifact's HAHOG correspondences, and neither visualization nor a
+RANSAC mask proves match correctness or physical overlap. No image, overlay,
+model or coordinates were uploaded. Aggregate results and limitations are in
+[metadata evidence](opensfm-pair-geometry-evidence.json).
+
+The restricted support is consistent with the earlier track/resection findings,
+but its ultimate cause and the effect on representative datasets remain
+unresolved. Do not reduce match or resection thresholds based on this single
+bounded test. This is not full ODM integration or release clearance.
+
+### Independent COPR image-set test
+
+[Run 49830936038](https://github.com/Archont561/ODM-conda/actions/runs/49830936038)
+installed the exact retained candidate (SHA256
+`decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a`) in a
+fresh environment and processed all **41** images in the distinct pinned
+[OpenDroneMap COPR dataset](https://github.com/OpenDroneMap/odm_data_copr),
+commit `97cd18478ca1885f5713a11bf98d4bf96308b399`. The dataset credits Michele
+M. Tobias and Alex Mandel and its repository declares CC BY-SA 4.0. No source
+images or output models were uploaded. With two processes, feature process size
+1024, and both GPS matching limits set to zero, metadata extraction, feature
+detection, matching, track creation and sparse reconstruction passed. All 820
+possible pairs were attempted; 267 had nonempty saved matches, and their match
+graph included all 41 images. One reconstruction registered **39 of 41** images
+and contained 37,852 points; two images remained unregistered. Metadata is in
+[opensfm-copr-artifact-test-evidence.json](opensfm-copr-artifact-test-evidence.json).
+
+This is a second dataset and better coverage than the small Seneca subsets, not
+proof that it represents the owner's target dataset or that all images will
+register. No ground control was used; accuracy, reproducibility, full ODM
+integration, dependency/source closure and package rights remain unverified.
+
+### ODM fast-orthophoto integration with the exact full artifact
+
+[Run 49835922072](https://github.com/Archont561/ODM-conda/actions/runs/49835922072)
+substituted the exact downloaded full OpenSfM candidate (SHA256
+`decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a`)
+for the scoped component in a private **fast-orthophoto** ODM research build.
+The trial explicitly changed the temporary ODM recipe dependency and audited
+the full package and prepared notices. It used the TetraFlow research variant,
+reduced JPEG XL and reduced runtime profile; these are research choices, not
+production selection. The private bundle helper required the fresh Pixi lock
+to select exactly the local package set, including this candidate. It built the
+component packages, retested the ODM package, replayed the locked solve in a
+fresh relocated prefix, ran the ODM fast-orthophoto pipeline on all 41 pinned
+COPR images, and required a nonempty orthophoto and report plus bounded GDAL
+raster sanity checks. The job passed and uploaded **zero artifacts**; inputs,
+bundle and outputs were discarded. Results are in
+[metadata-only evidence](odm-full-opensfm-copr-integration-evidence.json).
+COPR is credited to Michele M. Tobias and Alex Mandel; its repository declares
+CC BY-SA 4.0.
+
+The first trial [49832811134](https://github.com/Archont561/ODM-conda/actions/runs/49832811134)
+failed because the trial adapter passed the full package to the **scoped**
+identity audit. A sanitized log diagnosis identified this harness error; the
+adapter was corrected to invoke the full audit, not to bypass it, and the
+second trial passed. Neither run tested the full dense ODM pipeline, surveyed
+ground-control accuracy, production packaging, dependency/source closure,
+legal rights or reproducibility; no release gate was changed. The COPR input
+is not demonstrated to represent the owner's target data.
+
+### Private CPU dense ODM integration with the exact full artifact
+
+[Run 49841394543](https://github.com/Archont561/ODM-conda/actions/runs/49841394543)
+passed a private CPU dense research build and ODM package retest using the exact
+retained full OpenSfM candidate (SHA256
+`decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a`).
+It verified installed package identities and replayed a locked 443-package solve
+in a fresh relocated prefix without source or binary overlays. One pinned COPR
+reconstruction used synthetic camera GPS, four controls, lowest point-cloud
+quality and CPU dense OpenMVS; 3D model and report were skipped. The DSM passed
+the harness checks, with four control locations covered by finite unmasked
+values; the orthophoto passed bounded raster sanity and had four bands.
+Metadata is in [dense evidence](odm-dense-full-opensfm-copr-evidence.json).
+No binary, dataset or output artifact was uploaded by this trial.
+
+This is a single research smoke test, not surveyed ground-control accuracy:
+COPR's zero-valued Z lacks surveyed vertical provenance. It does not establish
+full ODM functionality, repeatability, representative target data or hardware,
+source or rights completeness, or release readiness. No release gate changed.
+
+### Fresh candidate Boruszyn dense diagnostic
+
+[Run 50265548259](https://github.com/Archont561/ODM-conda/actions/runs/50265548259)
+built and audited a fresh full OpenSfM research candidate (SHA256
+`681621f50d51b57b420748ffe2c1b7c0745362ae6535b7c72526dd5c0e3d5e07`),
+not the expired previously retained artifact. The baseline and dense OpenMVS
+packages were built and a locked prefix replayed in a fresh relocated location.
+On pinned Boruszyn, ODM returned zero, produced a DSM file and a four-band
+orthophoto that passed the bounded raster sanity check. The source GCP list
+was unchanged, including a 0.5 m height inconsistency at one of six horizontal
+locations. The DSM was checked for presence, not separately raster-validated.
+
+**The overall job failed**, after the diagnostic reported success, with a
+`FileNotFoundError` in the Boruszyn phase. Source inspection indicates the
+adapter reused `project` for the ODM dataset and then tried to read its
+`pixi.lock`; the hosted traceback was not independently inspected. This is a
+likely reporting-harness error, not evidence that the pipeline failed, but the
+job must not be reported as an end-to-end pass. See [metadata-only evidence]
+(odm-boruszyn-fresh-trial-evidence.json). The trial used CPU lowest point-cloud
+quality and skipped the 3D model and report. Ground-control survey precision
+and vertical datum are unknown; no independent checkpoints or accuracy test
+were used. No input, package or output artifacts were uploaded. No release,
+rights, reproducibility or full ODM claim follows.
+
+### Corrected Boruszyn dense diagnostic
+
+[Run 50270827461](https://github.com/Archont561/ODM-conda/actions/runs/50270827461)
+passed after separating the Pixi project and ODM input project paths. A fresh
+full OpenSfM candidate was built and audited, then independently retested; its
+SHA256 is `f7ec10a5d32b3c474a735aa587216c5b67013e82b066b65d7d343de6ac73ade6`.
+The private component build, ODM package retest and 443-package relocated locked
+replay passed. ODM returned zero for all 46 pinned Boruszyn images; a DSM file
+was present and the four-band orthophoto passed bounded raster sanity. The six
+control locations were unchanged, including one inconsistent height. Details
+are in [metadata-only evidence](odm-boruszyn-corrected-trial-evidence.json).
+The previous run remains an overall failure as documented above.
+
+The DSM was checked for presence only, not content or accuracy. This single CPU
+research smoke used lowest point-cloud quality and skipped 3D model and report.
+No independent checkpoints, verified survey precision or vertical datum were
+available. It does not establish surveyed accuracy, full ODM, repeatability,
+rights or release readiness; no binary, dataset or output artifact was uploaded.
+
+### Boruszyn DSM pixel inspection
+
+[Run 50277246152](https://github.com/Archont561/ODM-conda/actions/runs/50277246152)
+used a fresh full OpenSfM candidate, SHA256
+`29568af0bc237ecb15fb80782efb8ed6ce6e0843eedb93bad1783c61b3b22989`,
+not the candidate from the preceding run. The hosted job completed successfully
+with the original structural and finite-pixel validator, but the DSM is
+**constant**: 63 by 54 pixels, all 3,402 unmasked and finite, with zero
+elevation range. This is not an informative reconstructed elevation surface.
+The original validator checked finite data but did not reject constant rasters;
+it has been tightened afterward with a regression test. A constant raster can
+represent flat terrain in other contexts, but this diagnostic cannot establish
+a meaningful surface from it. The cause remains unknown: no point cloud or
+unreviewed logs were uploaded or inspected.
+
+See [metadata-only evidence](odm-boruszyn-dsm-validation-evidence.json). The
+unchanged source controls include one inconsistent height; ground survey
+accuracy and vertical datum remain unknown. No independent checkpoint,
+accuracy, full ODM, rights or release-readiness claim follows.
+
+### Boruszyn point-cloud and DEM investigation
+
+[Run 50314832106](https://github.com/Archont561/ODM-conda/actions/runs/50314832106)
+used a new full OpenSfM candidate, SHA256
+`10766716d9b556cc9586c4f4b0688c7b03fb64d69c974d351f01f53c73ddb8cb`.
+One OpenSfM component contained 46 registered shots and 19,912 sparse points.
+The OpenMVS dense PLY had only **142 points** and the filtered and georeferenced
+clouds each had **141**. The georeferenced cloud's x/y/z spans were approximately
+3.894, 3.495 and 2.695 coordinate units respectively; its CRS and units were
+not independently verified. The unregistered OpenMVS PLY had z-span
+about 4.169 in its own frame. These are bounds, not population distributions or
+accuracy. For context, the input GCP x/y spans are approximately 180.930 and
+296.420 m in EPSG:2180. These spans are not directly comparable without verifying
+the cloud CRS, and controls need not bound expected dense coverage.
+
+The DSM was 71×69, with GDAL-reported minimum and maximum both 0.684 and nodata
+-9999. The constant is not the declared nodata value. The stricter validator
+failed, so the job correctly **failed** rather than passing a constant DSM.
+Elevation variation therefore existed in the small dense and georeferenced
+clouds, but was absent in the generated raster's reported statistics. This
+narrows the investigation to sampling, rasterization, or the sparsity and
+coverage of the cloud, without proving the cause; the raster, point clouds and
+raw logs were not uploaded. The full [sanitized evidence]
+(odm-boruszyn-cloud-investigation-evidence.json) includes stage counts.
+
+This single private lowest-quality CPU run kept all six input controls, including
+the inconsistent height; survey precision and vertical datum are unverified.
+It is not an accuracy, repeatability, representative-hardware, full ODM, rights,
+or release-readiness validation.
+
+### Boruszyn densification and DEM trace attempt
+
+[Run 50324658420](https://github.com/Archont561/ODM-conda/actions/runs/50324658420)
+built a fresh full OpenSfM research candidate (SHA256
+`a43e5069841de780c140f1bbd69f57bc1b2a64293bc8604cb5f6f129611481d5`),
+built dense components and replayed the locked relocated prefix. Its baseline
+ODM execution failed before DEM generation: the last recognized stage was
+`odm_filterpoints`, and the sanitized classifier found a no-points signature
+somewhere in the full log. The flag does not independently prove the exact
+exception or which operation produced the message. No raw log was uploaded.
+The planned no-gapfill and low-quality comparisons **did not run**. This differs
+from the earlier run that reached DEM with 141 filtered points; different
+builds and runs prevent attributing the difference to a specific cause.
+See [metadata evidence](odm-boruszyn-trace-evidence.json).
+
+Inspection of the pinned ODM 3.6.2 source shows that lowest point-cloud quality
+uses a 320-pixel depthmap minimum, and that DSM creation uses renderdem followed
+by optional gap filling and median smoothing. These are code-path observations,
+not measurements from the failed run or proof of the cause. The input still has
+one inconsistent control height and unverified survey provenance; this is not
+accuracy, full ODM, rights, reproducibility or release validation.

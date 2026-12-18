@@ -1,0 +1,48 @@
+{
+  "dataset": {
+    "commit": "97cd18478ca1885f5713a11bf98d4bf96308b399",
+    "credits": "Michele M. Tobias and Alex Mandel",
+    "declared_license": "CC BY-SA 4.0",
+    "repository": "https://github.com/OpenDroneMap/odm_data_copr"
+  },
+  "dsm_dimensions": [
+    163,
+    190
+  ],
+  "output": {
+    "coverage": [
+      {
+        "masked": 0,
+        "nonfinite": 0,
+        "outside_extent": 0,
+        "valid": 4
+      }
+    ],
+    "dsm_valid": true,
+    "orthophoto_bands": 4,
+    "orthophoto_sanity_passed": true
+  },
+  "replay": {
+    "count": 443,
+    "lock_sha256": "894e2c84d7ea9f88de67c6808ad083f60bbdfcd1fff03e3410e2195be21a33c4",
+    "no_binary_overlay": true,
+    "no_source_overlay": true,
+    "odm_package": "odm-dense-research-3.6.2-research_cpu_split_b0f4dca_6.conda",
+    "odm_sha256": "331f70f9fbd140649c4f6cb9b2c1b2f4119ebf8bbc4f2ebb3f6cf47a058b1c82",
+    "openmvs": {
+      "build": "research_cpucompat_873e7db_3",
+      "name": "openmvs-dense-research",
+      "sha256": "c80a092cfed2f8382d0ad73f7e5d42dec75e32f79a575c2ed17172fcfbc7c691",
+      "version": "0.0.0.dev20260827"
+    },
+    "opensfm": {
+      "build": "research_notices_opencv413_873e7db_5",
+      "name": "opensfm-odm",
+      "sha256": "decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a",
+      "version": "0.5.2"
+    }
+  },
+  "result": "success",
+  "run_url": "https://github.com/Archont561/ODM-conda/actions/runs/49841394543",
+  "scope": "One private CPU dense research smoke test with synthetic camera GPS and four controls; lowest point-cloud quality, skip 3D model and report. The COPR zero-valued Z lacks surveyed vertical provenance. Not surveyed accuracy, full ODM, reproducibility, representative target hardware/data, rights or release readiness. No binary, dataset or output artifacts uploaded."
+}

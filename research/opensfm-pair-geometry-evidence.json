@@ -1,0 +1,368 @@
+{
+  "local_visual_experiment": {
+    "homography_ransac_threshold_px": 3.0,
+    "lowe_ratio_threshold": 0.75,
+    "opencv_version": "4.10.0",
+    "pairs": {
+      "0455-0454": {
+        "homography_inlier_hull_fraction_target": 0.0311,
+        "homography_inliers": 6,
+        "ratio_test_matches": 13
+      },
+      "0455-0456": {
+        "homography_inlier_hull_fraction_target": 0.04495,
+        "homography_inliers": 50,
+        "ratio_test_matches": 55
+      }
+    },
+    "resized_image_dimensions": [
+      1024,
+      768
+    ],
+    "scope": "Independent local OpenCV SIFT, not OpenSfM HAHOG or exact packaged matches; images and visualizations not uploaded; not ground truth",
+    "sift_feature_limit": 5000
+  },
+  "results": {
+    "OpenSfM feature distribution": {
+      "all_features": {
+        "grid_top_to_bottom": [
+          [
+            807,
+            184,
+            442
+          ],
+          [
+            605,
+            596,
+            577
+          ],
+          [
+            664,
+            502,
+            563
+          ]
+        ],
+        "outside_image": 0,
+        "total": 4940
+      },
+      "dataset_commit": "9220acfdca75cc5e2dd6d27fe48550c5ae0877f2",
+      "image": "IMG_0455.jpg",
+      "nonempty_pair_matches": {
+        "IMG_0454.jpg": {
+          "grid_top_to_bottom": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              27,
+              0,
+              0
+            ]
+          ],
+          "outside_image": 0,
+          "total": 29
+        },
+        "IMG_0456.jpg": {
+          "grid_top_to_bottom": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              43,
+              7,
+              0
+            ]
+          ],
+          "outside_image": 0,
+          "total": 50
+        }
+      },
+      "package_sha256": "decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a",
+      "scope": "3x3 image-grid counts of detected features, track observations and saved nonempty pair matches; not proof of match correctness, overlap or cause",
+      "tracked_features": {
+        "grid_top_to_bottom": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            64,
+            7,
+            0
+          ]
+        ],
+        "outside_image": 0,
+        "total": 73
+      }
+    },
+    "OpenSfM pair geometry": {
+      "dataset_commit": "9220acfdca75cc5e2dd6d27fe48550c5ae0877f2",
+      "image": "IMG_0455.jpg",
+      "opencv_version": "4.13.0",
+      "package_sha256": "decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a",
+      "pairs": {
+        "IMG_0454.jpg": {
+          "fundamental_fit_returned": true,
+          "fundamental_inliers": 27,
+          "homography_fit_returned": true,
+          "homography_inlier_hull_fraction_target": 0.02256,
+          "homography_inliers": 27,
+          "saved_matches": 29
+        },
+        "IMG_0456.jpg": {
+          "fundamental_fit_returned": true,
+          "fundamental_inliers": 49,
+          "homography_fit_returned": true,
+          "homography_inlier_hull_fraction_target": 0.06594,
+          "homography_inliers": 49,
+          "saved_matches": 50
+        }
+      },
+      "scope": "2D RANSAC diagnostics on saved matches, not proof of physical correspondence, 3D validity, accuracy or independent ground truth.",
+      "thresholds": {
+        "fundamental_ransac_px": 1.5,
+        "homography_ransac_px": 3,
+        "normalization_max_dimension_px": 1024
+      }
+    },
+    "OpenSfM registration diagnostics": {
+      "attempted_pairs": 276,
+      "component_shot_counts": [
+        20,
+        3
+      ],
+      "cross_reconstruction_nonempty_pairs": [
+        [
+          "IMG_0451.jpg",
+          "IMG_0452.jpg",
+          402
+        ],
+        [
+          "IMG_0451.jpg",
+          "IMG_0453.jpg",
+          128
+        ],
+        [
+          "IMG_0452.jpg",
+          "IMG_0456.jpg",
+          80
+        ],
+        [
+          "IMG_0453.jpg",
+          "IMG_0456.jpg",
+          134
+        ],
+        [
+          "IMG_0454.jpg",
+          "IMG_0456.jpg",
+          232
+        ]
+      ],
+      "dataset_commit": "9220acfdca75cc5e2dd6d27fe48550c5ae0877f2",
+      "features_max": 5938,
+      "features_min": 4753,
+      "image_count": 24,
+      "images": 24,
+      "largest_shot_count": 20,
+      "match_graph_components": [
+        [
+          "IMG_0446.jpg",
+          "IMG_0447.jpg",
+          "IMG_0448.jpg",
+          "IMG_0449.jpg",
+          "IMG_0450.jpg",
+          "IMG_0451.jpg",
+          "IMG_0452.jpg",
+          "IMG_0453.jpg",
+          "IMG_0454.jpg",
+          "IMG_0455.jpg",
+          "IMG_0456.jpg",
+          "IMG_0457.jpg",
+          "IMG_0458.jpg",
+          "IMG_0459.jpg",
+          "IMG_0460.jpg",
+          "IMG_0461.jpg",
+          "IMG_0462.jpg",
+          "IMG_0463.jpg",
+          "IMG_0464.jpg",
+          "IMG_0465.jpg",
+          "IMG_0466.jpg",
+          "IMG_0467.jpg",
+          "IMG_0468.jpg",
+          "IMG_0469.jpg"
+        ]
+      ],
+      "matching_gps_distance": 0,
+      "nonempty_pairs": 62,
+      "package_sha256": "decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a",
+      "point_count": 13385,
+      "possible_pairs": 276,
+      "reconstruction_components": [
+        [
+          "IMG_0446.jpg",
+          "IMG_0447.jpg",
+          "IMG_0448.jpg",
+          "IMG_0449.jpg",
+          "IMG_0450.jpg",
+          "IMG_0451.jpg",
+          "IMG_0456.jpg",
+          "IMG_0457.jpg",
+          "IMG_0458.jpg",
+          "IMG_0459.jpg",
+          "IMG_0460.jpg",
+          "IMG_0461.jpg",
+          "IMG_0462.jpg",
+          "IMG_0463.jpg",
+          "IMG_0464.jpg",
+          "IMG_0465.jpg",
+          "IMG_0466.jpg",
+          "IMG_0467.jpg",
+          "IMG_0468.jpg",
+          "IMG_0469.jpg"
+        ],
+        [
+          "IMG_0452.jpg",
+          "IMG_0453.jpg",
+          "IMG_0454.jpg"
+        ]
+      ],
+      "reconstructions": 2,
+      "registered_unique_images": 23,
+      "scope": "OpenSfM sparse reconstruction; pair records do not measure physical overlap or accuracy",
+      "unregistered": [
+        "IMG_0455.jpg"
+      ],
+      "unregistered_feature_counts": {
+        "IMG_0455.jpg": 4940
+      },
+      "unregistered_nonempty_pair_counts": {
+        "IMG_0455.jpg": 2
+      }
+    },
+    "OpenSfM resection diagnostics": {
+      "camera_ids": [
+        "v2 canon powershot elph 300 hs 4000 3000 brown 0.6938"
+      ],
+      "components": [
+        {
+          "common_3d_tracks": 1,
+          "points": 11685,
+          "posthoc_resection": {
+            "num_common_points": 1
+          },
+          "posthoc_resection_accepted": false,
+          "shots": 20
+        },
+        {
+          "common_3d_tracks": 2,
+          "points": 1700,
+          "posthoc_resection": {
+            "num_common_points": 2
+          },
+          "posthoc_resection_accepted": false,
+          "shots": 3
+        }
+      ],
+      "dataset_commit": "9220acfdca75cc5e2dd6d27fe48550c5ae0877f2",
+      "exif": {
+        "camera": "v2 canon powershot elph 300 hs 4000 3000 brown 0.6938",
+        "focal_ratio": 0.6938169614044146,
+        "height": 3000,
+        "orientation": 1,
+        "width": 4000
+      },
+      "image": "IMG_0455.jpg",
+      "package_sha256": "decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a",
+      "reconstruction_report": {
+        "bootstrap_attempts": 2,
+        "bootstrap_attempts_with_image": [],
+        "bootstrap_decisions": {
+          "Success": 2
+        },
+        "candidate_pairs": 50,
+        "not_reconstructed_images": [
+          "IMG_0455.jpg"
+        ],
+        "note": "Failed resection attempts are not recorded by the incremental grow report."
+      },
+      "resection_min_inliers": 10,
+      "resection_threshold": 0.004,
+      "scope": "Post-hoc on final models, not replay of failed incremental resection attempts; no positional accuracy claim.",
+      "track_observations": 73
+    },
+    "OpenSfM track trace": {
+      "coobserving_images": {
+        "IMG_0453.jpg": 2,
+        "IMG_0454.jpg": 30,
+        "IMG_0456.jpg": 52,
+        "IMG_0466.jpg": 1,
+        "IMG_0467.jpg": 1
+      },
+      "dataset_commit": "9220acfdca75cc5e2dd6d27fe48550c5ae0877f2",
+      "image": "IMG_0455.jpg",
+      "models": [
+        {
+          "already_triangulated_target_tracks": 1,
+          "eligible_but_not_in_model": 0,
+          "model_points": 11685,
+          "model_shots": 20,
+          "posthoc_triangulation_probe_failed": 0,
+          "posthoc_triangulation_probe_succeeded": 0,
+          "registered_view_count_histogram": {
+            "0": 21,
+            "1": 51,
+            "3": 1
+          },
+          "tracks_with_at_least_two_registered_views": 1
+        },
+        {
+          "already_triangulated_target_tracks": 2,
+          "eligible_but_not_in_model": 0,
+          "model_points": 1700,
+          "model_shots": 3,
+          "posthoc_triangulation_probe_failed": 0,
+          "posthoc_triangulation_probe_succeeded": 0,
+          "registered_view_count_histogram": {
+            "0": 43,
+            "1": 28,
+            "2": 2
+          },
+          "tracks_with_at_least_two_registered_views": 2
+        }
+      ],
+      "package_sha256": "decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a",
+      "scope": "Post-hoc FULL triangulation using final model poses; not a record of historical rejection or a cause-specific failure diagnostic.",
+      "target_track_count": 73,
+      "track_length_histogram": {
+        "2": 61,
+        "3": 11,
+        "4": 1
+      },
+      "triangulation_min_ray_angle": 1,
+      "triangulation_threshold": 0.006,
+      "triangulation_type": "FULL"
+    }
+  },
+  "run_url": "https://github.com/Archont561/ODM-conda/actions/runs/49829213693",
+  "scope": "Metadata-only pair geometry for exact research artifact; RANSAC consensus does not establish 3D accuracy or ground truth"
+}

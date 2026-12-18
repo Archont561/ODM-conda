@@ -1,0 +1,62 @@
+{
+  "diagnostic": {
+    "clouds": {
+      "filtered_ply": {
+        "axis_spans": {
+          "x": 3.894701123,
+          "y": 3.495183944,
+          "z": 2.6945769783999998
+        },
+        "point_count": 141,
+        "present": true
+      },
+      "georeferenced": {
+        "axis_spans": {
+          "x": 3.893999999971129,
+          "y": 3.4950000001117587,
+          "z": 2.695
+        },
+        "point_count": 141,
+        "present": true
+      },
+      "openmvs_ply": {
+        "axis_spans": {
+          "x": 3.9412144419999997,
+          "y": 4.493217945,
+          "z": 4.1691024304
+        },
+        "point_count": 142,
+        "present": true
+      },
+      "unfiltered_ply": {
+        "present": false
+      }
+    },
+    "dsm": {
+      "dimensions": [
+        71,
+        69
+      ],
+      "maximum": 0.684,
+      "maximum_equals_nodata": false,
+      "minimum": 0.684,
+      "minimum_equals_nodata": false,
+      "nodata": -9999.0,
+      "type": "Float32"
+    },
+    "sparse": {
+      "components": 1,
+      "points": 19912,
+      "shots": 46
+    }
+  },
+  "dsm_validator_returncode": 1,
+  "fresh_candidate_sha256": "10766716d9b556cc9586c4f4b0688c7b03fb64d69c974d351f01f53c73ddb8cb",
+  "job_conclusion": "failure",
+  "run_url": "https://github.com/Archont561/ODM-conda/actions/runs/50314832106",
+  "scope": "Private, single lowest-quality CPU run on the pinned 46-image dataset; all source controls retained with known height inconsistency. Unregistered local PLY axes cannot be directly interpreted as geographic axes. Cloud extents do not establish intended coverage, surveyed accuracy, repeatability, full ODM, rights, or release readiness. Cause of the constant DSM is not established. No binaries, source images, outputs or raw logs uploaded.",
+  "source_gcp_horizontal_span_m": [
+    180.93,
+    296.42
+  ]
+}

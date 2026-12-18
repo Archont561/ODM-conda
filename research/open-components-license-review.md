@@ -402,8 +402,12 @@ The later 2025 [DroneDB merge script](https://github.com/DroneDB/DroneDB/blob/88
 combines OpenSfM JSON, AliceVision database and a DroneDB additions file using
 the same broad normalization and first-source precedence, but its public commit
 postdates the 2022 SQLite import and cannot establish the historical generation
-procedure. The source rights and exact originating version must be reviewed
-independently; the old OpenSfM sensor README's simplified-BSD statement cannot
+procedure. A subsequent [DroneDB identity follow-up](odm-sensor-source-overlap.md#historical-dronedb-identity-follow-up)
+found an identical SQLite in DroneDB's 2022-11-29 data repository and a
+contemporaneous 2022 generator, predating the ODM fork's import. Those findings
+supersede any implication that the 2025 generator was the only known prehistory;
+they do not prove which script execution created the exact database. The source
+rights and exact originating version must be reviewed independently; the old OpenSfM sensor README's simplified-BSD statement cannot
 by itself clear the additional SQLite content. Earlier source history traces the
 initial JSON/detailed data and README to [62815d3](https://github.com/mapillary/OpenSfM/commit/62815d39e796ddc04389d9b59c76bada86dc1404)
 and their relocation to [9011fd3](https://github.com/mapillary/OpenSfM/commit/9011fd352c650418dfb8cd327f6b8a7dc3a7915a);
