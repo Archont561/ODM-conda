@@ -602,3 +602,23 @@ second trial passed. Neither run tested the full dense ODM pipeline, surveyed
 ground-control accuracy, production packaging, dependency/source closure,
 legal rights or reproducibility; no release gate was changed. The COPR input
 is not demonstrated to represent the owner's target data.
+
+### Private CPU dense ODM integration with the exact full artifact
+
+[Run 49841394543](https://github.com/Archont561/ODM-conda/actions/runs/49841394543)
+passed a private CPU dense research build and ODM package retest using the exact
+retained full OpenSfM candidate (SHA256
+`decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a`).
+It verified installed package identities and replayed a locked 443-package solve
+in a fresh relocated prefix without source or binary overlays. One pinned COPR
+reconstruction used synthetic camera GPS, four controls, lowest point-cloud
+quality and CPU dense OpenMVS; 3D model and report were skipped. The DSM passed
+the harness checks, with four control locations covered by finite unmasked
+values; the orthophoto passed bounded raster sanity and had four bands.
+Metadata is in [dense evidence](odm-dense-full-opensfm-copr-evidence.json).
+No binary, dataset or output artifact was uploaded by this trial.
+
+This is a single research smoke test, not surveyed ground-control accuracy:
+COPR's zero-valued Z lacks surveyed vertical provenance. It does not establish
+full ODM functionality, repeatability, representative target data or hardware,
+source or rights completeness, or release readiness. No release gate changed.
