@@ -715,3 +715,25 @@ This single private lowest-quality CPU run kept all six input controls, includin
 the inconsistent height; survey precision and vertical datum are unverified.
 It is not an accuracy, repeatability, representative-hardware, full ODM, rights,
 or release-readiness validation.
+
+### Boruszyn densification and DEM trace attempt
+
+[Run 50324658420](https://github.com/Archont561/ODM-conda/actions/runs/50324658420)
+built a fresh full OpenSfM research candidate (SHA256
+`a43e5069841de780c140f1bbd69f57bc1b2a64293bc8604cb5f6f129611481d5`),
+built dense components and replayed the locked relocated prefix. Its baseline
+ODM execution failed before DEM generation: the last recognized stage was
+`odm_filterpoints`, and the sanitized classifier found a no-points signature
+somewhere in the full log. The flag does not independently prove the exact
+exception or which operation produced the message. No raw log was uploaded.
+The planned no-gapfill and low-quality comparisons **did not run**. This differs
+from the earlier run that reached DEM with 141 filtered points; different
+builds and runs prevent attributing the difference to a specific cause.
+See [metadata evidence](odm-boruszyn-trace-evidence.json).
+
+Inspection of the pinned ODM 3.6.2 source shows that lowest point-cloud quality
+uses a 320-pixel depthmap minimum, and that DSM creation uses renderdem followed
+by optional gap filling and median smoothing. These are code-path observations,
+not measurements from the failed run or proof of the cause. The input still has
+one inconsistent control height and unverified survey provenance; this is not
+accuracy, full ODM, rights, reproducibility or release validation.
