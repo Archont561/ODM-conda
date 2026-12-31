@@ -28,3 +28,25 @@ def parse_stage_log(text):
     result['openmvs_oom_fallback'] = "openmvs ran out of memory" in low
     result['openmvs_visibility_fallback'] = "visibility checks will be skipped" in low
     return result
+
+
+def summarize_failure(text):
+    """Fixed vocabulary, stage-local indicators only; never emit log content."""
+    lower = text.lower()
+    stages = ('opensfm', 'openmvs', 'odm_filterpoints', 'odm_georeferencing', 'odm_dem', 'odm_orthophoto')
+    starts = [(lower.rfind('running '+name+' stage'), name) for name in stages]
+    position, stage = max(starts)
+    tail = lower[position:] if position >= 0 else ''
+    checks = {
+        'empty_point_cloud': 'empty point cloud',
+        'no_points': 'no points',
+        'no_dense_point_cloud': 'no dense point cloud',
+        'traceback': 'traceback (most recent call last)',
+        'missing_file': 'no such file or directory',
+        'killed': 'killed',
+        'out_of_memory': 'out of memory',
+        'segfault': 'segmentation fault',
+        'filter_error': 'error filtering',
+    }
+    return {'last_recognized_stage': stage if position >= 0 else None,
+            'stage_local_signatures': {name: token in tail for name, token in checks.items()}}
