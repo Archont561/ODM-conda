@@ -791,3 +791,27 @@ The original controls, including one inconsistent height, were unchanged.
 No independent surveyed accuracy, datum, full ODM, legal rights or release
 readiness is established. No images, clouds, rasters, packages or raw logs were
 uploaded. [Sanitized evidence](odm-boruszyn-repeat-evidence.json).
+
+### Sparse-geometry and coverage investigation
+
+[Run 53050230311](https://github.com/Archont561/ODM-conda/actions/runs/53050230311)
+failed in its first trial, before any second-trial comparison. The sanitized
+annotations report a `ScaffoldError` in `boruszyn_dense_pipeline`, without an
+exact cause; no conclusion about the failure point beyond that phase is
+justified. Fresh full OpenSfM candidate SHA256 was
+`288b33bd8a2ca406eae57888939f1e68aefca81df0b7c281c1df8bfa0089f3d4`.
+Before failing, the first case emitted aggregate metrics for one component,
+46 shots, 19,835 sparse points, one camera model and 46 undistorted image files;
+`scene.mvs` existed and was 1,066,514 bytes. The scene binary was not parsed;
+its size does not establish input geometry, view count or content equality.
+Sparse and undistorted reconstruction summary metrics are retained in
+[the sanitized evidence](odm-boruszyn-geometry-evidence.json); axis ranges
+are outlier-sensitive, units unverified, and they do not measure accuracy or
+prove equivalence. This first case alone cannot explain earlier variability.
+
+The DSM pixel validator now reports `valid_fraction_of_raster` explicitly.
+This denominator is the rectangular raster, not the intended surveyed
+footprint, and no dataset-independent coverage pass threshold has been
+invented. Existing finite/nonconstant checks are not coverage or accuracy
+certification. Controls were not altered, including the known height conflict.
+No source images, clouds, rasters, package or raw logs were uploaded.
