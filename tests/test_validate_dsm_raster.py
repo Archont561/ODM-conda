@@ -56,6 +56,8 @@ class Raster:
 def test_dsm_mask_and_finite_scan():
     result = inspect(Raster([[2., 5.], [float('nan'), 3.]], [[1, 1], [0, 1]]), OSR)
     assert (result['valid_pixels'], result['masked_pixels'], result['elevation_range']) == (3, 1, 3.)
+    assert result['valid_fraction_of_raster'] == .75
+    assert 'not surveyed footprint' in result['coverage_scope']
 
 
 def test_dsm_rejects_unmasked_nonfinite_and_empty():

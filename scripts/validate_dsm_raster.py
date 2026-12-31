@@ -43,6 +43,8 @@ def inspect(dataset, osr):
         raise ValueError('DSM is constant; no elevation variation')
     return {'dimensions': [width, height], 'bands': 1, 'projected_crs': True,
             'valid_pixels': valid, 'masked_pixels': int(masked), 'unmasked_nonfinite': nonfinite,
+            'valid_fraction_of_raster': valid / (width * height),
+            'coverage_scope': 'Fraction of raster rectangle; not surveyed footprint coverage or a quality threshold',
             'elevation_range': high - low,
             'scope': 'All raster pixels checked for finite unmasked values; no independent accuracy validation'}
 
