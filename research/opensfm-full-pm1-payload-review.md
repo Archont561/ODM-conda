@@ -762,3 +762,32 @@ unchanged, including the known height inconsistency. Survey accuracy, vertical
 datum, full ODM, repeatability, legal rights and release readiness remain open.
 No imagery, clouds, rasters, packages or raw logs were uploaded.
 [Metadata evidence](odm-boruszyn-stage-trace-evidence.json).
+
+### Independent same-prefix Boruszyn repeats
+
+[Run 53045257335](https://github.com/Archont561/ODM-conda/actions/runs/53045257335)
+used two separate fresh project directories sequentially on the same runner,
+with the same installed packages, pinned inputs and baseline CPU settings.
+The fresh OpenSfM candidate SHA256 was
+`1b6bb6d819fa5972b796a64689346bad3172e01c57854f770132bdb1414df774`;
+the lock and all package identities were verified by replay. Both sparse
+reconstructions had one component and 46 registered images, with 19,232 and
+19,265 sparse points. OpenMVS outputs contained **154,245 versus 84 points**,
+and filtering retained 104,277 versus 83. The divergence is already present
+in the OpenMVS output before ODM filtering. Both logs reported 320-pixel
+depthmaps and did not match either allowlisted OpenMVS fallback signature;
+absence of those signatures does not rule out other failure mechanisms.
+
+The first DSM had 3,789 valid pixels in a 139×138 raster; the second had only
+24 in a 79×78 raster (~0.39%). Both passed the existing finite and nonconstant
+pixel checks. **Those checks do not enforce meaningful coverage** and a passed
+gate must not be interpreted as a usable surface. The DEM interpolation radii
+also differed, so DSM comparisons alone cannot identify the cause. This is
+strong evidence of variation in these two full reconstructions under a shared
+prefix and settings, not proof of a specific component, nondeterminism source,
+or equivalence of the sparse geometry.
+
+The original controls, including one inconsistent height, were unchanged.
+No independent surveyed accuracy, datum, full ODM, legal rights or release
+readiness is established. No images, clouds, rasters, packages or raw logs were
+uploaded. [Sanitized evidence](odm-boruszyn-repeat-evidence.json).

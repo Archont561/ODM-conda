@@ -1,0 +1,192 @@
+{
+  "candidate_sha256": "1b6bb6d819fa5972b796a64689346bad3172e01c57854f770132bdb1414df774",
+  "cases": {
+    "repeat_1": {
+      "case": "repeat_1",
+      "clouds": {
+        "filtered_ply": {
+          "axis_spans": {
+            "x": 1.5238734484,
+            "y": 1.5516171155,
+            "z": 1.85443110023
+          },
+          "point_count": 104277,
+          "present": true
+        },
+        "georeferenced": {
+          "axis_spans": {
+            "x": 1.5229999999282882,
+            "y": 1.5509999999776483,
+            "z": 1.854
+          },
+          "point_count": 104277,
+          "present": true
+        },
+        "openmvs_ply": {
+          "axis_spans": {
+            "x": 1.5768768192,
+            "y": 1.6737851505,
+            "z": 1.8796120434
+          },
+          "point_count": 154245,
+          "present": true
+        },
+        "unfiltered_ply": {
+          "present": false
+        }
+      },
+      "dsm": {
+        "dimensions": [
+          139,
+          138
+        ],
+        "maximum": 1.601,
+        "maximum_equals_nodata": false,
+        "minimum": 0.419,
+        "minimum_equals_nodata": false,
+        "nodata": -9999.0,
+        "type": "Float32"
+      },
+      "dsm_validation": {
+        "bands": 1,
+        "dimensions": [
+          139,
+          138
+        ],
+        "elevation_range": 1.1813315153121948,
+        "masked_pixels": 15393,
+        "projected_crs": true,
+        "scope": "All raster pixels checked for finite unmasked values; no independent accuracy validation",
+        "unmasked_nonfinite": 0,
+        "valid_pixels": 3789
+      },
+      "dsm_validation_passed": true,
+      "sparse": {
+        "components": 1,
+        "points": 19232,
+        "shots": 46
+      },
+      "stage_log": {
+        "depthmap_resolution_px": 320,
+        "openmvs_oom_fallback": false,
+        "openmvs_visibility_fallback": false,
+        "renderdem": {
+          "classification": -1.0,
+          "decimation": 1.0,
+          "max_tiles": 23.0,
+          "radii": [
+            0.01,
+            0.014142135623730952,
+            0.020000000000000004
+          ],
+          "resolution": 0.2
+        }
+      }
+    },
+    "repeat_2": {
+      "case": "repeat_2",
+      "clouds": {
+        "filtered_ply": {
+          "axis_spans": {
+            "x": 2.7330658432,
+            "y": 1.4973335265999999,
+            "z": 2.3173288110000003
+          },
+          "point_count": 83,
+          "present": true
+        },
+        "georeferenced": {
+          "axis_spans": {
+            "x": 2.7330000000074506,
+            "y": 1.4979999996721745,
+            "z": 2.317
+          },
+          "point_count": 83,
+          "present": true
+        },
+        "openmvs_ply": {
+          "axis_spans": {
+            "x": 2.8832166189999997,
+            "y": 1.8595530986000002,
+            "z": 6.9196220639999995
+          },
+          "point_count": 84,
+          "present": true
+        },
+        "unfiltered_ply": {
+          "present": false
+        }
+      },
+      "dsm": {
+        "dimensions": [
+          79,
+          78
+        ],
+        "maximum": 2.031,
+        "maximum_equals_nodata": false,
+        "minimum": 1.305,
+        "minimum_equals_nodata": false,
+        "nodata": -9999.0,
+        "type": "Float32"
+      },
+      "dsm_validation": {
+        "bands": 1,
+        "dimensions": [
+          79,
+          78
+        ],
+        "elevation_range": 0.7259999513626099,
+        "masked_pixels": 6138,
+        "projected_crs": true,
+        "scope": "All raster pixels checked for finite unmasked values; no independent accuracy validation",
+        "unmasked_nonfinite": 0,
+        "valid_pixels": 24
+      },
+      "dsm_validation_passed": true,
+      "sparse": {
+        "components": 1,
+        "points": 19265,
+        "shots": 46
+      },
+      "stage_log": {
+        "depthmap_resolution_px": 320,
+        "openmvs_oom_fallback": false,
+        "openmvs_visibility_fallback": false,
+        "renderdem": {
+          "classification": -1.0,
+          "decimation": 1.0,
+          "max_tiles": 23.0,
+          "radii": [
+            0.03,
+            0.042426406871192854,
+            0.060000000000000005
+          ],
+          "resolution": 0.2
+        }
+      }
+    }
+  },
+  "replay": {
+    "count": 443,
+    "lock_sha256": "b168d35674913d1aeb31e211d7960d8b3fe69ae2c891317cf9a24d64bb06b2f6",
+    "no_binary_overlay": true,
+    "no_source_overlay": true,
+    "odm_package": "odm-dense-research-3.6.2-research_cpu_split_b0f4dca_6.conda",
+    "odm_sha256": "69a72a618efc93051e061f15bd01b869b90e01eb39079b307e609ae8328f13d6",
+    "openmvs": {
+      "build": "research_cpucompat_873e7db_3",
+      "name": "openmvs-dense-research",
+      "sha256": "230bb0bbe5afe159af97fd793fdbe0f502736e32cb70efe0f3cdd682c62acea3",
+      "version": "0.0.0.dev20260827"
+    },
+    "opensfm": {
+      "build": "research_notices_opencv413_873e7db_5",
+      "name": "opensfm-odm",
+      "sha256": "1b6bb6d819fa5972b796a64689346bad3172e01c57854f770132bdb1414df774",
+      "version": "0.5.2"
+    }
+  },
+  "result": "success",
+  "run_url": "https://github.com/Archont561/ODM-conda/actions/runs/53045257335",
+  "scope": "Two independent project directories, same installed prefix, pinned inputs and configuration, sequential on same runner. Neither independent surveyed accuracy nor comprehensive reproducibility is validated. Stopping on failures is retained. No imagery, source data, cloud, raster, package or raw logs uploaded. Non-constant DSM validation is not a coverage or accuracy gate."
+}
