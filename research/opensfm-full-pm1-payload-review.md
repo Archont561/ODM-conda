@@ -737,3 +737,28 @@ by optional gap filling and median smoothing. These are code-path observations,
 not measurements from the failed run or proof of the cause. The input still has
 one inconsistent control height and unverified survey provenance; this is not
 accuracy, full ODM, rights, reproducibility or release validation.
+
+### Boruszyn stage-local trace and bounded comparisons
+
+[Run 53041456591](https://github.com/Archont561/ODM-conda/actions/runs/53041456591)
+passed using a newly built full OpenSfM candidate SHA256
+`5a66e13fc32d4ef4857d99506c6e6bd0800332f480328b6267d9458358ff295e`.
+Its baseline produced 158,364 OpenMVS points, 119,979 filtered points, and a
+nonconstant DSM with 3,176 valid and 9,934 masked pixels, elevation range
+approximately 1.348. With gap filling disabled, the same cloud yielded 452
+valid and 12,658 masked pixels and range approximately 1.601. Low quality
+reran from OpenMVS, producing 160,044 dense and 122,561 filtered points; the
+DSM had 3,174 valid pixels and range approximately 1.123. Both lowest and low
+settings reported a **320-pixel depthmap resolution**, so this is not a clean
+comparison of different depthmap resolutions. Range and valid pixels are
+descriptive, not accuracy or coverage validation.
+
+All three DSM structural and finite-pixel checks passed; the new baseline did
+not reproduce the earlier no-points filtering failure or constant DSM. Different
+package builds and reconstructions prevent attributing these differences to a
+specific cause. The two DEM cases reuse the baseline cloud, and the low-quality
+case reruns downstream, not a fully independent experiment. Input controls remain
+unchanged, including the known height inconsistency. Survey accuracy, vertical
+datum, full ODM, repeatability, legal rights and release readiness remain open.
+No imagery, clouds, rasters, packages or raw logs were uploaded.
+[Metadata evidence](odm-boruszyn-stage-trace-evidence.json).
