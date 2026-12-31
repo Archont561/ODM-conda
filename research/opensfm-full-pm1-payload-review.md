@@ -815,3 +815,33 @@ footprint, and no dataset-independent coverage pass threshold has been
 invented. Existing finite/nonconstant checks are not coverage or accuracy
 certification. Controls were not altered, including the known height conflict.
 No source images, clouds, rasters, package or raw logs were uploaded.
+
+### Scoped phase reporting and geometry comparison
+
+[Run 53053646910](https://github.com/Archont561/ODM-conda/actions/runs/53053646910)
+completed both independent projects on one runner with the same installed
+prefix, pinned input and baseline settings. Fresh candidate OpenSfM SHA256
+`a199b3d0c93d146ea779dd68aa0de265d8c13eeee52da5dd8f11a422ea773a7c`.
+Both sparse reconstructions had 46 shots and one component; they contained
+19,284 versus 20,161 sparse points and undistorted image file counts were 46
+in each. OpenMVS yielded only **27 versus 18 points**, respectively, both
+retained after filtering; logged depthmap resolution was 320 pixels and no
+allowlisted fallback marker matched. This successful run does not determine
+the cause of the earlier failed geometry run or reproduce the previous contrast
+between a large and tiny cloud.
+
+Median nearest-camera distances were approximately 0.117 and 0.128; maxima
+were 10.592 and 14.504. Point axis spans were approximately [17.07, 19.48,
+133.26] versus [18.26, 118.80, 18.49], in unverified coordinate-system
+units. These extrema are outlier-sensitive and axes differ; they do not prove
+geometry equivalence, validity, or cause. OpenMVS scene files existed and
+were 1,042,626 versus 1,074,930 bytes, but scene contents were not parsed.
+See [aggregate evidence](odm-boruszyn-phase-evidence.json).
+
+The first DSM had 3,264/3,264 valid pixels (100% of its rectangle), the
+second 5/3,420 (~0.146%). Both passed the finite/nonconstant structural
+validator. Full rectangle coverage is **not** proof of a valid surface,
+particularly with only 27 source cloud points; nor does a small fraction
+measure a surveyed footprint. Neither acceptance threshold nor surveyed
+accuracy is established. The original controls retain the inconsistent
+height; no data, images, cloud, raster, package or raw logs were uploaded.
