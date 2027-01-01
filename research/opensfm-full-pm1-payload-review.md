@@ -910,3 +910,33 @@ attempted. Neither the earlier failures nor the inconsistent GCP height are
 resolved. This is not independent surveyed accuracy, reliability or release
 validation. No source data, images, clouds, rasters, packages or raw logs were
 uploaded. [Aggregate evidence](odm-boruszyn-fusion-evidence.json).
+
+### Private OpenMVS ROI-crop trace
+
+[Run 53143592662](https://github.com/Archont561/ODM-conda/actions/runs/53143592662)
+completed two independent project directories under the same installed
+instrumented prefix and baseline settings. Fresh OpenSfM candidate SHA256
+`0e1ef3befb20e39175c9870a0fe96b15940ade04526a22bdab2c112a3c8c0d4c`;
+instrumented OpenMVS SHA256
+`933ec1a283c0c7ae89bce663e8e7b241474fa74d940fd82f2e7b28534f36d259`.
+The private instrumentation only counts events; normal package and source
+audits were retained. It is not a release build and can affect timing.
+
+The crop was requested and applied in both runs. In the first, dense fusion
+returned 433 points and ROI cropping left **240** (193 removed, ~44.6%).
+The later `scene_dense.ply`, OpenMVS visibility-filtered PLY and ODM
+filtered PLY each had 240 points. Its DSM passed finite/nonconstant checks
+but had only 12 valid pixels out of 3,960 (~0.30% of the raster rectangle),
+not meaningful coverage or independent accuracy validation.
+
+In the second, fusion returned 110,611 and the ROI crop left **110,310**
+(301 removed, ~0.27%). Both cases completed and passed the recorded
+workflow checks, but the second case's final cloud and DSM detail annotation
+was not returned; no exact post-crop filtering or DSM metrics for that case
+are claimed. Crop removed different fractions in these runs. Since the earlier
+346-to-15 case was a different reconstruction and its intermediates were
+discarded, these results do not prove the earlier reduction's cause. They
+also do not determine whether the crop is geographically correct or why
+fusion output varies. Controls, including the known height inconsistency,
+were unchanged. No imagery, cloud, raster, package, source data or raw log
+was uploaded. [Aggregate evidence](odm-boruszyn-roi-evidence.json).
