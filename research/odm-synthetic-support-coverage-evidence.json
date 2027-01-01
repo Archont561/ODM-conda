@@ -1,0 +1,174 @@
+{
+  "alternatives": "unfilled unsmoothed observations; filled unsmoothed; filled radius-4 median; filled radius-4 median masked to pre-fill support",
+  "limitations": [
+    "These owner-created synthetic observations are sampled without noise from their own synthetic reference; the near-zero observed-only error is guaranteed by construction, not a measurement of real quality.",
+    "The rectangular synthetic ROI is known by construction, not an independently surveyed real footprint; inferred means not directly occupied pre-fill, not proof of error.",
+    "Comparisons have different valid domains; errors must not be interpreted as an equal-coverage ranking or production acceptance threshold.",
+    "Local GDAL CLI fill is a surrogate for ODM wrapper and locally built source filter is not the hosted package. No tests on real permissioned datasets were conducted."
+  ],
+  "pipeline": "same GDAL and filter executable as odm-sparse-dem-synthetic-evidence.json, with continuous synthetic plane sampled on the same masks",
+  "reference": "z=10+0.02*x+0.03*y, pixel coordinate units are arbitrary",
+  "results": {
+    "clustered": {
+      "downsample_valid": 1,
+      "fill_no_smoothing": {
+        "inferred_fraction_of_valid": 0.9829313543599257,
+        "inferred_valid_pixels": 2649,
+        "observed_support_fraction": 0.017068645640074213,
+        "observed_support_pixels": 46,
+        "output_valid_fraction": 1.0,
+        "roi_pixels": 2695,
+        "supported_valid_pixels": 46,
+        "synthetic_reference_mae_all_valid": 0.46534316549495913,
+        "synthetic_reference_mae_supported_valid": 2.3966250213377455e-07,
+        "valid_output_pixels": 2695
+      },
+      "fill_radius4": {
+        "inferred_fraction_of_valid": 0.9829313543599257,
+        "inferred_valid_pixels": 2649,
+        "observed_support_fraction": 0.017068645640074213,
+        "observed_support_pixels": 46,
+        "output_valid_fraction": 1.0,
+        "roi_pixels": 2695,
+        "supported_valid_pixels": 46,
+        "synthetic_reference_mae_all_valid": 0.4737476080220363,
+        "synthetic_reference_mae_supported_valid": 0.4923909485858417,
+        "valid_output_pixels": 2695
+      },
+      "fill_radius4_masked_to_observed": {
+        "inferred_fraction_of_valid": 0.0,
+        "inferred_valid_pixels": 0,
+        "observed_support_fraction": 0.017068645640074213,
+        "observed_support_pixels": 46,
+        "output_valid_fraction": 0.017068645640074213,
+        "roi_pixels": 2695,
+        "supported_valid_pixels": 46,
+        "synthetic_reference_mae_all_valid": 0.4923909485858417,
+        "synthetic_reference_mae_supported_valid": 0.4923909485858417,
+        "valid_output_pixels": 46
+      },
+      "observed_only": {
+        "inferred_fraction_of_valid": 0.0,
+        "inferred_valid_pixels": 0,
+        "observed_support_fraction": 0.017068645640074213,
+        "observed_support_pixels": 46,
+        "output_valid_fraction": 0.017068645640074213,
+        "roi_pixels": 2695,
+        "supported_valid_pixels": 46,
+        "synthetic_reference_mae_all_valid": 2.3966250213377455e-07,
+        "synthetic_reference_mae_supported_valid": 2.3966250213377455e-07,
+        "valid_output_pixels": 46
+      }
+    },
+    "isolated": {
+      "downsample_valid": 1,
+      "fill_no_smoothing": {
+        "inferred_fraction_of_valid": 0.9899814471243042,
+        "inferred_valid_pixels": 2668,
+        "observed_support_fraction": 0.010018552875695733,
+        "observed_support_pixels": 27,
+        "output_valid_fraction": 1.0,
+        "roi_pixels": 2695,
+        "supported_valid_pixels": 27,
+        "synthetic_reference_mae_all_valid": 0.46581440383826317,
+        "synthetic_reference_mae_supported_valid": 2.345332391834526e-07,
+        "valid_output_pixels": 2695
+      },
+      "fill_radius4": {
+        "inferred_fraction_of_valid": 0.9899814471243042,
+        "inferred_valid_pixels": 2668,
+        "observed_support_fraction": 0.010018552875695733,
+        "observed_support_pixels": 27,
+        "output_valid_fraction": 1.0,
+        "roi_pixels": 2695,
+        "supported_valid_pixels": 27,
+        "synthetic_reference_mae_all_valid": 0.47456393377413886,
+        "synthetic_reference_mae_supported_valid": 0.8733329447993528,
+        "valid_output_pixels": 2695
+      },
+      "fill_radius4_masked_to_observed": {
+        "inferred_fraction_of_valid": 0.0,
+        "inferred_valid_pixels": 0,
+        "observed_support_fraction": 0.010018552875695733,
+        "observed_support_pixels": 27,
+        "output_valid_fraction": 0.010018552875695733,
+        "roi_pixels": 2695,
+        "supported_valid_pixels": 27,
+        "synthetic_reference_mae_all_valid": 0.8733329447993528,
+        "synthetic_reference_mae_supported_valid": 0.8733329447993528,
+        "valid_output_pixels": 27
+      },
+      "observed_only": {
+        "inferred_fraction_of_valid": 0.0,
+        "inferred_valid_pixels": 0,
+        "observed_support_fraction": 0.010018552875695733,
+        "observed_support_pixels": 27,
+        "output_valid_fraction": 0.010018552875695733,
+        "roi_pixels": 2695,
+        "supported_valid_pixels": 27,
+        "synthetic_reference_mae_all_valid": 2.345332391834526e-07,
+        "synthetic_reference_mae_supported_valid": 2.345332391834526e-07,
+        "valid_output_pixels": 27
+      }
+    },
+    "two_anchors": {
+      "downsample_valid": 2,
+      "fill_no_smoothing": {
+        "inferred_fraction_of_valid": 0.9899814471243042,
+        "inferred_valid_pixels": 2668,
+        "observed_support_fraction": 0.010018552875695733,
+        "observed_support_pixels": 27,
+        "output_valid_fraction": 1.0,
+        "roi_pixels": 2695,
+        "supported_valid_pixels": 27,
+        "synthetic_reference_mae_all_valid": 0.28761637782165866,
+        "synthetic_reference_mae_supported_valid": 2.3029468669503954e-07,
+        "valid_output_pixels": 2695
+      },
+      "fill_radius4": {
+        "inferred_fraction_of_valid": 0.9899814471243042,
+        "inferred_valid_pixels": 2668,
+        "observed_support_fraction": 0.010018552875695733,
+        "observed_support_pixels": 27,
+        "output_valid_fraction": 1.0,
+        "roi_pixels": 2695,
+        "supported_valid_pixels": 27,
+        "synthetic_reference_mae_all_valid": 0.29033294203551224,
+        "synthetic_reference_mae_supported_valid": 0.07346955758553994,
+        "valid_output_pixels": 2695
+      },
+      "fill_radius4_masked_to_observed": {
+        "inferred_fraction_of_valid": 0.0,
+        "inferred_valid_pixels": 0,
+        "observed_support_fraction": 0.010018552875695733,
+        "observed_support_pixels": 27,
+        "output_valid_fraction": 0.010018552875695733,
+        "roi_pixels": 2695,
+        "supported_valid_pixels": 27,
+        "synthetic_reference_mae_all_valid": 0.07346955758553994,
+        "synthetic_reference_mae_supported_valid": 0.07346955758553994,
+        "valid_output_pixels": 27
+      },
+      "observed_only": {
+        "inferred_fraction_of_valid": 0.0,
+        "inferred_valid_pixels": 0,
+        "observed_support_fraction": 0.010018552875695733,
+        "observed_support_pixels": 27,
+        "output_valid_fraction": 0.010018552875695733,
+        "roi_pixels": 2695,
+        "supported_valid_pixels": 27,
+        "synthetic_reference_mae_all_valid": 2.3029468669503954e-07,
+        "synthetic_reference_mae_supported_valid": 2.3029468669503954e-07,
+        "valid_output_pixels": 27
+      }
+    }
+  },
+  "support_definition": "finite pre-fill input cell, not direct surveyed data; output at other cells is labelled inferred even though neighbourhood may provide some indirect support",
+  "synthetic_roi_pixel_bounds_half_open": [
+    5,
+    5,
+    54,
+    60
+  ],
+  "type": "synthetic, owner-created input and reference; no actual datasets or surveyed observations"
+}

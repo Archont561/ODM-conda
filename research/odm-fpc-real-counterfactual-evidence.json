@@ -1,0 +1,337 @@
+{
+  "baseline_reconstruction": {
+    "case": "repeat_1",
+    "clouds": {
+      "filtered_ply": {
+        "axis_spans": {
+          "x": 18.52968049,
+          "y": 12.363338473,
+          "z": 17.149395827
+        },
+        "point_count": 133687,
+        "present": true
+      },
+      "georeferenced": {
+        "axis_spans": {
+          "x": 18.529999999911524,
+          "y": 12.362999999895692,
+          "z": 17.150000000000002
+        },
+        "point_count": 133687,
+        "present": true
+      },
+      "openmvs_ply": {
+        "axis_spans": {
+          "x": 18.738554239,
+          "y": 13.582467082,
+          "z": 18.163997174
+        },
+        "point_count": 180515,
+        "present": true
+      },
+      "openmvs_visibility_filtered_ply": {
+        "axis_spans": {
+          "x": 18.738554239,
+          "y": 13.582467082,
+          "z": 18.163997174
+        },
+        "point_count": 134083,
+        "present": true
+      },
+      "unfiltered_ply": {
+        "present": false
+      }
+    },
+    "dsm": {
+      "dimensions": [
+        97,
+        64
+      ],
+      "maximum": 17.383,
+      "maximum_equals_nodata": false,
+      "minimum": 5.863,
+      "minimum_equals_nodata": false,
+      "nodata": -9999.0,
+      "type": "Float32"
+    },
+    "dsm_validation": {
+      "bands": 1,
+      "coverage_scope": "Fraction of raster rectangle; not surveyed footprint coverage or a quality threshold",
+      "dimensions": [
+        97,
+        64
+      ],
+      "elevation_range": 11.520180702209473,
+      "masked_pixels": 2602,
+      "projected_crs": true,
+      "scope": "All raster pixels checked for finite unmasked values; no independent accuracy validation",
+      "unmasked_nonfinite": 0,
+      "valid_fraction_of_raster": 0.5808634020618557,
+      "valid_pixels": 3606
+    },
+    "dsm_validation_passed": true,
+    "sparse": {
+      "components": 1,
+      "points": 19669,
+      "shots": 46
+    },
+    "stage_log": {
+      "depthmap_resolution_px": 320,
+      "openmvs_oom_fallback": false,
+      "openmvs_visibility_fallback": false,
+      "renderdem": {
+        "classification": -1.0,
+        "decimation": 1.0,
+        "max_tiles": 23.0,
+        "radii": [
+          0.02,
+          0.028284271247461905,
+          0.04000000000000001
+        ],
+        "resolution": 0.2
+      }
+    }
+  },
+  "conclusion": "success",
+  "counterfactual_downstream": {
+    "details": {
+      "clouds": {
+        "filtered_ply": {
+          "axis_spans": {
+            "x": 11.42336369,
+            "y": 7.518186569999999,
+            "z": 13.037415029
+          },
+          "point_count": 16,
+          "present": true
+        },
+        "georeferenced": {
+          "axis_spans": {
+            "x": 11.422999999951571,
+            "y": 7.518000000156462,
+            "z": 13.037
+          },
+          "point_count": 16,
+          "present": true
+        },
+        "openmvs_ply": {
+          "axis_spans": {
+            "x": 18.738554239,
+            "y": 13.582467082,
+            "z": 18.163997174
+          },
+          "point_count": 180515,
+          "present": true
+        },
+        "openmvs_visibility_filtered_ply": {
+          "axis_spans": {
+            "x": 11.42336369,
+            "y": 7.518186569999999,
+            "z": 13.037415029
+          },
+          "point_count": 16,
+          "present": true
+        },
+        "unfiltered_ply": {
+          "present": false
+        }
+      },
+      "dsm": {
+        "dimensions": [
+          64,
+          42
+        ],
+        "maximum": 15.426,
+        "maximum_equals_nodata": false,
+        "minimum": 2.389,
+        "minimum_equals_nodata": false,
+        "nodata": -9999.0,
+        "type": "Float32"
+      },
+      "sparse": {
+        "components": 1,
+        "points": 19669,
+        "shots": 46
+      }
+    },
+    "dsm_validation": {
+      "bands": 1,
+      "coverage_scope": "Fraction of raster rectangle; not surveyed footprint coverage or a quality threshold",
+      "dimensions": [
+        64,
+        42
+      ],
+      "elevation_range": 13.036999702453613,
+      "masked_pixels": 0,
+      "projected_crs": true,
+      "scope": "All raster pixels checked for finite unmasked values; no independent accuracy validation",
+      "unmasked_nonfinite": 0,
+      "valid_fraction_of_raster": 1.0,
+      "valid_pixels": 2688
+    },
+    "dsm_validation_passed": true,
+    "filtered_points": 16,
+    "input_points": 16,
+    "last_stage": {
+      "last_recognized_stage": "odm_dem",
+      "oom_signature": false,
+      "segfault_signature": false
+    },
+    "returncode": 0,
+    "scope": "Counterfactual subset rerun with disposable patched FPCFilter overlay; not a production run.",
+    "settings": {
+      "available": true,
+      "concurrency": 2,
+      "crop_skipped": true,
+      "meank": 16,
+      "sampling_skipped": true,
+      "statistical_filtering": true,
+      "std": 5.0
+    },
+    "spacing": 0.83
+  },
+  "dataset_commit": "f8e9eaba1a195ebcaab902f100df1edc8534b421",
+  "filter_replays": {
+    "cases": {
+      "1": {
+        "filters": {
+          "candidate": {
+            "output_points": 1,
+            "spacing": 0.0
+          },
+          "installed": {
+            "output_points": 0,
+            "spacing": 0.0
+          }
+        },
+        "input_points": 1,
+        "output_bytes_equal": false
+      },
+      "16": {
+        "filters": {
+          "candidate": {
+            "output_points": 16,
+            "spacing": 5.94
+          },
+          "installed": {
+            "output_points": 0,
+            "spacing": 0.83
+          }
+        },
+        "input_points": 16,
+        "output_bytes_equal": false
+      },
+      "17": {
+        "filters": {
+          "candidate": {
+            "output_points": 17,
+            "spacing": 1.57
+          },
+          "installed": {
+            "output_points": 17,
+            "spacing": 1.77
+          }
+        },
+        "input_points": 17,
+        "output_bytes_equal": true
+      },
+      "2": {
+        "filters": {
+          "candidate": {
+            "output_points": 2,
+            "spacing": 4.16
+          },
+          "installed": {
+            "output_points": 0,
+            "spacing": 0.0
+          }
+        },
+        "input_points": 2,
+        "output_bytes_equal": false
+      },
+      "26": {
+        "filters": {
+          "candidate": {
+            "output_points": 26,
+            "spacing": 1.83
+          },
+          "installed": {
+            "output_points": 26,
+            "spacing": 0.57
+          }
+        },
+        "input_points": 26,
+        "output_bytes_equal": true
+      },
+      "27": {
+        "filters": {
+          "candidate": {
+            "output_points": 27,
+            "spacing": 0.73
+          },
+          "installed": {
+            "output_points": 27,
+            "spacing": 0.73
+          }
+        },
+        "input_points": 27,
+        "output_bytes_equal": true
+      },
+      "full": {
+        "filters": {
+          "candidate": {
+            "output_points": 133687,
+            "spacing": 0.02
+          },
+          "installed": {
+            "output_points": 133687,
+            "spacing": 0.02
+          }
+        },
+        "input_points": 134083,
+        "output_bytes_equal": true
+      }
+    },
+    "odm_output_points": 133687,
+    "real_input_points": 134083,
+    "scope": "Separate replays of one reconstructed cloud; deterministic record-index subsets are not independent datasets or representative samples.",
+    "settings": {
+      "available": true,
+      "concurrency": 2,
+      "crop_skipped": true,
+      "meank": 16,
+      "sampling_skipped": true,
+      "statistical_filtering": true,
+      "std": 5.0
+    }
+  },
+  "limitations": [
+    "The 16-point input is a deterministic record-index subset of one new reconstruction, not the previous discarded cloud or a representative sample.",
+    "Candidate output and ODM downstream run used a private binary overlay, not a production package; output bytes compare PLY files, not statistics.",
+    "Spacing estimates varied between separate executions, including two candidate runs on the same 16-point input. The individual cause and reproducibility were not established; upstream spacing estimation is randomized and its RNG is shared in a parallel loop.",
+    "Raster fraction describes its rectangle, not surveyed footprint coverage or independent accuracy; finite/nonconstant validation is not a quality gate.",
+    "The one-point filter replay did not run downstream stages. No policy, legal approval, production change or release readiness is established."
+  ],
+  "private_package_identity": {
+    "count": 443,
+    "diagnostic_binary_overlay_in_disposable_prefix": true,
+    "lock_sha256": "17fd4e182139efedea63ee387708f1debc393ef048fc747cbe8e1c4d3cb44cf0",
+    "no_source_overlay": true,
+    "odm_package": "odm-dense-research-3.6.2-research_cpu_split_b0f4dca_6.conda",
+    "odm_sha256": "cd67c5c9cc56182d205e1f417f99ecb87215e7bc8ae321adba472c4398c28e84",
+    "openmvs": {
+      "build": "research_cpucompat_873e7db_3",
+      "name": "openmvs-dense-research",
+      "sha256": "be8ff0747521b412793f73a95f51117d25db7d6fe929ea4c849715f648432d77",
+      "version": "0.0.0.dev20260827"
+    },
+    "opensfm": {
+      "build": "research_notices_opencv413_873e7db_5",
+      "name": "opensfm-odm",
+      "sha256": "7a94476c7341907faaa7eefc7ae2063b3eb069797a35154fbff176f6541bc479",
+      "version": "0.5.2"
+    }
+  },
+  "run": "https://github.com/Archont561/ODM-conda/actions/runs/53173589301",
+  "source_package_fpcfilter_sha256": "ece134f7157877a1a720c3eb6e66ae0dde6e8b9f1b08e4f240d2506cda128c7c"
+}

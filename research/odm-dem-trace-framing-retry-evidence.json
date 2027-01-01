@@ -1,0 +1,732 @@
+{
+  "run": "https://github.com/Archont561/ODM-conda/actions/runs/53192559656",
+  "conclusion": "failure",
+  "failure": "dsm_constant",
+  "observations": [
+    {
+      "title": "DSM trace aggregate",
+      "data": {
+        "case": "repeat_2",
+        "traces": [
+          {
+            "scope": "dsm",
+            "stage": "small_after_fill",
+            "summary": {
+              "constant": true,
+              "dimensions": [
+                5,
+                6
+              ],
+              "masked": 0,
+              "maximum": -1.0479999780654907,
+              "minimum": -1.0479999780654907,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 30
+            }
+          },
+          {
+            "scope": "dsm",
+            "stage": "merged_vrt",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                59,
+                65
+              ],
+              "masked": 0,
+              "maximum": 1.7000000476837158,
+              "minimum": -1.100000023841858,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 3835
+            }
+          },
+          {
+            "scope": "dsm",
+            "stage": "before_smoothing",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                59,
+                65
+              ],
+              "masked": 0,
+              "maximum": 1.7000000476837158,
+              "minimum": -1.100000023841858,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 3835
+            }
+          },
+          {
+            "scope": "dsm",
+            "stage": "after_smoothing",
+            "summary": {
+              "constant": true,
+              "dimensions": [
+                59,
+                65
+              ],
+              "masked": 0,
+              "maximum": -1.0479999780654907,
+              "minimum": -1.0479999780654907,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 3835
+            }
+          },
+          {
+            "scope": "dsm",
+            "stage": "before_crop",
+            "summary": {
+              "constant": true,
+              "dimensions": [
+                59,
+                65
+              ],
+              "masked": 0,
+              "maximum": -1.0479999780654907,
+              "minimum": -1.0479999780654907,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 3835
+            }
+          },
+          {
+            "scope": "dsm",
+            "stage": "after_crop",
+            "summary": {
+              "constant": true,
+              "dimensions": [
+                60,
+                89
+              ],
+              "masked": 2647,
+              "maximum": -1.0479999780654907,
+              "minimum": -1.0479999780654907,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 2693
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "DSM trace aggregate",
+      "data": {
+        "case": "repeat_2",
+        "traces": [
+          {
+            "groups": [
+              {
+                "masked": 29324,
+                "maximum": 1.7175066471099854,
+                "minimum": -2.90134859085083,
+                "nonfinite": 0,
+                "radius": 0.0314159,
+                "skipped_tiles": 0,
+                "tiles": 1,
+                "valid": 2110
+              },
+              {
+                "masked": 27899,
+                "maximum": 1.7175066471099854,
+                "minimum": -2.90134859085083,
+                "nonfinite": 0,
+                "radius": 0.0444288,
+                "skipped_tiles": 0,
+                "tiles": 1,
+                "valid": 3535
+              },
+              {
+                "masked": 25826,
+                "maximum": 1.7175066471099854,
+                "minimum": -2.90134859085083,
+                "nonfinite": 0,
+                "radius": 0.0628319,
+                "skipped_tiles": 0,
+                "tiles": 1,
+                "valid": 5608
+              }
+            ],
+            "scope": "mesh_dsm",
+            "stage": "renderdem_tiles"
+          },
+          {
+            "scope": "mesh_dsm",
+            "stage": "tiles_vrt",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                169,
+                186
+              ],
+              "masked": 25826,
+              "maximum": 1.7175066471099854,
+              "minimum": -2.90134859085083,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 5608
+            }
+          },
+          {
+            "scope": "mesh_dsm",
+            "stage": "small_before_fill",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                16,
+                18
+              ],
+              "masked": 242,
+              "maximum": 1.7003564834594727,
+              "minimum": -1.283327341079712,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 46
+            }
+          },
+          {
+            "scope": "mesh_dsm",
+            "stage": "small_after_fill",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                16,
+                18
+              ],
+              "masked": 0,
+              "maximum": 1.7003564834594727,
+              "minimum": -1.283327341079712,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 288
+            }
+          },
+          {
+            "scope": "mesh_dsm",
+            "stage": "merged_vrt",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                169,
+                186
+              ],
+              "masked": 0,
+              "maximum": 1.7175066471099854,
+              "minimum": -2.90134859085083,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 31434
+            }
+          },
+          {
+            "scope": "mesh_dsm",
+            "stage": "before_smoothing",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                169,
+                186
+              ],
+              "masked": 0,
+              "maximum": 1.7175066471099854,
+              "minimum": -2.90134859085083,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 31434
+            }
+          },
+          {
+            "scope": "mesh_dsm",
+            "stage": "after_smoothing",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                169,
+                186
+              ],
+              "masked": 0,
+              "maximum": 1.7014490365982056,
+              "minimum": -2.802070140838623,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 31434
+            }
+          },
+          {
+            "groups": [
+              {
+                "masked": 3819,
+                "maximum": 0.5690000057220459,
+                "minimum": -1.100000023841858,
+                "nonfinite": 0,
+                "radius": 0.00576271,
+                "skipped_tiles": 0,
+                "tiles": 1,
+                "valid": 16
+              },
+              {
+                "masked": 3806,
+                "maximum": 0.6389999985694885,
+                "minimum": -1.100000023841858,
+                "nonfinite": 0,
+                "radius": 0.00814971,
+                "skipped_tiles": 0,
+                "tiles": 1,
+                "valid": 29
+              },
+              {
+                "masked": 3789,
+                "maximum": 1.7000000476837158,
+                "minimum": -1.100000023841858,
+                "nonfinite": 0,
+                "radius": 0.0115254,
+                "skipped_tiles": 0,
+                "tiles": 1,
+                "valid": 46
+              }
+            ],
+            "scope": "dsm",
+            "stage": "renderdem_tiles"
+          },
+          {
+            "scope": "dsm",
+            "stage": "tiles_vrt",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                59,
+                65
+              ],
+              "masked": 3789,
+              "maximum": 1.7000000476837158,
+              "minimum": -1.100000023841858,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 46
+            }
+          },
+          {
+            "scope": "dsm",
+            "stage": "small_before_fill",
+            "summary": {
+              "constant": true,
+              "dimensions": [
+                5,
+                6
+              ],
+              "masked": 29,
+              "maximum": -1.0479999780654907,
+              "minimum": -1.0479999780654907,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "DSM baseline",
+      "data": {
+        "case": "repeat_2",
+        "cloud_counts": {
+          "filtered": 386,
+          "georeferenced": 386,
+          "input": 387
+        },
+        "dsm": {
+          "dimensions": [
+            60,
+            89
+          ],
+          "masked_pixels": null,
+          "maximum": -1.048,
+          "minimum": -1.048,
+          "valid_pixels": null
+        },
+        "last_stage": "odm_orthophoto",
+        "reason": "dsm_constant",
+        "returncode": 0,
+        "validation": "failed"
+      }
+    },
+    {
+      "title": "DSM trace aggregate",
+      "data": {
+        "case": "repeat_1",
+        "traces": [
+          {
+            "scope": "dsm",
+            "stage": "small_after_fill",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                6,
+                5
+              ],
+              "masked": 0,
+              "maximum": 1.4620000123977661,
+              "minimum": 0.4560000002384186,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 30
+            }
+          },
+          {
+            "scope": "dsm",
+            "stage": "merged_vrt",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                60,
+                50
+              ],
+              "masked": 0,
+              "maximum": 1.9160000085830688,
+              "minimum": -0.00800000037997961,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 3000
+            }
+          },
+          {
+            "scope": "dsm",
+            "stage": "before_smoothing",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                60,
+                50
+              ],
+              "masked": 0,
+              "maximum": 1.9160000085830688,
+              "minimum": -0.00800000037997961,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 3000
+            }
+          },
+          {
+            "scope": "dsm",
+            "stage": "after_smoothing",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                60,
+                50
+              ],
+              "masked": 0,
+              "maximum": 1.4404000043869019,
+              "minimum": 0.36500000953674316,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 3000
+            }
+          },
+          {
+            "scope": "dsm",
+            "stage": "before_crop",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                60,
+                50
+              ],
+              "masked": 0,
+              "maximum": 1.4404000043869019,
+              "minimum": 0.36500000953674316,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 3000
+            }
+          },
+          {
+            "scope": "dsm",
+            "stage": "after_crop",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                95,
+                138
+              ],
+              "masked": 10120,
+              "maximum": 1.4404000043869019,
+              "minimum": 0.36500000953674316,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 2990
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "DSM trace aggregate",
+      "data": {
+        "case": "repeat_1",
+        "traces": [
+          {
+            "groups": [
+              {
+                "masked": 18226,
+                "maximum": 1.9442260265350342,
+                "minimum": -0.04284030199050903,
+                "nonfinite": 0,
+                "radius": 0.015708,
+                "skipped_tiles": 0,
+                "tiles": 1,
+                "valid": 10634
+              },
+              {
+                "masked": 17580,
+                "maximum": 1.9442260265350342,
+                "minimum": -0.056952036917209625,
+                "nonfinite": 0,
+                "radius": 0.0222144,
+                "skipped_tiles": 0,
+                "tiles": 1,
+                "valid": 11280
+              },
+              {
+                "masked": 16887,
+                "maximum": 1.9442260265350342,
+                "minimum": -0.056952036917209625,
+                "nonfinite": 0,
+                "radius": 0.0314159,
+                "skipped_tiles": 0,
+                "tiles": 1,
+                "valid": 11973
+              }
+            ],
+            "scope": "mesh_dsm",
+            "stage": "renderdem_tiles"
+          },
+          {
+            "scope": "mesh_dsm",
+            "stage": "tiles_vrt",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                185,
+                156
+              ],
+              "masked": 16887,
+              "maximum": 1.9442260265350342,
+              "minimum": -0.056952036917209625,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 11973
+            }
+          },
+          {
+            "scope": "mesh_dsm",
+            "stage": "small_before_fill",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                18,
+                15
+              ],
+              "masked": 157,
+              "maximum": 1.7936888933181763,
+              "minimum": 3.9977821870706975e-05,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 113
+            }
+          },
+          {
+            "scope": "mesh_dsm",
+            "stage": "small_after_fill",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                18,
+                15
+              ],
+              "masked": 0,
+              "maximum": 1.7936888933181763,
+              "minimum": 3.9977821870706975e-05,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 270
+            }
+          },
+          {
+            "scope": "mesh_dsm",
+            "stage": "merged_vrt",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                185,
+                156
+              ],
+              "masked": 0,
+              "maximum": 1.9442260265350342,
+              "minimum": -0.056952036917209625,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 28860
+            }
+          },
+          {
+            "scope": "mesh_dsm",
+            "stage": "before_smoothing",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                185,
+                156
+              ],
+              "masked": 0,
+              "maximum": 1.9442260265350342,
+              "minimum": -0.056952036917209625,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 28860
+            }
+          },
+          {
+            "scope": "mesh_dsm",
+            "stage": "after_smoothing",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                185,
+                156
+              ],
+              "masked": 0,
+              "maximum": 1.869767427444458,
+              "minimum": 0.018703998997807503,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 28860
+            }
+          },
+          {
+            "groups": [
+              {
+                "masked": 2607,
+                "maximum": 1.8459999561309814,
+                "minimum": 0.035999998450279236,
+                "nonfinite": 0,
+                "radius": 0.0015625,
+                "skipped_tiles": 0,
+                "tiles": 1,
+                "valid": 393
+              },
+              {
+                "masked": 2444,
+                "maximum": 1.9160000085830688,
+                "minimum": -0.00800000037997961,
+                "nonfinite": 0,
+                "radius": 0.00220971,
+                "skipped_tiles": 0,
+                "tiles": 1,
+                "valid": 556
+              },
+              {
+                "masked": 2308,
+                "maximum": 1.9160000085830688,
+                "minimum": 0.0020000000949949026,
+                "nonfinite": 0,
+                "radius": 0.003125,
+                "skipped_tiles": 0,
+                "tiles": 1,
+                "valid": 692
+              }
+            ],
+            "scope": "dsm",
+            "stage": "renderdem_tiles"
+          },
+          {
+            "scope": "dsm",
+            "stage": "tiles_vrt",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                60,
+                50
+              ],
+              "masked": 2308,
+              "maximum": 1.9160000085830688,
+              "minimum": -0.00800000037997961,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 692
+            }
+          },
+          {
+            "scope": "dsm",
+            "stage": "small_before_fill",
+            "summary": {
+              "constant": false,
+              "dimensions": [
+                6,
+                5
+              ],
+              "masked": 25,
+              "maximum": 1.4620000123977661,
+              "minimum": 0.4560000002384186,
+              "nonfinite": 0,
+              "scan_skipped": false,
+              "valid": 5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "title": "DSM baseline",
+      "data": {
+        "case": "repeat_1",
+        "cloud_counts": {
+          "filtered": 111308,
+          "georeferenced": 111308,
+          "input": 111628
+        },
+        "dsm": {
+          "dimensions": [
+            95,
+            138
+          ],
+          "masked_pixels": 10120,
+          "maximum": 1.44,
+          "minimum": 0.365,
+          "valid_pixels": 2990
+        },
+        "last_stage": "odm_orthophoto",
+        "reason": "none",
+        "returncode": 0,
+        "validation": "passed"
+      }
+    },
+    {
+      "title": "DSM study identities",
+      "data": {
+        "fpcfilter_sha256": "94a19b3f67b88be3977d05860d60b1bc43795c2430cf034a4f4f5e9fa664e1f9",
+        "lock_sha256": "6f9c6beb7a338fa32598cd6c6c62e5979ba2b58c603bef254c718b73d37e38ab",
+        "odm_sha256": "86c00b12bd2e1c785aae57d802bcc40fdb3914d9153dc0e2aff8647de05eb5ef",
+        "openmvs_sha256": "52102c38b25643081fe5bb84f550b9a802713d28f5b09f896943c2124b626360",
+        "opensfm_sha256": "f942361327cb0a824c60fa5d58f01d4444976c89b5d603176983b36de6679c82",
+        "private_dem_overlay": true
+      }
+    },
+    {
+      "title": "DSM study status",
+      "data": {
+        "phase": "repeat_2_baseline_pipeline",
+        "reason": "dsm_constant"
+      }
+    }
+  ],
+  "limitations": [
+    "Both ODM processes exited zero; first DSM passed the structural validator and second was constant and failed it. The study stopped before spacing replays.",
+    "Second final DSM had one valid sample in the downsampled pre-fill raster and constant post-fill raster; the merged and pre-smoothing rasters were nonconstant, but the post-smoothing raster was constant. Aggregates alone do not prove the full causal mechanism or explain prior runs.",
+    "Valid pixel counts are within raster rectangles, not surveyed footprint coverage; no independent accuracy, usability or repeatability conclusion."
+  ]
+}

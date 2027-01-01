@@ -1,0 +1,95 @@
+{
+  "candidate_sha256": "288b33bd8a2ca406eae57888939f1e68aefca81df0b7c281c1df8bfa0089f3d4",
+  "comparison_completed": false,
+  "failure": {
+    "error_type": "ScaffoldError",
+    "phase": "boruszyn_dense_pipeline"
+  },
+  "geometry": [
+    {
+      "case": "repeat_1",
+      "geometry": {
+        "openmvs_scene": {
+          "bytes": 1066514,
+          "present": true,
+          "scope": "Serialized input size only, not parsed views, geometry or content equivalence"
+        },
+        "sparse": {
+          "camera_center_axis_spans": [
+            0.33554731733628407,
+            0.18330715075357967,
+            0.4427991524749686
+          ],
+          "camera_models": 1,
+          "camera_to_sparse_centroid_distance": {
+            "max": 0.4907845223824959,
+            "median": 0.334574194802465,
+            "min": 0.13795707047255326
+          },
+          "components": 1,
+          "image_dimensions": [
+            [
+              4608,
+              3456
+            ]
+          ],
+          "nearest_camera_distance": {
+            "max": 0.11326213276174447,
+            "median": 0.029398418056251346,
+            "min": 0.007796486450686812
+          },
+          "points": 19835,
+          "present": true,
+          "scope": "Coordinate-system units unverified; distributions are not alignment, accuracy or input-equivalence tests",
+          "shots": 46,
+          "sparse_point_axis_spans": [
+            1480.7696200830987,
+            954.2650057758452,
+            3766.048841659309
+          ]
+        },
+        "undistorted": {
+          "camera_center_axis_spans": [
+            0.3355473173362852,
+            0.18330715075357978,
+            0.4427991524749686
+          ],
+          "camera_models": 1,
+          "camera_to_sparse_centroid_distance": {
+            "max": 0.4907845223824966,
+            "median": 0.3345741948024646,
+            "min": 0.13795707047255326
+          },
+          "components": 1,
+          "image_dimensions": [
+            [
+              4608,
+              3456
+            ]
+          ],
+          "nearest_camera_distance": {
+            "max": 0.11326213276174499,
+            "median": 0.029398418056251558,
+            "min": 0.007796486450686822
+          },
+          "points": 19835,
+          "present": true,
+          "scope": "Coordinate-system units unverified; distributions are not alignment, accuracy or input-equivalence tests",
+          "shots": 46,
+          "sparse_point_axis_spans": [
+            1480.7696200830987,
+            954.2650057758452,
+            3766.048841659309
+          ]
+        },
+        "undistorted_images": {
+          "directory_present": true,
+          "file_count": 46
+        }
+      }
+    }
+  ],
+  "result": "failure",
+  "run_url": "https://github.com/Archont561/ODM-conda/actions/runs/53050230311",
+  "scope": "Only first project produced a geometry annotation; exact failure cause is not present in sanitized annotations. The pipeline stops on failure. Scene size does not parse its views or geometry. Coordinates units and accuracy unverified; ranges and centroid are susceptible to outliers. No imagery, cloud, raster, package or raw logs uploaded."
+}

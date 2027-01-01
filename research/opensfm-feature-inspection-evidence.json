@@ -1,0 +1,311 @@
+{
+  "results": {
+    "OpenSfM feature distribution": {
+      "all_features": {
+        "grid_top_to_bottom": [
+          [
+            807,
+            184,
+            442
+          ],
+          [
+            605,
+            596,
+            577
+          ],
+          [
+            664,
+            502,
+            563
+          ]
+        ],
+        "outside_image": 0,
+        "total": 4940
+      },
+      "dataset_commit": "9220acfdca75cc5e2dd6d27fe48550c5ae0877f2",
+      "image": "IMG_0455.jpg",
+      "nonempty_pair_matches": {
+        "IMG_0454.jpg": {
+          "grid_top_to_bottom": [
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              23,
+              0,
+              0
+            ]
+          ],
+          "outside_image": 0,
+          "total": 24
+        },
+        "IMG_0456.jpg": {
+          "grid_top_to_bottom": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              39,
+              4,
+              0
+            ]
+          ],
+          "outside_image": 0,
+          "total": 44
+        }
+      },
+      "package_sha256": "decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a",
+      "scope": "3x3 image-grid counts of detected features, track observations and saved nonempty pair matches; not proof of match correctness, overlap or cause",
+      "tracked_features": {
+        "grid_top_to_bottom": [
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            57,
+            4,
+            0
+          ]
+        ],
+        "outside_image": 0,
+        "total": 63
+      }
+    },
+    "OpenSfM registration diagnostics": {
+      "attempted_pairs": 276,
+      "component_shot_counts": [
+        20,
+        3
+      ],
+      "cross_reconstruction_nonempty_pairs": [
+        [
+          "IMG_0451.jpg",
+          "IMG_0452.jpg",
+          415
+        ],
+        [
+          "IMG_0451.jpg",
+          "IMG_0453.jpg",
+          125
+        ],
+        [
+          "IMG_0452.jpg",
+          "IMG_0456.jpg",
+          80
+        ],
+        [
+          "IMG_0453.jpg",
+          "IMG_0456.jpg",
+          146
+        ],
+        [
+          "IMG_0454.jpg",
+          "IMG_0456.jpg",
+          209
+        ]
+      ],
+      "dataset_commit": "9220acfdca75cc5e2dd6d27fe48550c5ae0877f2",
+      "features_max": 5938,
+      "features_min": 4753,
+      "image_count": 24,
+      "images": 24,
+      "largest_shot_count": 20,
+      "match_graph_components": [
+        [
+          "IMG_0446.jpg",
+          "IMG_0447.jpg",
+          "IMG_0448.jpg",
+          "IMG_0449.jpg",
+          "IMG_0450.jpg",
+          "IMG_0451.jpg",
+          "IMG_0452.jpg",
+          "IMG_0453.jpg",
+          "IMG_0454.jpg",
+          "IMG_0455.jpg",
+          "IMG_0456.jpg",
+          "IMG_0457.jpg",
+          "IMG_0458.jpg",
+          "IMG_0459.jpg",
+          "IMG_0460.jpg",
+          "IMG_0461.jpg",
+          "IMG_0462.jpg",
+          "IMG_0463.jpg",
+          "IMG_0464.jpg",
+          "IMG_0465.jpg",
+          "IMG_0466.jpg",
+          "IMG_0467.jpg",
+          "IMG_0468.jpg",
+          "IMG_0469.jpg"
+        ]
+      ],
+      "matching_gps_distance": 0,
+      "nonempty_pairs": 63,
+      "package_sha256": "decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a",
+      "point_count": 12771,
+      "possible_pairs": 276,
+      "reconstruction_components": [
+        [
+          "IMG_0446.jpg",
+          "IMG_0447.jpg",
+          "IMG_0448.jpg",
+          "IMG_0449.jpg",
+          "IMG_0450.jpg",
+          "IMG_0451.jpg",
+          "IMG_0456.jpg",
+          "IMG_0457.jpg",
+          "IMG_0458.jpg",
+          "IMG_0459.jpg",
+          "IMG_0460.jpg",
+          "IMG_0461.jpg",
+          "IMG_0462.jpg",
+          "IMG_0463.jpg",
+          "IMG_0464.jpg",
+          "IMG_0465.jpg",
+          "IMG_0466.jpg",
+          "IMG_0467.jpg",
+          "IMG_0468.jpg",
+          "IMG_0469.jpg"
+        ],
+        [
+          "IMG_0452.jpg",
+          "IMG_0453.jpg",
+          "IMG_0454.jpg"
+        ]
+      ],
+      "reconstructions": 2,
+      "registered_unique_images": 23,
+      "scope": "OpenSfM sparse reconstruction; pair records do not measure physical overlap or accuracy",
+      "unregistered": [
+        "IMG_0455.jpg"
+      ],
+      "unregistered_feature_counts": {
+        "IMG_0455.jpg": 4940
+      },
+      "unregistered_nonempty_pair_counts": {
+        "IMG_0455.jpg": 2
+      }
+    },
+    "OpenSfM resection diagnostics": {
+      "camera_ids": [
+        "v2 canon powershot elph 300 hs 4000 3000 brown 0.6938"
+      ],
+      "components": [
+        {
+          "common_3d_tracks": 0,
+          "points": 11054,
+          "posthoc_resection": {
+            "num_common_points": 0
+          },
+          "posthoc_resection_accepted": false,
+          "shots": 20
+        },
+        {
+          "common_3d_tracks": 1,
+          "points": 1717,
+          "posthoc_resection": {
+            "num_common_points": 1
+          },
+          "posthoc_resection_accepted": false,
+          "shots": 3
+        }
+      ],
+      "dataset_commit": "9220acfdca75cc5e2dd6d27fe48550c5ae0877f2",
+      "exif": {
+        "camera": "v2 canon powershot elph 300 hs 4000 3000 brown 0.6938",
+        "focal_ratio": 0.6938169614044146,
+        "height": 3000,
+        "orientation": 1,
+        "width": 4000
+      },
+      "image": "IMG_0455.jpg",
+      "package_sha256": "decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a",
+      "reconstruction_report": {
+        "bootstrap_attempts": 2,
+        "bootstrap_attempts_with_image": [],
+        "bootstrap_decisions": {
+          "Success": 2
+        },
+        "candidate_pairs": 48,
+        "not_reconstructed_images": [
+          "IMG_0455.jpg"
+        ],
+        "note": "Failed resection attempts are not recorded by the incremental grow report."
+      },
+      "resection_min_inliers": 10,
+      "resection_threshold": 0.004,
+      "scope": "Post-hoc on final models, not replay of failed incremental resection attempts; no positional accuracy claim.",
+      "track_observations": 63
+    },
+    "OpenSfM track trace": {
+      "coobserving_images": {
+        "IMG_0453.jpg": 1,
+        "IMG_0454.jpg": 24,
+        "IMG_0456.jpg": 44
+      },
+      "dataset_commit": "9220acfdca75cc5e2dd6d27fe48550c5ae0877f2",
+      "image": "IMG_0455.jpg",
+      "models": [
+        {
+          "already_triangulated_target_tracks": 0,
+          "eligible_but_not_in_model": 0,
+          "model_points": 11054,
+          "model_shots": 20,
+          "posthoc_triangulation_probe_failed": 0,
+          "posthoc_triangulation_probe_succeeded": 0,
+          "registered_view_count_histogram": {
+            "0": 19,
+            "1": 44
+          },
+          "tracks_with_at_least_two_registered_views": 0
+        },
+        {
+          "already_triangulated_target_tracks": 1,
+          "eligible_but_not_in_model": 0,
+          "model_points": 1717,
+          "model_shots": 3,
+          "posthoc_triangulation_probe_failed": 0,
+          "posthoc_triangulation_probe_succeeded": 0,
+          "registered_view_count_histogram": {
+            "0": 39,
+            "1": 23,
+            "2": 1
+          },
+          "tracks_with_at_least_two_registered_views": 1
+        }
+      ],
+      "package_sha256": "decbfa326b777d2f7ab84a49e5ba8b8a10e24526caaba004557a79077cbab28a",
+      "scope": "Post-hoc FULL triangulation using final model poses; not a record of historical rejection or a cause-specific failure diagnostic.",
+      "target_track_count": 63,
+      "track_length_histogram": {
+        "2": 57,
+        "3": 6
+      },
+      "triangulation_min_ray_angle": 1,
+      "triangulation_threshold": 0.006,
+      "triangulation_type": "FULL"
+    }
+  },
+  "run_url": "https://github.com/Archont561/ODM-conda/actions/runs/49246172003",
+  "scope": "Metadata-only 24-image test; image-grid aggregates do not establish feature correctness, physical overlap, accuracy, legal review or release readiness"
+}

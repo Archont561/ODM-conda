@@ -1,0 +1,340 @@
+{
+  "candidate_opensfm_sha256": "0e1ef3befb20e39175c9870a0fe96b15940ade04526a22bdab2c112a3c8c0d4c",
+  "cases_with_available_annotations": {
+    "repeat_1": {
+      "case": "repeat_1",
+      "clouds": {
+        "filtered_ply": {
+          "axis_spans": {
+            "x": 3.55386734,
+            "y": 3.580266237,
+            "z": 4.777525187
+          },
+          "point_count": 240,
+          "present": true
+        },
+        "georeferenced": {
+          "axis_spans": {
+            "x": 3.5540000000037253,
+            "y": 3.580000000074506,
+            "z": 4.776999999999999
+          },
+          "point_count": 240,
+          "present": true
+        },
+        "openmvs_ply": {
+          "axis_spans": {
+            "x": 3.55386734,
+            "y": 3.580266237,
+            "z": 4.777525187
+          },
+          "point_count": 240,
+          "present": true
+        },
+        "openmvs_visibility_filtered_ply": {
+          "axis_spans": {
+            "x": 3.55386734,
+            "y": 3.580266237,
+            "z": 4.777525187
+          },
+          "point_count": 240,
+          "present": true
+        },
+        "unfiltered_ply": {
+          "present": false
+        }
+      },
+      "dsm": {
+        "dimensions": [
+          88,
+          45
+        ],
+        "maximum": 2.454,
+        "maximum_equals_nodata": false,
+        "minimum": -0.662,
+        "minimum_equals_nodata": false,
+        "nodata": -9999.0,
+        "type": "Float32"
+      },
+      "dsm_validation": {
+        "bands": 1,
+        "coverage_scope": "Fraction of raster rectangle; not surveyed footprint coverage or a quality threshold",
+        "dimensions": [
+          88,
+          45
+        ],
+        "elevation_range": 3.11599999666214,
+        "masked_pixels": 3948,
+        "projected_crs": true,
+        "scope": "All raster pixels checked for finite unmasked values; no independent accuracy validation",
+        "unmasked_nonfinite": 0,
+        "valid_fraction_of_raster": 0.0030303030303030303,
+        "valid_pixels": 12
+      },
+      "dsm_validation_passed": true,
+      "sparse": {
+        "components": 1,
+        "points": 20167,
+        "shots": 46
+      },
+      "stage_log": {
+        "depthmap_resolution_px": 320,
+        "openmvs_oom_fallback": false,
+        "openmvs_visibility_fallback": false,
+        "renderdem": {
+          "classification": -1.0,
+          "decimation": 1.0,
+          "max_tiles": 23.0,
+          "radii": [
+            0.02,
+            0.028284271247461905,
+            0.04000000000000001
+          ],
+          "resolution": 0.2
+        }
+      }
+    }
+  },
+  "geometry": {
+    "repeat_1": {
+      "case": "repeat_1",
+      "geometry": {
+        "openmvs_scene": {
+          "bytes": 1077362,
+          "present": true,
+          "scope": "Serialized input size only, not parsed views, geometry or content equivalence"
+        },
+        "sparse": {
+          "camera_center_axis_spans": [
+            2.151666709803301,
+            1.4159133476249992,
+            2.3383737863384555
+          ],
+          "camera_models": 1,
+          "camera_to_sparse_centroid_distance": {
+            "max": 2.8538186031696147,
+            "median": 0.8484192547463372,
+            "min": 0.45900396856466047
+          },
+          "components": 1,
+          "image_dimensions": [
+            [
+              4608,
+              3456
+            ]
+          ],
+          "nearest_camera_distance": {
+            "max": 0.7930773386894581,
+            "median": 0.07368731257051106,
+            "min": 0.010102408204566633
+          },
+          "points": 20167,
+          "present": true,
+          "scope": "Coordinate-system units unverified; distributions are not alignment, accuracy or input-equivalence tests",
+          "shots": 46,
+          "sparse_point_axis_spans": [
+            20.840689032788397,
+            12.901302269242843,
+            28.989962348720738
+          ]
+        },
+        "undistorted": {
+          "camera_center_axis_spans": [
+            2.1516667098033007,
+            1.4159133476249992,
+            2.3383737863384555
+          ],
+          "camera_models": 1,
+          "camera_to_sparse_centroid_distance": {
+            "max": 2.8538186031696147,
+            "median": 0.8484192547463372,
+            "min": 0.45900396856466047
+          },
+          "components": 1,
+          "image_dimensions": [
+            [
+              4608,
+              3456
+            ]
+          ],
+          "nearest_camera_distance": {
+            "max": 0.7930773386894582,
+            "median": 0.07368731257051095,
+            "min": 0.010102408204566546
+          },
+          "points": 20167,
+          "present": true,
+          "scope": "Coordinate-system units unverified; distributions are not alignment, accuracy or input-equivalence tests",
+          "shots": 46,
+          "sparse_point_axis_spans": [
+            20.840689032788397,
+            12.901302269242843,
+            28.989962348720738
+          ]
+        },
+        "undistorted_images": {
+          "directory_present": true,
+          "file_count": 46
+        }
+      }
+    },
+    "repeat_2": {
+      "case": "repeat_2",
+      "geometry": {
+        "openmvs_scene": {
+          "bytes": 1001950,
+          "present": true,
+          "scope": "Serialized input size only, not parsed views, geometry or content equivalence"
+        },
+        "sparse": {
+          "camera_center_axis_spans": [
+            1.0409309074114261,
+            1.0899303968244953,
+            1.525542906873274
+          ],
+          "camera_models": 1,
+          "camera_to_sparse_centroid_distance": {
+            "max": 3.2387242280914257,
+            "median": 2.226841723006351,
+            "min": 1.6512442472758748
+          },
+          "components": 1,
+          "image_dimensions": [
+            [
+              4608,
+              3456
+            ]
+          ],
+          "nearest_camera_distance": {
+            "max": 0.6848755280280131,
+            "median": 0.08672331488447556,
+            "min": 0.01583665164698015
+          },
+          "points": 18184,
+          "present": true,
+          "scope": "Coordinate-system units unverified; distributions are not alignment, accuracy or input-equivalence tests",
+          "shots": 46,
+          "sparse_point_axis_spans": [
+            118.3400938507103,
+            439.73028671265877,
+            3147.270212632406
+          ]
+        },
+        "undistorted": {
+          "camera_center_axis_spans": [
+            1.0409309074114261,
+            1.0899303968244958,
+            1.5255429068732738
+          ],
+          "camera_models": 1,
+          "camera_to_sparse_centroid_distance": {
+            "max": 3.2387242280914257,
+            "median": 2.226841723006351,
+            "min": 1.6512442472758748
+          },
+          "components": 1,
+          "image_dimensions": [
+            [
+              4608,
+              3456
+            ]
+          ],
+          "nearest_camera_distance": {
+            "max": 0.6848755280280131,
+            "median": 0.08672331488447568,
+            "min": 0.01583665164698019
+          },
+          "points": 18184,
+          "present": true,
+          "scope": "Coordinate-system units unverified; distributions are not alignment, accuracy or input-equivalence tests",
+          "shots": 46,
+          "sparse_point_axis_spans": [
+            118.3400938507103,
+            439.73028671265877,
+            3147.270212632406
+          ]
+        },
+        "undistorted_images": {
+          "directory_present": true,
+          "file_count": 46
+        }
+      }
+    }
+  },
+  "instrumented_openmvs_sha256": "933ec1a283c0c7ae89bce663e8e7b241474fa74d940fd82f2e7b28534f36d259",
+  "result": "success",
+  "run_url": "https://github.com/Archont561/ODM-conda/actions/runs/53143592662",
+  "scope": "Two fresh reconstructions same installed instrumented prefix and settings; source modifications are counters only and may affect timing. No repeat_2 final cloud or raster aggregate annotation was returned; job success indicates validators did not fail but no further metrics are available here. Counts only, not geographic accuracy. Previous run discarded its intermediates; these cannot establish its crop impact. No raw logs or imagery, cloud, raster, binary, source data uploaded.",
+  "traces": {
+    "repeat_1": {
+      "case": "repeat_1",
+      "roi": {
+        "present": true,
+        "runs": [
+          {
+            "after": 240,
+            "applied": true,
+            "before": 433,
+            "requested": true
+          }
+        ]
+      },
+      "trace": {
+        "present": true,
+        "runs": [
+          {
+            "candidates": 613223,
+            "few_pixels": 612095,
+            "few_views": 257829,
+            "kept": 433,
+            "prior_guard_rejected": 695,
+            "probe_depth_mismatch": 1721794,
+            "probe_low_confidence": 3608,
+            "probe_nonpositive": 4992303,
+            "probe_normal": 31709,
+            "probe_outside": 351807,
+            "probe_reprojection": 302,
+            "probe_used": 2923198,
+            "seed_pixels": 3532800
+          }
+        ],
+        "scope": "Probe counts include recursive calls and overlap; candidate rejection categories can overlap. Instrumented build, not release binary."
+      }
+    },
+    "repeat_2": {
+      "case": "repeat_2",
+      "roi": {
+        "present": true,
+        "runs": [
+          {
+            "after": 110310,
+            "applied": true,
+            "before": 110611,
+            "requested": true
+          }
+        ]
+      },
+      "trace": {
+        "present": true,
+        "runs": [
+          {
+            "candidates": 2054744,
+            "few_pixels": 1889225,
+            "few_views": 346313,
+            "kept": 110611,
+            "prior_guard_rejected": 54908,
+            "probe_depth_mismatch": 8234144,
+            "probe_low_confidence": 4413,
+            "probe_nonpositive": 2257348,
+            "probe_normal": 827432,
+            "probe_outside": 11351836,
+            "probe_reprojection": 374402,
+            "probe_used": 13515053,
+            "seed_pixels": 3532800
+          }
+        ],
+        "scope": "Probe counts include recursive calls and overlap; candidate rejection categories can overlap. Instrumented build, not release binary."
+      }
+    }
+  }
+}

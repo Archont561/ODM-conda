@@ -1,0 +1,1198 @@
+{
+  "compiler": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+  "fixtures": {
+    "coincident_normals": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 24,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 24,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 24,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 24,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        }
+      },
+      "input_points": 24
+    },
+    "coincident_plain": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 24,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 24,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 24,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 24,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        }
+      },
+      "input_points": 24
+    },
+    "empty_normals": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        }
+      },
+      "input_points": 0
+    },
+    "empty_plain": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        }
+      },
+      "input_points": 0
+    },
+    "outlier_normals": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 30,
+              "retains_far_outlier": false,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 30,
+              "retains_far_outlier": false,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 30,
+              "retains_far_outlier": false,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 30,
+              "retains_far_outlier": false,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 30,
+              "retains_far_outlier": false,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 30,
+              "retains_far_outlier": false,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 30,
+              "retains_far_outlier": false,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 30,
+              "retains_far_outlier": false,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        }
+      },
+      "input_points": 31
+    },
+    "outlier_plain": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 30,
+              "retains_far_outlier": false,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 30,
+              "retains_far_outlier": false,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 30,
+              "retains_far_outlier": false,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 30,
+              "retains_far_outlier": false,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 30,
+              "retains_far_outlier": false,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 30,
+              "retains_far_outlier": false,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 30,
+              "retains_far_outlier": false,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 30,
+              "retains_far_outlier": false,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        }
+      },
+      "input_points": 31
+    },
+    "seventeen_normals": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 14,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 14,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 14,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 14,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 17,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 17,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 17,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 17,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        }
+      },
+      "input_points": 17
+    },
+    "seventeen_plain": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 14,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 14,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 14,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 14,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 17,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 17,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 17,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 17,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": true
+        }
+      },
+      "input_points": 17
+    },
+    "single_normals": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 1,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 1,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 1,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 1,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        }
+      },
+      "input_points": 1
+    },
+    "single_plain": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 1,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 1,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 1,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 1,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        }
+      },
+      "input_points": 1
+    },
+    "sixteen_normals": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 14,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 14,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 16,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 16,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        }
+      },
+      "input_points": 16
+    },
+    "sixteen_plain": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 14,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 14,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 16,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 16,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        }
+      },
+      "input_points": 16
+    },
+    "small_outlier_normals": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 15,
+              "retains_far_outlier": false,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": false,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 15,
+              "retains_far_outlier": false,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": false,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 16,
+              "retains_far_outlier": true,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": false,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 16,
+              "retains_far_outlier": true,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": false,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        }
+      },
+      "input_points": 16
+    },
+    "small_outlier_plain": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 15,
+              "retains_far_outlier": false,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": false,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 15,
+              "retains_far_outlier": false,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": false,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 16,
+              "retains_far_outlier": true,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": false,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 16,
+              "retains_far_outlier": true,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": false,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        }
+      },
+      "input_points": 16
+    },
+    "three_normals": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 2,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 2,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 3,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 3,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        }
+      },
+      "input_points": 3
+    },
+    "three_plain": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 2,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 2,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 3,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 3,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        }
+      },
+      "input_points": 3
+    },
+    "two_normals": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 2,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 2,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 2,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 2,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        }
+      },
+      "input_points": 2
+    },
+    "two_plain": {
+      "cases": {
+        "std1_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 2,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std1_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 2,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads1": {
+          "runs": {
+            "candidate": {
+              "output_points": 2,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        },
+        "std5_threads2": {
+          "runs": {
+            "candidate": {
+              "output_points": 2,
+              "retains_far_outlier": null,
+              "returncode": 0
+            },
+            "original": {
+              "output_points": 0,
+              "retains_far_outlier": null,
+              "returncode": 0
+            }
+          },
+          "same_records": false
+        }
+      },
+      "input_points": 2
+    }
+  },
+  "limitations": [
+    "Only fastoutlierfilter.hpp is verified again by experiment script; use independently verified source archive.",
+    "Candidate caps requested neighbors to input size, returns spacing zero for fewer than two points and retains exact threshold ties only for finite zero variance. These are proposed semantics, not an upstream-approved fix.",
+    "Spacing estimator RNG/OpenMP race, nonfinite inputs and production packaging are not addressed.",
+    "Fixtures are synthetic, not real imagery or clouds; full ODM, accuracy, coverage and correctness are not established.",
+    "The small-cloud outlier is retained at multiplier 5, demonstrating that avoiding an empty result does not guarantee adequate outlier removal."
+  ],
+  "purpose": "Local synthetic experiment only; candidate is not a packaging patch or release build.",
+  "settings": {
+    "crop": "disabled",
+    "meanK": 16,
+    "multipliers": [
+      1,
+      5
+    ],
+    "sampling": "disabled",
+    "threads": [
+      1,
+      2
+    ]
+  },
+  "source_archive_sha256": "fb303e298ad5e5f246a20095ce0992b97e0cf6605387df5fd3e2d930516025a8",
+  "source_header_sha256": "e5e1156438d3af7ce6edffc358d5ccd22a934651b9fb39660c8034f070fb12d8"
+}

@@ -1,0 +1,34 @@
+{
+  "diagnostic": {
+    "control_locations": 6,
+    "dataset_commit": "f8e9eaba1a195ebcaab902f100df1edc8534b421",
+    "failure": {
+      "case": "boruszyn",
+      "exit_code": 1,
+      "last_recognized_stage": "odm_filterpoints",
+      "oom_signature": false,
+      "segfault_signature": false,
+      "signals": {
+        "dem": false,
+        "dense": true,
+        "dependency_issue": false,
+        "exception": true,
+        "gcp_issue": false,
+        "missing_reconstruction": false,
+        "no_points": true,
+        "opensfm": true,
+        "orthophoto": false,
+        "resource_issue": false
+      }
+    },
+    "image_count": 46,
+    "inconsistent_height_locations": 1,
+    "original_gcp_unchanged": true,
+    "returncode": 1
+  },
+  "fresh_candidate_sha256": "a43e5069841de780c140f1bbd69f57bc1b2a64293bc8604cb5f6f129611481d5",
+  "job_conclusion": "failure",
+  "planned_comparisons_completed": false,
+  "run_url": "https://github.com/Archont561/ODM-conda/actions/runs/50324658420",
+  "scope": "Single fresh private CPU baseline failed before the no-gapfill and low-quality comparisons. The no-points flag scans the complete log and is not necessarily the exact exception at the last stage. No raw logs, imagery, cloud, raster or package uploaded. Not evidence of surveyed accuracy, full ODM, rights or release readiness."
+}

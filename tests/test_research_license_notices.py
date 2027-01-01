@@ -57,3 +57,16 @@ def test_committed_psutil_notice_is_byte_pinned():
 
     notice = ROOT / 'research/notices/psutil-2021-BSD-3-Clause.txt'
     assert hashlib.sha256(notice.read_bytes()).hexdigest() == PSUTIL_NOTICE_SHA256
+
+
+def test_prepared_opensfm_historical_notice_evidence_is_pinned():
+    from common import ROOT
+
+    expected = {
+        'mapillary-opensfm-2019-BSD-2-Clause.txt': '541dafb605fb0f23df51c92cd6c8970a4d10d5e7bb7be9e6f91df798d997ec9e',
+        'opensfm-openmvs-README.opensfm.txt': '92939dfef2397588f3f7969b991b8b70a1d7eaaf43dac55d21a696d507bb0c39',
+    }
+    for name, digest in expected.items():
+        notice = ROOT / 'research/notices' / name
+        assert not notice.is_symlink()
+        assert hashlib.sha256(notice.read_bytes()).hexdigest() == digest

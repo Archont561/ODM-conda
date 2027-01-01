@@ -1,0 +1,32 @@
+{
+  "generator_reference_only": {
+    "sha256": "0da673e74a7ffc7b3a3c68ace85ea521dee5cb7c25063d24a5cc4957a6b1714c",
+    "size": 2120
+  },
+  "inputs": {
+    "additions": {
+      "sha256": "4e08c335d8341e67abdef2db967f95651a7ea02362fc639be3b477040077e610",
+      "size": 34
+    },
+    "alicevision": {
+      "sha256": "86969c1eed031294065f65d94a49d83560f78c7524f18a04eee24dbce3fc316e",
+      "size": 366193
+    },
+    "opensfm_json": {
+      "sha256": "ecc564167bb1e7f01648094a5a9a1a3f43d7b00b3bd9afa0afca2913fd2620d8",
+      "size": 118478
+    },
+    "target": {
+      "sha256": "45e7b0ed2d9978ae236ae522497514ded59ffd83f76bc0180555a36b2562fa31",
+      "size": 483328
+    }
+  },
+  "local_sqlite_version": "3.54.1",
+  "logical_dump_equal": true,
+  "replayed_rows": 7523,
+  "rows_and_insertion_order_equal": true,
+  "schema_version": 1,
+  "scope": "offline reimplementation; metadata only; no historical execution, byte reproduction or rights claim",
+  "target_rows": 7523,
+  "target_sqlite_header_version": 3039004
+}
