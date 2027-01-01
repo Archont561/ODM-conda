@@ -940,3 +940,43 @@ also do not determine whether the crop is geographically correct or why
 fusion output varies. Controls, including the known height inconsistency,
 were unchanged. No imagery, cloud, raster, package, source data or raw log
 was uploaded. [Aggregate evidence](odm-boruszyn-roi-evidence.json).
+
+### ROI derivation and input geometry trace
+
+Pinned OpenMVS source `0aebb63a7dc72f2831615b441fdf2f474d7a0ea0`
+shows `DensifyPointCloud` attempts `EstimateROI` when the scene is not already
+bounded and the configured ROI scale is positive. Estimation uses the sparse
+cloud, camera poses and robust point weights; it chooses a fitted orientation
+and checks weighted coverage before accepting a box. This describes the code
+path, not the exact fit variant or correctness of any individual ROI.
+
+[Run 53162252443](https://github.com/Archont561/ODM-conda/actions/runs/53162252443)
+stopped in the first case at `odm_filterpoints`, with an empty-cloud
+signature; repeat 2 was not run. The first DensifyPointCloud invocation
+reported no initial bounding box, an ROI estimation attempt, and a bounded
+scene afterwards. The resulting initial ROI contained 16,016 of 18,998
+finite sparse points (~84.3%) and 40 of 46 valid camera centers. Its side
+lengths in ROI-oriented axes were approximately [2.874, 2.204, 7.941];
+the sparse-point extrema spans in the same axes were [35.182, 15.817,
+119.418], and camera-center spans were [21.038, 9.619, 5.728]. Coordinates
+were not exported. These are unverified scene units and extrema are highly
+outlier-sensitive; a camera center outside a surface ROI is not in itself an
+error. Box containment is not weighted coverage or surveyed accuracy.
+
+Fusion kept 65 points; ROI cropping was requested and applied, leaving 16.
+Both the first OpenMVS PLY and the later visibility-filtered PLY had 16
+points; the ODM-filtered PLY was readable and empty. This directly observes
+the 65→16→0 loss in this one new reconstruction, not the earlier run's
+346→15 loss or a root cause for low fusion support. A second ROI-input
+record came from a subsequent invocation on an already bounded scene and
+should not be mistaken for an independent reconstruction.
+
+The full OpenSfM candidate SHA256 was
+`a458a7c4a64edd5dde761e6b0554a6b751e4f6ac1254fcc58d56f0cf86f94d97`;
+the private instrumented OpenMVS package SHA256 was
+`7cb47a6fae5c08d17633296ed9747a5b5c5e36dd0801b17624f9b8cc0fe4f761`.
+Instrumented builds may affect timing and are not release candidates. The
+known inconsistent GCP height remains unchanged. No imagery, source data,
+clouds, rasters, packages or raw logs were uploaded. No independent accuracy,
+rights or release validation is claimed.
+[Sanitized metadata](odm-boruszyn-roi-input-evidence.json).

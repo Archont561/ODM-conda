@@ -1,0 +1,164 @@
+{
+  "candidate_opensfm_sha256": "a458a7c4a64edd5dde761e6b0554a6b751e4f6ac1254fcc58d56f0cf86f94d97",
+  "diagnostic": {
+    "case": "repeat_1",
+    "control_locations": 6,
+    "dataset_commit": "f8e9eaba1a195ebcaab902f100df1edc8534b421",
+    "failure": {
+      "case": "repeat_1",
+      "exit_code": 1,
+      "last_recognized_stage": "odm_filterpoints",
+      "oom_signature": false,
+      "segfault_signature": false,
+      "signals": {
+        "dem": false,
+        "dense": true,
+        "dependency_issue": false,
+        "exception": true,
+        "gcp_issue": false,
+        "missing_reconstruction": false,
+        "no_points": true,
+        "opensfm": true,
+        "orthophoto": false,
+        "resource_issue": false
+      }
+    },
+    "image_count": 46,
+    "inconsistent_height_locations": 1,
+    "original_gcp_unchanged": true,
+    "returncode": 1,
+    "stage_clouds": {
+      "filtered_ply": {
+        "empty": true,
+        "pdal_read_ok": true,
+        "point_count": 0,
+        "present": true
+      },
+      "georeferenced": {
+        "present": false
+      },
+      "openmvs_ply": {
+        "axis_spans": {
+          "x": 1.1538677216000002,
+          "y": 1.5261940362000002,
+          "z": 0.9672716849999998
+        },
+        "pdal_read_ok": true,
+        "point_count": 16,
+        "present": true
+      },
+      "openmvs_visibility_filtered_ply": {
+        "axis_spans": {
+          "x": 1.1538677216000002,
+          "y": 1.5261940362000002,
+          "z": 0.9672716849999998
+        },
+        "pdal_read_ok": true,
+        "point_count": 16,
+        "present": true
+      },
+      "unfiltered_ply": {
+        "present": false
+      }
+    },
+    "stage_detail": {
+      "last_recognized_stage": "odm_filterpoints",
+      "stage_local_signatures": {
+        "empty_point_cloud": true,
+        "filter_error": false,
+        "killed": false,
+        "missing_file": false,
+        "no_dense_point_cloud": false,
+        "no_points": false,
+        "out_of_memory": false,
+        "segfault": false,
+        "traceback": false
+      }
+    }
+  },
+  "failure": {
+    "error_type": "ScaffoldError",
+    "phase": "repeat_1_odm_failure_diagnostics"
+  },
+  "instrumented_openmvs_sha256": "7cb47a6fae5c08d17633296ed9747a5b5c5e36dd0801b17624f9b8cc0fe4f761",
+  "result": "failure",
+  "roi_trace": {
+    "case": "repeat_1",
+    "roi": {
+      "present": true,
+      "runs": [
+        {
+          "after": 16,
+          "applied": true,
+          "before": 65,
+          "requested": true
+        }
+      ]
+    },
+    "roi_input": {
+      "present": true,
+      "runs": [
+        {
+          "attempted": true,
+          "bounded": true,
+          "camera_x": 21.0377998,
+          "camera_y": 9.61877537,
+          "camera_z": 5.727561,
+          "cameras_count": 46,
+          "cameras_inside": 40,
+          "initially_bounded": false,
+          "roi_x": 2.87445426,
+          "roi_y": 2.2038722,
+          "roi_z": 7.94075489,
+          "sparse_count": 18998,
+          "sparse_inside": 16016,
+          "sparse_x": 35.1823807,
+          "sparse_y": 15.8166857,
+          "sparse_z": 119.417618
+        },
+        {
+          "attempted": false,
+          "bounded": true,
+          "camera_x": 21.0377998,
+          "camera_y": 9.61877537,
+          "camera_z": 5.727561,
+          "cameras_count": 46,
+          "cameras_inside": 40,
+          "initially_bounded": true,
+          "roi_x": 2.87445426,
+          "roi_y": 2.2038722,
+          "roi_z": 7.94075489,
+          "sparse_count": 16,
+          "sparse_inside": 16,
+          "sparse_x": 1.40013433,
+          "sparse_y": 1.12891674,
+          "sparse_z": 1.03332365
+        }
+      ],
+      "scope": "Box side lengths and extrema spans in ROI-oriented axes; unverified units, extrema outlier-sensitive, inside counts use initial unexpanded ROI. Not accuracy validation."
+    },
+    "trace": {
+      "present": true,
+      "runs": [
+        {
+          "candidates": 103489,
+          "few_pixels": 103250,
+          "few_views": 46307,
+          "kept": 65,
+          "prior_guard_rejected": 174,
+          "probe_depth_mismatch": 313571,
+          "probe_low_confidence": 756,
+          "probe_nonpositive": 3749298,
+          "probe_normal": 3730,
+          "probe_outside": 8721,
+          "probe_reprojection": 32,
+          "probe_used": 227036,
+          "seed_pixels": 3456000
+        }
+      ],
+      "scope": "Probe counts include recursive calls and overlap; candidate rejection categories can overlap. Instrumented build, not release binary."
+    }
+  },
+  "run_url": "https://github.com/Archont561/ODM-conda/actions/runs/53162252443",
+  "scope": "First independent project only; pipeline stopped at ODM filtering and repeat 2 did not run. First ROI input record is from first DensifyPointCloud invocation, second from subsequent invocation; box lengths and extrema spans in ROI axes have unverified units and are sensitive to outliers. Counts compare to initial unexpanded ROI and are not surveyed accuracy. Instrumentation is a private counter-only diagnostic, not a release binary; may affect timing. No imagery, source data, clouds, rasters, packages or raw logs uploaded."
+}
