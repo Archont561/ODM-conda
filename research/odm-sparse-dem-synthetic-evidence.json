@@ -1,0 +1,197 @@
+{
+  "cases": {
+    "clustered": {
+      "filled": {
+        "constant": true,
+        "different_from_seed": 0,
+        "dimensions": [
+          5,
+          6
+        ],
+        "maximum": 10.0,
+        "minimum": 10.0,
+        "valid": 30
+      },
+      "filtered": {
+        "constant": false,
+        "different_from_seed": 5,
+        "dimensions": [
+          59,
+          65
+        ],
+        "maximum": 21.0,
+        "minimum": 10.0,
+        "valid": 3835
+      },
+      "merged": {
+        "constant": false,
+        "different_from_seed": 45,
+        "dimensions": [
+          59,
+          65
+        ],
+        "maximum": 65.0,
+        "minimum": 10.0,
+        "valid": 3835
+      },
+      "original": {
+        "constant": false,
+        "different_from_seed": 45,
+        "dimensions": [
+          59,
+          65
+        ],
+        "maximum": 65.0,
+        "minimum": 10.0,
+        "valid": 46
+      },
+      "small": {
+        "constant": true,
+        "different_from_seed": 0,
+        "dimensions": [
+          5,
+          6
+        ],
+        "maximum": 10.0,
+        "minimum": 10.0,
+        "valid": 1
+      }
+    },
+    "isolated": {
+      "filled": {
+        "constant": true,
+        "different_from_seed": 0,
+        "dimensions": [
+          5,
+          6
+        ],
+        "maximum": 10.0,
+        "minimum": 10.0,
+        "valid": 30
+      },
+      "filtered": {
+        "constant": true,
+        "different_from_seed": 0,
+        "dimensions": [
+          59,
+          65
+        ],
+        "maximum": 10.0,
+        "minimum": 10.0,
+        "valid": 3835
+      },
+      "merged": {
+        "constant": false,
+        "different_from_seed": 45,
+        "dimensions": [
+          59,
+          65
+        ],
+        "maximum": 65.0,
+        "minimum": 10.0,
+        "valid": 3835
+      },
+      "original": {
+        "constant": false,
+        "different_from_seed": 45,
+        "dimensions": [
+          59,
+          65
+        ],
+        "maximum": 65.0,
+        "minimum": 10.0,
+        "valid": 46
+      },
+      "small": {
+        "constant": true,
+        "different_from_seed": 0,
+        "dimensions": [
+          5,
+          6
+        ],
+        "maximum": 10.0,
+        "minimum": 10.0,
+        "valid": 1
+      }
+    },
+    "two_anchors": {
+      "filled": {
+        "constant": false,
+        "different_from_seed": 21,
+        "dimensions": [
+          5,
+          6
+        ],
+        "maximum": 21.0,
+        "minimum": 10.0,
+        "valid": 30
+      },
+      "filtered": {
+        "constant": false,
+        "different_from_seed": 3031,
+        "dimensions": [
+          59,
+          65
+        ],
+        "maximum": 21.0,
+        "minimum": 10.0,
+        "valid": 3835
+      },
+      "merged": {
+        "constant": false,
+        "different_from_seed": 3024,
+        "dimensions": [
+          59,
+          65
+        ],
+        "maximum": 65.0,
+        "minimum": 10.0,
+        "valid": 3835
+      },
+      "original": {
+        "constant": false,
+        "different_from_seed": 45,
+        "dimensions": [
+          59,
+          65
+        ],
+        "maximum": 65.0,
+        "minimum": 10.0,
+        "valid": 46
+      },
+      "small": {
+        "constant": false,
+        "different_from_seed": 1,
+        "dimensions": [
+          5,
+          6
+        ],
+        "maximum": 21.0,
+        "minimum": 10.0,
+        "valid": 2
+      }
+    }
+  },
+  "fastrasterfilter_source_commit": "c5d6c074619e573f641c808f9bdd9d431a0b7e4b",
+  "filter_binary_sha256": "e0a833e5f3d5a4e54864502b7c6369280a5e705ca6b12ce9c8bc7f095e6a2be8",
+  "filter_build": "Local direct g++ build from digest-verified upstream source, not the published package; linked against pixi odm-dev GDAL.",
+  "gdal_version": "GDAL 3.12.2 \"Chicoutimi\", released 2026/02/03",
+  "limitations": [
+    "Synthetic layouts and values are not recovered from the private raster; observed similarity does not prove the same spatial cause in that run.",
+    "Controls change sample layout and/or anchor count, and are not production fixes or a coverage or accuracy evaluation.",
+    "GDAL CLI fill-nodata is used as a local surrogate for the pinned ODM Python wrapper around GDAL FillNodata; runtime and build differ from hosted package."
+  ],
+  "parameters": {
+    "downsample": "gdal_translate default nearest, -outsize 10% 0",
+    "fill": "gdal raster fill-nodata defaults (inverse-distance, max distance 100, zero smoothing)",
+    "filter": "fastrasterfilter radius 4, window size 512, one thread",
+    "merge": "gdalbuildvrt highest resolution bilinear, filled source first and sparse source last",
+    "size": [
+      59,
+      65
+    ],
+    "valid_original": 46
+  },
+  "source_archive_sha256": "0dbbb42c4ac63adce825447641b366db1566bffee5d45b3e5fdae757f565993e",
+  "type": "synthetic controlled experiment, not real raster"
+}
