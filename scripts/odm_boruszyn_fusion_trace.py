@@ -1,5 +1,6 @@
 """Private, pinned OpenMVS fusion instrumentation and fixed-vocabulary log parsing."""
 import hashlib
+import math
 import re
 from pathlib import Path
 
@@ -63,11 +64,87 @@ def instrument_text(text):
     return head + block + before + scene + after
 
 
+
+APP_SHA256 = 'b3b0ed0685bf4e2940fa05302fae3e7ab13bb33e5d2945fe8731a223168ab6a3'
+ROI_INPUT_FIELDS = ('initially_bounded', 'attempted', 'bounded', 'sparse_count', 'sparse_inside',
+                    'cameras_count', 'cameras_inside', 'roi_x', 'roi_y', 'roi_z',
+                    'sparse_x', 'sparse_y', 'sparse_z', 'camera_x', 'camera_y', 'camera_z')
+
+
+def instrument_app_text(text):
+    if hashlib.sha256(text.encode()).hexdigest() != APP_SHA256:
+        raise ScaffoldError('Unexpected OpenMVS app source digest')
+    anchor = '\tif (!scene.IsBounded() && OPT::fScaleROI > 0)\n'
+    if text.count(anchor) != 1:
+        raise ScaffoldError('Unexpected ROI source anchor')
+    text = text.replace(anchor, '\tconst bool trace_initial_bound = scene.IsBounded();\n'
+                        '\tconst bool trace_attempt = !trace_initial_bound && OPT::fScaleROI > 0;\n' + anchor, 1)
+    marker = '\tif (!OPT::strExportROIFileName.empty()) {\n'
+    if text.count(marker) != 1 or text.count('#include <boost/program_options.hpp>') != 1:
+        raise ScaffoldError('Unexpected ROI metadata anchor')
+    snippet = r"""
+	{
+		const bool bounded = scene.IsBounded();
+		unsigned long long sparseCount=0, sparseInside=0, cameraCount=0, cameraInside=0;
+		Eigen::Vector3f pmin=Eigen::Vector3f::Constant(std::numeric_limits<float>::max());
+		Eigen::Vector3f pmax=Eigen::Vector3f::Constant(-std::numeric_limits<float>::max());
+		Eigen::Vector3f cmin=pmin, cmax=pmax;
+		if (bounded) {
+			for (const auto& point : scene.pointcloud.points) {
+				const Eigen::Vector3f v(Cast<float>(point));
+				if (!v.allFinite()) continue;
+				++sparseCount;
+				if (scene.obb.Intersects(v)) ++sparseInside;
+				const Eigen::Vector3f q(scene.obb.m_rot * v);
+				pmin=pmin.cwiseMin(q); pmax=pmax.cwiseMax(q);
+			}
+			for (const auto& image : scene.images) {
+				if (!image.IsValid()) continue;
+				const Eigen::Vector3f v(Cast<float>(image.camera.C));
+				if (!v.allFinite()) continue;
+				++cameraCount;
+				if (scene.obb.Intersects(v)) ++cameraInside;
+				const Eigen::Vector3f q(scene.obb.m_rot * v);
+				cmin=cmin.cwiseMin(q); cmax=cmax.cwiseMax(q);
+			}
+		}
+		const Eigen::Vector3f ps(sparseCount ? Eigen::Vector3f(pmax-pmin) : Eigen::Vector3f::Zero());
+		const Eigen::Vector3f cs(cameraCount ? Eigen::Vector3f(cmax-cmin) : Eigen::Vector3f::Zero());
+		const Eigen::Vector3f es(bounded ? Eigen::Vector3f(scene.obb.m_ext*2.f) : Eigen::Vector3f::Zero());
+		std::fprintf(stderr, "BORUSZYN_ROI_INPUT_V1 initially_bounded=%u attempted=%u bounded=%u sparse_count=%llu sparse_inside=%llu cameras_count=%llu cameras_inside=%llu roi_x=%.9g roi_y=%.9g roi_z=%.9g sparse_x=%.9g sparse_y=%.9g sparse_z=%.9g camera_x=%.9g camera_y=%.9g camera_z=%.9g\n", (unsigned)trace_initial_bound, (unsigned)trace_attempt, (unsigned)bounded, sparseCount, sparseInside, cameraCount, cameraInside, es[0], es[1], es[2], ps[0], ps[1], ps[2], cs[0], cs[1], cs[2]);
+		std::fflush(stderr);
+	}
+"""
+    text = text.replace(marker, snippet + marker, 1)
+    return text.replace('#include <boost/program_options.hpp>', '#include <boost/program_options.hpp>\n#include <cstdio>\n#include <limits>', 1)
+
+
+def parse_roi_input_trace(text):
+    floating = r'([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)'
+    pieces = [re.escape(name) + (r'=([01])' if i < 3 else r'=(\d+)' if i < 7 else '='+floating)
+              for i, name in enumerate(ROI_INPUT_FIELDS)]
+    matches = re.findall(r'BORUSZYN_ROI_INPUT_V1 ' + r'\s+'.join(pieces), text)
+    rows = []
+    for values in matches:
+        row = {name: bool(int(v)) if i < 3 else int(v) if i < 7 else float(v)
+               for i, (name, v) in enumerate(zip(ROI_INPUT_FIELDS, values))}
+        if all(math.isfinite(row[name]) and row[name] >= 0 for name in ROI_INPUT_FIELDS[7:]):
+            rows.append(row)
+    return {'present': bool(rows), 'runs': rows,
+            'scope': 'Box side lengths and extrema spans in ROI-oriented axes; unverified units, extrema outlier-sensitive, inside counts use initial unexpanded ROI. Not accuracy validation.'}
+
+
 def instrument(source):
     path = Path(source)/'libs/MVS/SceneDensify.cpp'
     if path.is_symlink() or not path.is_file():
         raise ScaffoldError('Unsafe fusion source')
-    path.write_text(instrument_text(path.read_text()))
+    app = Path(source)/'apps/DensifyPointCloud/DensifyPointCloud.cpp'
+    if app.is_symlink() or not app.is_file():
+        raise ScaffoldError('Unsafe ROI app source')
+    fusion = instrument_text(path.read_text())
+    roi_app = instrument_app_text(app.read_text())
+    path.write_text(fusion)
+    app.write_text(roi_app)
 
 
 def parse_trace(text):
