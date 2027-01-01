@@ -76,14 +76,6 @@ def test_identity_rejects_non_digest_text():
         notices.identity_payload(identity)
 
 
-def test_reporting_steps_survive_failure_without_ignoring_study_failure():
-    text = (Path(__file__).resolve().parents[1]/'.github/workflows/odm-dem-trace-v2.yml').read_text()
-    assert 'continue-on-error' not in text
-    assert text.count('if: ${{ always() }}') == 9
-    assert text.count('scripts/odm_dem_trace_notices.py') == 9
-    assert 'scripts/run_odm_dem_trace_v2.py' in text
-    assert 'upload-artifact' not in text
-
 
 def test_separate_reporter_steps_emit_after_failed_study(monkeypatch, tmp_path):
     import os

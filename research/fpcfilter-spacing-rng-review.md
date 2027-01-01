@@ -126,3 +126,7 @@ not overcome the per-step notice budget. The helper now tags scope and packs
 records, but a future workflow must allocate all notices per step and expose
 only allowlisted failure reasons. The failed workflow was not retried.
 [Sanitized attempt evidence](odm-dem-trace-attempt-evidence.json).
+
+### Isolated reporting trace (run 53189077433)
+
+The redesigned reporting returned separately scoped DSM aggregates after a failure. The first ODM baseline exited successfully and passed structural DSM validation, but the study stopped with `trace_incomplete`: the final DSM `small_after_fill` record was not recovered. Its cause is unknown; the private log was discarded. The second baseline and spacing comparisons did not run. See `research/odm-dem-trace-v2-evidence.json`. The nonconstant DSM and rectangle pixel counts do not establish footprint coverage, accuracy, or repeatability.
