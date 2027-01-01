@@ -1013,3 +1013,40 @@ heights remain unchanged. No imagery, cloud, raster, package, source data or
 raw log was uploaded. These results do not establish repeatability, usability,
 legal clearance or release readiness.
 [Aggregate evidence](odm-boruszyn-fpc-evidence.json).
+
+### Local small-cloud candidate experiment (not a package patch)
+
+`fpcfilter_small_cloud_experiment.py` verifies the pinned filter header and
+builds original and experimental executables from a separately verified source
+copy, with synthetic data only. The baseline is unmodified pinned source, not
+the installed package; the existing package patch affects radius sampling,
+which was disabled in this experiment. The prototype caps each neighbor request at
+the point count, returns without statistical filtering for fewer than two
+points (reporting spacing zero), and accepts a distance exactly at a finite
+threshold when the computed standard deviation is zero. The latter applies
+to degenerate clouds of any size, not only small clouds. It does not change
+any Conda recipe, distributed binary, owner gate or upstream source.
+
+With meanK 16, standard-deviation multiplier 1 or 5, one or two threads,
+and both no-normal ASCII and normal-bearing binary inputs, the original
+rejected all of the 16-point fixture while the candidate retained 14 at
+multiplier 1 and 16 at 5. Two-point and 24 coincident-point fixtures were
+fully retained by the candidate but emptied by the original; a one-point
+fixture was retained by the candidate. Empty inputs remained empty. On a
+31-point clustered fixture with a distant point, both variants returned 30
+matching records and removed that point in these tests; 17-point fixture
+records also matched. On a separate 16-point clustered fixture, the candidate
+removed the distant point at multiplier 1 but **retained it at multiplier 5**.
+The current original emptied that fixture under both settings. Avoiding an
+empty cloud is therefore not evidence that a result is clean or useful.
+
+The experiment verifies output records and attributes on these fixtures; it
+is not a real-data evaluation or proof of general correctness. In particular,
+zero spacing for fewer than two points is a proposed sentinel whose downstream
+semantics need review; nonfinite coordinates and the upstream shared RNG in
+its parallel spacing estimate are not resolved. The original discarded 16-point
+cloud cannot be replayed, and no conclusion is made about its precise cause.
+Before considering a production patch, review intended statistical and spacing
+semantics upstream, add broader real-cloud regression tests, and evaluate
+concurrency and downstream behavior. Keep fusion/ROI investigations separate.
+[Aggregate experiment results](fpcfilter-small-cloud-experiment.json).
