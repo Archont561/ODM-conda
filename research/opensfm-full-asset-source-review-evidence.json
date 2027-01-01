@@ -1,0 +1,50 @@
+{
+  "assets": [
+    {
+      "asset": "data/bow/bow_hahog_root_uchar_10000.npz",
+      "matches_historical_manifest": true,
+      "sha256": "474a88e67ea717acf96dd5d151df7a90724e84300153a339d1fdc23ba4133b7c",
+      "size": 4569140
+    },
+    {
+      "asset": "data/bow/bow_hahog_root_uchar_64.npz",
+      "matches_historical_manifest": true,
+      "sha256": "e2df17d92ebfba50fcbfc934e1805e474dd4095f5ed4e1cbeae1ef1caaeb3749",
+      "size": 33662
+    },
+    {
+      "asset": "data/sensor_data.json",
+      "matches_historical_manifest": true,
+      "sha256": "ecc564167bb1e7f01648094a5a9a1a3f43d7b00b3bd9afa0afca2913fd2620d8",
+      "size": 118478
+    },
+    {
+      "asset": "data/sensor_data_detailed.json",
+      "matches_historical_manifest": true,
+      "sha256": "25033c02e2dab83012a6c5377a30d146634bd96d8fbd9e5cda85bbdfbbf5dc60",
+      "size": 849985
+    },
+    {
+      "asset": "data/sensor_data.sqlite",
+      "matches_historical_manifest": true,
+      "sha256": "45e7b0ed2d9978ae236ae522497514ded59ffd83f76bc0180555a36b2562fa31",
+      "size": 483328
+    },
+    {
+      "asset": "data/sensor_data.readme.txt",
+      "matches_historical_manifest": true,
+      "sha256": "f46b641594d0a183c69554dbcdf47c2eae25a44fb9b7f1414a2b67ff8928bc1a",
+      "size": 1412
+    },
+    {
+      "asset": "data/camera_calibration.yaml",
+      "matches_historical_manifest": true,
+      "sha256": "98cce9327b2d00edd77bfa227b0c0ded436003b92d76a9b035b7a29060c1321a",
+      "size": 2812
+    }
+  ],
+  "historical_manifest_sha256": "5ad9d1c89a8f7ba7f23ecd92ffa841e7b844d3cb634d2f260c81991c30c68201",
+  "historical_package_sha256": "79f98f17e8d517d3cd9a22c7c77209e8e2b54dba5990286c69d318f17a74703f",
+  "scope": "source bytes compared with metadata of discarded historical research package; not rights or release approval",
+  "source_archive_sha256": "2bd9ec9ed20c5b426ff2808734e0a8849e2375038e378105f97128e48d704f8e"
+}
