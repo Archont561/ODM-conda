@@ -49,15 +49,19 @@ def raster_summary(path):
         dataset = None
 
 
-def trace_raster(stage, path):
+def trace_raster(stage, path, scope='unknown'):
     try:
-        record = {'stage': stage, 'summary': raster_summary(path)}
+        record = {'stage': stage, 'scope': safe_scope(scope), 'summary': raster_summary(path)}
     except Exception:
-        record = {'stage': stage, 'error': True}
+        record = {'stage': stage, 'scope': safe_scope(scope), 'error': True}
     print(PREFIX + json.dumps(record, sort_keys=True, allow_nan=False), flush=True)
 
 
-def trace_tiles(tiles):
+def safe_scope(scope):
+    return scope if scope in ('dsm', 'dtm', 'mesh_dsm') else 'unknown'
+
+
+def trace_tiles(tiles, scope='unknown'):
     try:
         groups = {}
         for tile in tiles:
@@ -77,7 +81,7 @@ def trace_tiles(tiles):
             if lo is not None:
                 group['minimum'] = lo if group['minimum'] is None else min(group['minimum'], lo)
                 group['maximum'] = hi if group['maximum'] is None else max(group['maximum'], hi)
-        record = {'stage': 'renderdem_tiles', 'groups': [groups[k] for k in sorted(groups)]}
+        record = {'stage': 'renderdem_tiles', 'scope': safe_scope(scope), 'groups': [groups[k] for k in sorted(groups)]}
     except Exception:
-        record = {'stage': 'renderdem_tiles', 'error': True}
+        record = {'stage': 'renderdem_tiles', 'scope': safe_scope(scope), 'error': True}
     print(PREFIX + json.dumps(record, sort_keys=True, allow_nan=False), flush=True)

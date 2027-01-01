@@ -62,3 +62,20 @@ def test_instrumentation_rejects_unexpected_digests_and_anchors(monkeypatch):
         instrument.instrument_commands('invalid')
     with pytest.raises(ScaffoldError):
         instrument.instrument_stage('invalid')
+
+
+def test_trace_scope_and_pack_notice_budget(monkeypatch, capsys):
+    monkeypatch.setattr(runtime, 'raster_summary', lambda _: runtime.scan(Raster()))
+    runtime.trace_raster('tiles_vrt', '/private', 'mesh_dsm')
+    runtime.trace_raster('after_crop', '/private', 'dsm')
+    records = instrument.parse_trace(capsys.readouterr().out)
+    assert [r['scope'] for r in records] == ['mesh_dsm', 'dsm']
+    chunks = instrument.pack_traces('repeat_1', records, limit=350)
+    assert len(chunks) == 2
+    assert all(len(c.encode()) <= 350 for c in chunks)
+    with pytest.raises(ValueError):
+        instrument.pack_traces('repeat_1', records, limit=10)
+    with pytest.raises(ValueError):
+        instrument.pack_traces('repeat_1', records, limit=350, max_parts=1)
+    runtime.trace_raster('tiles_vrt', '/private', '/path-not-allowed')
+    assert instrument.parse_trace(capsys.readouterr().out)[0]['scope'] == 'unknown'

@@ -1152,3 +1152,34 @@ tie rule. Future aggregate notices are now split into bounded records. No
 production binary or release gate changed.
 [Details](fpcfilter-spacing-rng-review.md) and
 [recovered evidence](odm-fpc-spacing-real-evidence.json).
+
+### Private DSM intermediate trace attempt: failed, cause unconfirmed
+
+[Run 53185045429](https://github.com/Archont561/ODM-conda/actions/runs/53185045429)
+failed during `repeat_1_baseline_pipeline` with a generic `ScaffoldError`.
+The exact reason and last ODM stage are unavailable: the private ODM log was
+not uploaded and hosted log download failed. No baseline case or spacing
+comparison annotation was returned, so do not infer that the prior constant
+DSM was reproduced or that the second reconstruction ran.
+
+Only four stage aggregates were returned. For an unlabelled DEM invocation,
+three render tile groups contained 255, 463 and 814 valid pixels; the
+67×53 tiles VRT had 814 valid pixels, while the 6×5 downsampled pre-fill
+raster had 8. The reported merged VRT had 3,551/3,551 valid pixels and a
+nonzero elevation range. These are intermediate raster-rectangle counts, not
+coverage or accuracy. Crucially, the initial probe did **not** tag whether a
+record was for the separate `mesh_dsm` used for 2.5D meshing or the final
+`dsm`; the pinned source calls the same DEM routine for both. The records
+therefore cannot identify where the previous final DSM became constant.
+Smoothing and crop results were not recovered.
+
+This step returned ten notices and two errors; issuing one notice per probe
+exhausted the available per-step notice visibility. The helper now tags
+`mesh_dsm`/`dsm`/`dtm` scopes and packs validated aggregates into bounded
+notices, but a future workflow must budget **all** notices per step and
+preserve an allowlisted failure reason. This corrects the earlier assumption
+that splitting by size alone was sufficient. The failed run was not retried.
+No production package or gate was changed, and no source data, images, clouds,
+rasters, packages or raw logs were uploaded. No cause, accuracy or release
+readiness is claimed.
+[Recovered aggregates](odm-dem-trace-attempt-evidence.json).

@@ -112,3 +112,17 @@ does not establish the cause of that DSM failure. No images, source datasets,
 clouds, rasters, packages, or raw logs were uploaded, and no production binary
 or release gate changed. No surveyed accuracy or release claim is made.
 [Recovered aggregate evidence](odm-fpc-spacing-real-evidence.json).
+
+### Follow-up attempt did not reach a recoverable spacing comparison
+
+The private DSM-intermediate run
+[53185045429](https://github.com/Archont561/ODM-conda/actions/runs/53185045429)
+failed in its first baseline with a generic `ScaffoldError`; exact cause and
+last ODM stage are unavailable. It did not return spacing-comparison
+annotations. Four intermediate raster notices were returned, but the probe
+did not distinguish the 2.5D mesh DSM from the final DSM. Ten notices and two
+errors surfaced in total; splitting records below 4,096 characters alone does
+not overcome the per-step notice budget. The helper now tags scope and packs
+records, but a future workflow must allocate all notices per step and expose
+only allowlisted failure reasons. The failed workflow was not retried.
+[Sanitized attempt evidence](odm-dem-trace-attempt-evidence.json).

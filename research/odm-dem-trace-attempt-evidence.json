@@ -1,0 +1,116 @@
+{
+  "conclusion": "failure",
+  "failure_annotation": {
+    "error_type": "ScaffoldError",
+    "phase": "repeat_1_baseline_pipeline"
+  },
+  "fpcfilter_package_sha256": "6f96f7e40acdcfb91935011c0e4ba428cc8257050c041efbdcd425069689b18f",
+  "limitations": [
+    "Exact failure cause and last actual ODM stage are unavailable: generic ScaffoldError during repeat_1_baseline_pipeline; raw process log was discarded and hosted log download failed.",
+    "No repeat-case or spacing comparison annotation was returned; the second reconstruction and spacing study cannot be claimed.",
+    "Only four intermediate trace notices were returned; ten notices total plus two errors appeared in this step. The remainder cannot be recovered from the annotations.",
+    "The original trace did not distinguish mesh_dsm from final dsm: render tiles and merged VRT may be from the 2.5D mesh preparation and must not be attributed to final DSM.",
+    "Probe only reads and reports raster-rectangle pixel aggregates and is not surveyed footprint coverage or accuracy.",
+    "The earlier constant DSM cloud and intermediates were discarded; this run cannot establish its cause."
+  ],
+  "opensfm_candidate_sha256": "d4c2ff4de258abdb3a83f0abdf24385d0f32f72c6858de801dcedaa5b4d2c142",
+  "recovered_trace_records": [
+    {
+      "case": "repeat_1",
+      "trace": {
+        "stage": "merged_vrt",
+        "summary": {
+          "constant": false,
+          "dimensions": [
+            67,
+            53
+          ],
+          "masked": 0,
+          "maximum": 3.3884027004241943,
+          "minimum": 0.9045608639717102,
+          "nonfinite": 0,
+          "scan_skipped": false,
+          "valid": 3551
+        }
+      }
+    },
+    {
+      "case": "repeat_1",
+      "trace": {
+        "stage": "small_before_fill",
+        "summary": {
+          "constant": false,
+          "dimensions": [
+            6,
+            5
+          ],
+          "masked": 22,
+          "maximum": 3.303699254989624,
+          "minimum": 0.9058077335357666,
+          "nonfinite": 0,
+          "scan_skipped": false,
+          "valid": 8
+        }
+      }
+    },
+    {
+      "case": "repeat_1",
+      "trace": {
+        "stage": "tiles_vrt",
+        "summary": {
+          "constant": false,
+          "dimensions": [
+            67,
+            53
+          ],
+          "masked": 2737,
+          "maximum": 3.3884027004241943,
+          "minimum": 0.9045608639717102,
+          "nonfinite": 0,
+          "scan_skipped": false,
+          "valid": 814
+        }
+      }
+    },
+    {
+      "case": "repeat_1",
+      "trace": {
+        "groups": [
+          {
+            "masked": 3296,
+            "maximum": 3.3884027004241943,
+            "minimum": 0.9045608639717102,
+            "nonfinite": 0,
+            "radius": 0.0471239,
+            "skipped_tiles": 0,
+            "tiles": 1,
+            "valid": 255
+          },
+          {
+            "masked": 3088,
+            "maximum": 3.3884027004241943,
+            "minimum": 0.9045608639717102,
+            "nonfinite": 0,
+            "radius": 0.0666432,
+            "skipped_tiles": 0,
+            "tiles": 1,
+            "valid": 463
+          },
+          {
+            "masked": 2737,
+            "maximum": 3.3884027004241943,
+            "minimum": 0.9045608639717102,
+            "nonfinite": 0,
+            "radius": 0.0942478,
+            "skipped_tiles": 0,
+            "tiles": 1,
+            "valid": 814
+          }
+        ],
+        "stage": "renderdem_tiles"
+      }
+    }
+  ],
+  "run": "https://github.com/Archont561/ODM-conda/actions/runs/53185045429",
+  "source_instrumentation": "Private diagnostic overlay in relocated prefix; not a production package."
+}
