@@ -49,3 +49,11 @@ def test_validation_rejects_candidate_all_point_loss():
         'candidate': {'returncode': 0, 'output_points': 0}}, 'same_records': True}}}}
     with pytest.raises(RuntimeError, match='discarded all'):
         experiment.validate(report)
+
+
+def test_validation_rejects_matching_empty_ordinary_cloud():
+    report = {'seventeen_plain': {'cases': {'std5_threads2': {'runs': {
+        'original': {'returncode': 0, 'output_points': 0},
+        'candidate': {'returncode': 0, 'output_points': 0}}, 'same_records': True}}}}
+    with pytest.raises(RuntimeError, match='emptied'):
+        experiment.validate(report)

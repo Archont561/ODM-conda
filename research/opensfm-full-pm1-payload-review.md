@@ -1050,3 +1050,18 @@ Before considering a production patch, review intended statistical and spacing
 semantics upstream, add broader real-cloud regression tests, and evaluate
 concurrency and downstream behavior. Keep fusion/ROI investigations separate.
 [Aggregate experiment results](fpcfilter-small-cloud-experiment.json).
+
+### Review of the experimental candidate
+
+Do not promote the prototype yet. At std 5, sample-standard-deviation
+thresholding cannot reject any finite distance in a nondegenerate cloud of
+26 or fewer points in exact arithmetic; preserving a cloud is not an outlier
+quality guarantee. A one-point output would pass ODM's current nonempty check.
+For the proposed zero-spacing sentinel, source inspection shows DEM radius
+fallback and georeferenced LAS scale fallback, not proof of useful downstream
+outputs. The two-point fixture reports spacing 0.5 for points one unit apart
+because the existing sum is divided by the adjusted neighbor count. Returned
+neighbor counts, nonfinite inputs and the pre-existing OpenMP RNG race remain
+unresolved. Synthetic checks now reject matching empty ordinary outputs and
+verify output-record multiplicities.
+[Detailed findings and next tests](fpcfilter-small-cloud-review.md).

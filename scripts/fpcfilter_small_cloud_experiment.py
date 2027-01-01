@@ -5,6 +5,7 @@ Only synthetic PLYs and aggregate results are created. A C++17 compiler and
 OpenMP are required. This does not alter installed packages or upstream files.
 """
 import argparse
+from collections import Counter
 import hashlib
 import json
 import shutil
@@ -122,8 +123,9 @@ def experiment(source, scratch):
                             outputs[label] = rows
                             entry['output_points'] = len(rows)
                             if name in ('outlier', 'small_outlier'): entry['retains_far_outlier'] = any(row[0] > 50 for row in rows)
-                            expected = {struct.unpack('<3f', struct.pack('<3f', *c)) for c in coords}
-                            if any(tuple(row[:3]) not in expected or tuple(row[3:6]) != (255, 128, 32) or row[-1] != 3 or (normals and tuple(row[6:9]) != (0., 0., 1.)) for row in rows):
+                            expected = Counter(struct.unpack('<3f', struct.pack('<3f', *c)) for c in coords)
+                            actual = Counter(tuple(row[:3]) for row in rows)
+                            if (actual - expected or any(tuple(row[3:6]) != (255, 128, 32) or row[-1] != 3 or (normals and tuple(row[6:9]) != (0., 0., 1.)) for row in rows)):
                                 raise RuntimeError('Output record does not match fixture attributes')
                         runs[label] = entry
                     report[key]['cases'][setting] = {'runs': runs, 'same_records': outputs.get('original') is not None and outputs.get('original') == outputs.get('candidate')}
@@ -148,8 +150,10 @@ def validate(report):
                 raise RuntimeError('Candidate discarded all small-cloud points')
             if name in ('outlier', 'small_outlier') and setting.startswith('std1_') and patched['retains_far_outlier'] is not False:
                 raise RuntimeError('Candidate retained fixture outlier')
-            if name in ('seventeen', 'outlier') and not case['same_records']:
-                raise RuntimeError('Candidate changed ordinary nondegenerate fixture')
+            if name in ('seventeen', 'outlier') and (not case['same_records'] or not patched['output_points']):
+                raise RuntimeError('Candidate changed or emptied ordinary nondegenerate fixture')
+            if name == 'outlier' and patched['output_points'] != 30:
+                raise RuntimeError('Ordinary outlier fixture retained an unexpected number of points')
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
