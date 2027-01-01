@@ -878,3 +878,35 @@ the true per-image distributions for this run. Other reported counts do not
 use that mapping. Input controls remain unchanged, including the height
 inconsistency. No imagery, clouds, rasters, packages, source data or raw logs
 were uploaded. [Aggregate evidence](odm-boruszyn-mvs-evidence.json).
+
+### Instrumented OpenMVS dense-fusion trace
+
+[Run 53130765711](https://github.com/Archont561/ODM-conda/actions/runs/53130765711)
+used a disposable, privately instrumented OpenMVS build with counter-only
+changes to the SHA256-verified pinned source. Full existing source, link-map,
+package audit, recipe and retest checks remained in place. The instrumented
+OpenMVS package SHA256 was
+`334a7c7401415814d6cca7d707482b932672e8e18ef06417602f6c27cec877ea`;
+the fresh OpenSfM SHA256 was
+`00c9c4febd0a48a6949de0e0d7c9522985a743c0694f58de7e9cd0dcdbf4d3d9`.
+This is not a release build, and instrumentation can affect timing.
+
+The first reconstruction made 311,527 nonempty fusion candidates; 310,845
+failed the configured minimum pixel support and 141,871 failed minimum view
+support. Those categories overlap. Of the 682 meeting both gates, 336 failed
+the conditional prior guard and 346 were kept at dense-fusion return. The
+recursive probe counters included 865,810 depth mismatches, 3,943,563
+nonpositive-depth probes, and other categories: these count *calls*, include
+repeat visits and are not disjoint candidate fractions. The trace does not
+show why the pixel or view support was low.
+
+The later `scene_dense.ply` contained 15 points. No intermediate counter was
+placed between fusion return and that file; source inspection identifies a
+possible ROI crop, but whether it ran or caused the reduction was not observed.
+ODM then failed at `odm_filterpoints` with a stage-local empty-cloud signature;
+the filtered file existed and PDAL opened it but its summary was invalid, so
+its exact count is not established. The pipeline stopped and repeat 2 was not
+attempted. Neither the earlier failures nor the inconsistent GCP height are
+resolved. This is not independent surveyed accuracy, reliability or release
+validation. No source data, images, clouds, rasters, packages or raw logs were
+uploaded. [Aggregate evidence](odm-boruszyn-fusion-evidence.json).
