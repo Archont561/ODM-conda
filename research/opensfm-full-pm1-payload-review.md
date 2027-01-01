@@ -1109,3 +1109,21 @@ No production gate or binary was changed; the
 [interim research policy](fpcfilter-tiny-cloud-policy.md) retains the existing
 empty-cloud failure and treats tiny-cloud outcomes as inconclusive.
 [Aggregate evidence](odm-fpc-real-counterfactual-evidence.json).
+
+### Spacing sampling and parallel investigation
+
+Synthetic-only diagnostic runs separate three possible mechanisms. Random
+sampling alone varied estimated spacing on the same 16-point mixed-density
+fixture even at one thread (0.04 in 13/30, 1.34 in 17/30). With a fixed seed,
+unsynchronized parallel RNG accesses yielded multiple sample-multiset
+fingerprints in a 64-point test; source inspection identifies the shared mutable
+engine, and a limited GCC ThreadSanitizer run reported RNG-stack races. The
+sanitizer also emitted other warnings in OpenMP regions, so it is not an
+exhaustive or clean concurrency assessment. Finally, with samples held fixed,
+a two-mode fixture produced 0.0 in 26/30 and 1.34 in 4/30 four-thread runs
+because the existing map has no specified tie-break; a diagnostic lowest-bin
+rule was stable on that fixture only. Fixed seed and tie-break are experiments,
+not approved production behavior. These observations do not prove the cause
+of the earlier real-cloud variation or validate a DSM. No package was changed.
+[Investigation](fpcfilter-spacing-rng-review.md) and
+[aggregate evidence](fpcfilter-spacing-rng-evidence.json).

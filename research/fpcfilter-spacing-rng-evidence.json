@@ -1,0 +1,632 @@
+{
+  "compiler": "g++ (Debian 12.2.0-14+deb12u1) 12.2.0",
+  "experiment": "Synthetic-only local instrumented builds; no production patch.",
+  "header_sha256": "e5e1156438d3af7ce6edffc358d5ccd22a934651b9fb39660c8034f070fb12d8",
+  "limitations": [
+    "Synthetic fixtures only; diagnostic instrumentation and compiler influence timing.",
+    "Sample sequence and multiset counts use 64-bit fingerprints; collisions can hide differences.",
+    "The existing short-neighbor issue makes mixed16 and tie16 filtered outputs empty in original-based builds; the experiment measures spacing, not candidate small-cloud filtering.",
+    "Sampling, parallel generator access and tie order may all affect spacing; the observations do not identify the cause of spacing variation in the discarded original cloud.",
+    "The deterministic seed and lower-bin tiebreak are research controls, not proposed production policy."
+  ],
+  "meanK": 16,
+  "repeats_per_configuration": 30,
+  "results": {
+    "mixed16": {
+      "points": 16,
+      "variants": {
+        "fixed_presampled": {
+          "1": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.04": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          },
+          "2": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.04": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          },
+          "4": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.04": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          }
+        },
+        "fixed_presampled_tiebreak": {
+          "1": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.04": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          },
+          "2": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.04": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          },
+          "4": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.04": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          }
+        },
+        "fixed_shared": {
+          "1": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.04": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          },
+          "2": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.04": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          },
+          "4": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.04": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 5
+          }
+        },
+        "unseeded_shared": {
+          "1": {
+            "modal_bin_counts": {
+              "1": 26,
+              "2": 4
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.04": 13,
+              "1.34": 17
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 30,
+            "unique_sample_sequences": 30
+          },
+          "2": {
+            "modal_bin_counts": {
+              "1": 28,
+              "2": 2
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.04": 13,
+              "1.34": 15,
+              "2.0": 2
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 30,
+            "unique_sample_sequences": 30
+          },
+          "4": {
+            "modal_bin_counts": {
+              "1": 25,
+              "2": 5
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.04": 15,
+              "1.34": 15
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 30,
+            "unique_sample_sequences": 30
+          }
+        }
+      }
+    },
+    "mixed64": {
+      "points": 64,
+      "variants": {
+        "fixed_presampled": {
+          "1": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              64
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.03": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          },
+          "2": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              64
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.03": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          },
+          "4": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              64
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.03": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          }
+        },
+        "fixed_presampled_tiebreak": {
+          "1": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              64
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.03": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          },
+          "2": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              64
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.03": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          },
+          "4": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              64
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.03": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          }
+        },
+        "fixed_shared": {
+          "1": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              64
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.03": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          },
+          "2": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              64
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.03": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 2,
+            "unique_sample_sequences": 11
+          },
+          "4": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              64
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.03": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 2,
+            "unique_sample_sequences": 25
+          }
+        },
+        "unseeded_shared": {
+          "1": {
+            "modal_bin_counts": {
+              "1": 29,
+              "2": 1
+            },
+            "output_point_counts": [
+              64
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.03": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 30,
+            "unique_sample_sequences": 30
+          },
+          "2": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              64
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.03": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 30,
+            "unique_sample_sequences": 30
+          },
+          "4": {
+            "modal_bin_counts": {
+              "1": 30
+            },
+            "output_point_counts": [
+              64
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.03": 28,
+              "0.51": 2
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 30,
+            "unique_sample_sequences": 30
+          }
+        }
+      }
+    },
+    "tie16": {
+      "points": 16,
+      "variants": {
+        "fixed_presampled": {
+          "1": {
+            "modal_bin_counts": {
+              "2": 30
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.0": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          },
+          "2": {
+            "modal_bin_counts": {
+              "2": 30
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.0": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          },
+          "4": {
+            "modal_bin_counts": {
+              "2": 30
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.0": 26,
+              "1.34": 4
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          }
+        },
+        "fixed_presampled_tiebreak": {
+          "1": {
+            "modal_bin_counts": {
+              "2": 30
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.0": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          },
+          "2": {
+            "modal_bin_counts": {
+              "2": 30
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.0": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          },
+          "4": {
+            "modal_bin_counts": {
+              "2": 30
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.0": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          }
+        },
+        "fixed_shared": {
+          "1": {
+            "modal_bin_counts": {
+              "2": 30
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.0": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 1,
+            "unique_sample_sequences": 1
+          },
+          "2": {
+            "modal_bin_counts": {
+              "1": 1,
+              "2": 29
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.0": 30
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 2,
+            "unique_sample_sequences": 2
+          },
+          "4": {
+            "modal_bin_counts": {
+              "1": 1,
+              "2": 29
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.0": 29,
+              "1.34": 1
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 3,
+            "unique_sample_sequences": 14
+          }
+        },
+        "unseeded_shared": {
+          "1": {
+            "modal_bin_counts": {
+              "1": 25,
+              "2": 5
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.0": 17,
+              "1.34": 13
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 30,
+            "unique_sample_sequences": 30
+          },
+          "2": {
+            "modal_bin_counts": {
+              "1": 24,
+              "2": 6
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.0": 19,
+              "1.34": 11
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 30,
+            "unique_sample_sequences": 30
+          },
+          "4": {
+            "modal_bin_counts": {
+              "1": 29,
+              "2": 1
+            },
+            "output_point_counts": [
+              0
+            ],
+            "runs": 30,
+            "spacing_frequencies": {
+              "0.0": 20,
+              "1.34": 9,
+              "2.0": 1
+            },
+            "unique_output_bytes": 1,
+            "unique_sample_multisets": 30,
+            "unique_sample_sequences": 30
+          }
+        }
+      }
+    }
+  },
+  "sanitizer": {
+    "fixture": "mixed64",
+    "limitations": "libgomp synchronization is not fully modeled by this ThreadSanitizer setup; other warnings include synchronized regions. These are diagnostics, not a clean bill of health or proof of the prior real-cloud cause.",
+    "presampled_control": "No RNG-stack race reported in one run; other race warnings remained.",
+    "shared_variant": "Reported races with stacks in mt19937_64 generator called from the OpenMP loop.",
+    "threads": 4,
+    "tool": "GCC 12.2 ThreadSanitizer with libgomp"
+  },
+  "source_archive_sha256": "fb303e298ad5e5f246a20095ce0992b97e0cf6605387df5fd3e2d930516025a8",
+  "source_commit": "6e0c1c0113939823b2ff3c2eef4d5907e7f5db6b",
+  "std_multiplier": 5,
+  "variants": {
+    "fixed_presampled": "Fixed seed, draws generated sequentially before parallel loop; upstream mode tie handling unchanged.",
+    "fixed_presampled_tiebreak": "Same fixed serial sample, experimental lowest-bin tie break.",
+    "fixed_shared": "Fixed seed, shared generator still called by OpenMP threads.",
+    "unseeded_shared": "Original random_device seeding and shared generator, plus instrumentation."
+  }
+}
