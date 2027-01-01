@@ -1127,3 +1127,28 @@ not approved production behavior. These observations do not prove the cause
 of the earlier real-cloud variation or validate a DSM. No package was changed.
 [Investigation](fpcfilter-spacing-rng-review.md) and
 [aggregate evidence](fpcfilter-spacing-rng-evidence.json).
+
+### Private real-cloud spacing evaluation: stopped on DSM failure
+
+[Run 53179670446](https://github.com/Archont561/ODM-conda/actions/runs/53179670446)
+failed at the **second** reconstruction's constant DSM (-0.051 throughout),
+correctly rejected by the existing validator; no second-cloud spacing study
+ran. Its generic phase label was stale from the first replay. The first cloud
+had 347 input and 346 filtered points; its DSM had 26/2,809 valid pixels.
+On one deterministic 64-point subset, 12 fixed-seed, serial-pre-sampled,
+tie-break trials per thread count produced identical sample-sequence
+fingerprints and spacing 0.04 for one, two and four threads. No modal ties
+occurred in those fixed controls. Randomly seeded candidate and original
+replays still varied; different draws prevent an accuracy or stability
+comparison. Diagnostic PLYs matched for that subset.
+
+GitHub truncated the aggregate annotation at 4,096 characters. Only the
+complete 64-point results and full 347-point prefix summary are recovered;
+remaining distributions and filter settings are unavailable. The full prefix
+states all diagnostic PLYs matched, original-replay PLYs matched ODM, and
+fixed-control fingerprints/spacing matched across threads. This is a single
+reconstruction, not evidence of surveyed accuracy or approval of a particular
+tie rule. Future aggregate notices are now split into bounded records. No
+production binary or release gate changed.
+[Details](fpcfilter-spacing-rng-review.md) and
+[recovered evidence](odm-fpc-spacing-real-evidence.json).

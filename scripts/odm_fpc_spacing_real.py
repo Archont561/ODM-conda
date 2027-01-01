@@ -88,3 +88,27 @@ def compare(source, binaries, work, env, settings, odm_output=None):
     report['scope'] = ('Separate instrumented filter replays; subsets are deterministic record-index selections from one cloud, '
                        'not independent datasets. Random seed remains random in the proposed sampler; fixed seed and tie rule are diagnostic controls.')
     return report
+
+
+def annotation_records(case, report):
+    """Split aggregate-only reports below GitHub's annotation message limit."""
+    if case not in ('repeat_1', 'repeat_2'):
+        raise ValueError('Invalid case')
+    records = [{'case': case, 'kind': 'metadata', 'original_input_points': report['original_input_points'],
+                'settings': report['settings'], 'odm_spacing': report.get('odm_spacing')}]
+    for label, data in report['cases'].items():
+        if label not in ('64', '1024', 'full'):
+            raise ValueError('Invalid subset label')
+        summary = {k: v for k, v in data.items() if k != 'variants'}
+        records.append({'case': case, 'kind': 'summary', 'subset': label, **summary})
+        for variant, threads in data['variants'].items():
+            if variant not in VARIANTS:
+                raise ValueError('Invalid filter variant')
+            for thread, metrics in threads.items():
+                if thread not in ('1', '2', '4'):
+                    raise ValueError('Invalid thread count')
+                records.append({'case': case, 'kind': 'variant', 'subset': label, 'variant': variant,
+                                'threads': int(thread), 'metrics': metrics})
+    if any(len(json.dumps(record, sort_keys=True).encode()) > 3000 for record in records):
+        raise ValueError('Aggregate annotation exceeds safe size')
+    return records

@@ -70,3 +70,45 @@ estimator would improve DSM accuracy. Full results and controls are in
 - Review small-cloud failure/spacing semantics separately. Do not weaken
   existing checks, change production packages, or infer release readiness from
   these diagnostic builds.
+
+## Private real-cloud trial: partial result, stopped on failure
+
+[Run 53179670446](https://github.com/Archont561/ODM-conda/actions/runs/53179670446)
+was **not successful**. A first fresh Boruszyn reconstruction produced a
+347-point filter input and 346 filtered/georeferenced points. Its 53×53 DSM
+passed the finite/nonconstant validator but had only 26 valid pixels (~0.93%
+of its rectangle). A deterministic 64-point record-index subset was replayed
+12 times per configuration with one, two and four threads, comparing the
+instrumented original with a randomly seeded, serial-pre-sampled variant
+using the experimental lowest-bin tie rule, plus fixed-seed controls.
+
+For that subset, all diagnostic PLY outputs were byte-identical and retained
+64 points. The fixed-seed/serial-pre-sampled/tie-break control reported the
+same sample-sequence **fingerprint** and spacing 0.04 across the tested thread
+counts and runs; each fixed control had one modal bin, so these real-data
+fixed controls did not exercise a tie. With random seeds, the pre-sampled
+candidate still varied: its 12 one-thread trials reported values from 0.02 to
+0.29. The original's 12 one-thread trials ranged from 0.02 to 0.34. These are
+small, unpaired samples using different random draws, not evidence that one
+variant is more accurate or statistically more stable; both can vary because
+the test variant intentionally retains random seeding.
+
+The complete 64-point object was recovered, as were the full 347-point case's
+prefix fields: all diagnostic PLY outputs matched, the original-replay PLYs
+matched ODM's PLY, and fixed-control sample-sequence fingerprints and spacing
+matched across tested threads. GitHub truncated the aggregate annotation at
+4,096 characters; remaining full-cloud variant distributions and recorded
+settings are **unavailable**, not silently reconstructed. A 64-bit fingerprint
+is not collision-proof. A helper now splits future aggregate annotations into
+bounded records, but this trial was not rerun.
+
+The second fresh reconstruction yielded 161 dense/filtered points and a
+62×58 DSM with min=max -0.051. The existing constant-raster check failed;
+the workflow stopped, and no second-cloud spacing comparison ran. Its generic
+failure phase still named the prior first-case replay because the temporary
+runner did not reset its phase before the second baseline; the explicit
+second-case diagnostic identifies the DSM failure. This also means the study
+does not establish the cause of that DSM failure. No images, source datasets,
+clouds, rasters, packages, or raw logs were uploaded, and no production binary
+or release gate changed. No surveyed accuracy or release claim is made.
+[Recovered aggregate evidence](odm-fpc-spacing-real-evidence.json).
