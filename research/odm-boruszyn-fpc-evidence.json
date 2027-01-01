@@ -1,0 +1,351 @@
+{
+  "candidate_opensfm_sha256": "8841047eddcf047fc5b973912e870a164b131c29ebb743c2f0c8f491b6633b90",
+  "conclusion": "success",
+  "dataset_commit": "f8e9eaba1a195ebcaab902f100df1edc8534b421",
+  "filter_cases": [
+    {
+      "case": "repeat_1",
+      "fpc": {
+        "input_points": 175,
+        "odm_count_matches_original_replay": true,
+        "odm_output_points": 174,
+        "replay": {
+          "instrumented_output_points": 174,
+          "instrumented_returncode": 0,
+          "instrumented_trace": {
+            "present": true,
+            "runs": [
+              {
+                "equal": 0,
+                "finite_distances": 175,
+                "greater": 1,
+                "less": 174,
+                "points": 175,
+                "requested": 17,
+                "returned_max": 17,
+                "returned_min": 17,
+                "short_queries": 0,
+                "stdev_zero": 0,
+                "threshold_finite": 1,
+                "unordered": 0
+              }
+            ],
+            "scope": "Separate instrumented replay; same reported options, not the original process. Does not expose coordinates."
+          },
+          "original_output_points": 174,
+          "original_returncode": 0,
+          "output_bytes_equal": true
+        },
+        "replayed": true,
+        "scope": "Separate replay of this run\u2019s retained filter input; package and diagnostic output may differ. Not a production change.",
+        "settings": {
+          "available": true,
+          "concurrency": 2,
+          "crop_skipped": true,
+          "meank": 16,
+          "sampling_skipped": true,
+          "statistical_filtering": true,
+          "std": 5.0
+        }
+      }
+    },
+    {
+      "case": "repeat_2",
+      "fpc": {
+        "input_points": 109,
+        "odm_count_matches_original_replay": true,
+        "odm_output_points": 109,
+        "replay": {
+          "instrumented_output_points": 109,
+          "instrumented_returncode": 0,
+          "instrumented_trace": {
+            "present": true,
+            "runs": [
+              {
+                "equal": 0,
+                "finite_distances": 109,
+                "greater": 0,
+                "less": 109,
+                "points": 109,
+                "requested": 17,
+                "returned_max": 17,
+                "returned_min": 17,
+                "short_queries": 0,
+                "stdev_zero": 0,
+                "threshold_finite": 1,
+                "unordered": 0
+              }
+            ],
+            "scope": "Separate instrumented replay; same reported options, not the original process. Does not expose coordinates."
+          },
+          "original_output_points": 109,
+          "original_returncode": 0,
+          "output_bytes_equal": true
+        },
+        "replayed": true,
+        "scope": "Separate replay of this run\u2019s retained filter input; package and diagnostic output may differ. Not a production change.",
+        "settings": {
+          "available": true,
+          "concurrency": 2,
+          "crop_skipped": true,
+          "meank": 16,
+          "sampling_skipped": true,
+          "statistical_filtering": true,
+          "std": 5.0
+        }
+      }
+    }
+  ],
+  "fpcfilter_package_sha256": "8e354946a96ab296e3c5913da8fc07b35937beb810975a51cd35276f28816cd2",
+  "limitations": [
+    "Filter counters are from separately instrumented replays, not the original ODM processes.",
+    "The previous 16-point cloud was discarded; its exact settings and reason for rejection cannot be recovered.",
+    "A matching output in these tests does not establish deterministic replay or production equivalence.",
+    "Raster valid fraction is of its rectangle, not surveyed footprint coverage; no independent accuracy or release readiness is established."
+  ],
+  "reconstruction_cases": [
+    {
+      "case": "repeat_1",
+      "clouds": {
+        "filtered_ply": {
+          "axis_spans": {
+            "x": 3.495603323,
+            "y": 2.9538655279999997,
+            "z": 3.3496890070000003
+          },
+          "point_count": 174,
+          "present": true
+        },
+        "georeferenced": {
+          "axis_spans": {
+            "x": 3.4949999999953434,
+            "y": 2.953999999910593,
+            "z": 3.3499999999999996
+          },
+          "point_count": 174,
+          "present": true
+        },
+        "openmvs_ply": {
+          "axis_spans": {
+            "x": 3.495603323,
+            "y": 2.9538655279999997,
+            "z": 6.506235957
+          },
+          "point_count": 175,
+          "present": true
+        },
+        "openmvs_visibility_filtered_ply": {
+          "axis_spans": {
+            "x": 3.495603323,
+            "y": 2.9538655279999997,
+            "z": 6.506235957
+          },
+          "point_count": 175,
+          "present": true
+        },
+        "unfiltered_ply": {
+          "present": false
+        }
+      },
+      "dsm": {
+        "dimensions": [
+          63,
+          53
+        ],
+        "maximum": 0.671,
+        "maximum_equals_nodata": false,
+        "minimum": -1.167,
+        "minimum_equals_nodata": false,
+        "nodata": -9999.0,
+        "type": "Float32"
+      },
+      "dsm_validation": {
+        "bands": 1,
+        "coverage_scope": "Fraction of raster rectangle; not surveyed footprint coverage or a quality threshold",
+        "dimensions": [
+          63,
+          53
+        ],
+        "elevation_range": 1.8380000591278076,
+        "masked_pixels": 3324,
+        "projected_crs": true,
+        "scope": "All raster pixels checked for finite unmasked values; no independent accuracy validation",
+        "unmasked_nonfinite": 0,
+        "valid_fraction_of_raster": 0.004492362982929021,
+        "valid_pixels": 15
+      },
+      "dsm_validation_passed": true,
+      "sparse": {
+        "components": 1,
+        "points": 20047,
+        "shots": 46
+      },
+      "stage_log": {
+        "depthmap_resolution_px": 320,
+        "openmvs_oom_fallback": false,
+        "openmvs_visibility_fallback": false,
+        "renderdem": {
+          "classification": -1.0,
+          "decimation": 1.0,
+          "max_tiles": 23.0,
+          "radii": [
+            0.02,
+            0.028284271247461905,
+            0.04000000000000001
+          ],
+          "resolution": 0.2
+        }
+      }
+    },
+    {
+      "case": "repeat_2",
+      "clouds": {
+        "filtered_ply": {
+          "axis_spans": {
+            "x": 2.8534020179999997,
+            "y": 3.4742995499999996,
+            "z": 3.4697734120000003
+          },
+          "point_count": 109,
+          "present": true
+        },
+        "georeferenced": {
+          "axis_spans": {
+            "x": 2.853000000002794,
+            "y": 3.473999999463558,
+            "z": 3.4699999999999998
+          },
+          "point_count": 109,
+          "present": true
+        },
+        "openmvs_ply": {
+          "axis_spans": {
+            "x": 2.8534020179999997,
+            "y": 3.4742995499999996,
+            "z": 3.4697734120000003
+          },
+          "point_count": 109,
+          "present": true
+        },
+        "openmvs_visibility_filtered_ply": {
+          "axis_spans": {
+            "x": 2.8534020179999997,
+            "y": 3.4742995499999996,
+            "z": 3.4697734120000003
+          },
+          "point_count": 109,
+          "present": true
+        },
+        "unfiltered_ply": {
+          "present": false
+        }
+      },
+      "dsm": {
+        "dimensions": [
+          51,
+          62
+        ],
+        "maximum": 1.66,
+        "maximum_equals_nodata": false,
+        "minimum": -1.214,
+        "minimum_equals_nodata": false,
+        "nodata": -9999.0,
+        "type": "Float32"
+      },
+      "dsm_validation": {
+        "bands": 1,
+        "coverage_scope": "Fraction of raster rectangle; not surveyed footprint coverage or a quality threshold",
+        "dimensions": [
+          51,
+          62
+        ],
+        "elevation_range": 2.8739999532699585,
+        "masked_pixels": 3133,
+        "projected_crs": true,
+        "scope": "All raster pixels checked for finite unmasked values; no independent accuracy validation",
+        "unmasked_nonfinite": 0,
+        "valid_fraction_of_raster": 0.009171410499683744,
+        "valid_pixels": 29
+      },
+      "dsm_validation_passed": true,
+      "sparse": {
+        "components": 1,
+        "points": 19998,
+        "shots": 46
+      },
+      "stage_log": {
+        "depthmap_resolution_px": 320,
+        "openmvs_oom_fallback": false,
+        "openmvs_visibility_fallback": false,
+        "renderdem": {
+          "classification": -1.0,
+          "decimation": 1.0,
+          "max_tiles": 23.0,
+          "radii": [
+            0.03,
+            0.042426406871192854,
+            0.060000000000000005
+          ],
+          "resolution": 0.2
+        }
+      }
+    }
+  ],
+  "run": "https://github.com/Archont561/ODM-conda/actions/runs/53165823685",
+  "synthetic_comparison": {
+    "16": {
+      "instrumented_output_points": 0,
+      "instrumented_returncode": 0,
+      "instrumented_trace": {
+        "present": true,
+        "runs": [
+          {
+            "equal": 16,
+            "finite_distances": 16,
+            "greater": 0,
+            "less": 0,
+            "points": 16,
+            "requested": 17,
+            "returned_max": 16,
+            "returned_min": 16,
+            "short_queries": 16,
+            "stdev_zero": 1,
+            "threshold_finite": 1,
+            "unordered": 0
+          }
+        ],
+        "scope": "Separate instrumented replay; same reported options, not the original process. Does not expose coordinates."
+      },
+      "original_output_points": 0,
+      "original_returncode": 0,
+      "output_bytes_equal": true
+    },
+    "17": {
+      "instrumented_output_points": 17,
+      "instrumented_returncode": 0,
+      "instrumented_trace": {
+        "present": true,
+        "runs": [
+          {
+            "equal": 0,
+            "finite_distances": 17,
+            "greater": 0,
+            "less": 17,
+            "points": 17,
+            "requested": 17,
+            "returned_max": 17,
+            "returned_min": 17,
+            "short_queries": 0,
+            "stdev_zero": 0,
+            "threshold_finite": 1,
+            "unordered": 0
+          }
+        ],
+        "scope": "Separate instrumented replay; same reported options, not the original process. Does not expose coordinates."
+      },
+      "original_output_points": 17,
+      "original_returncode": 0,
+      "output_bytes_equal": true
+    }
+  }
+}

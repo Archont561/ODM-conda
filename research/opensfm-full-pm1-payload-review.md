@@ -980,3 +980,36 @@ known inconsistent GCP height remains unchanged. No imagery, source data,
 clouds, rasters, packages or raw logs were uploaded. No independent accuracy,
 rights or release validation is claimed.
 [Sanitized metadata](odm-boruszyn-roi-input-evidence.json).
+
+### Statistical filter replay
+
+[Run 53165823685](https://github.com/Archont561/ODM-conda/actions/runs/53165823685)
+completed two fresh Boruszyn reconstructions using the installed FPCFilter;
+the counter instrument was a **separate replay**, not the filter invoked by
+ODM. Both logged meanK 16, standard-deviation multiplier 5, concurrency 2,
+and skipped FPCFilter crop and sampling. The 175-point input produced 174
+points in ODM; replay counted 174 distances below threshold and one above.
+The 109-point input produced 109 in ODM; replay counted all 109 below the
+threshold. All neighbor searches returned the requested 17 points in both
+replays. The installed and instrumented replay outputs were byte-identical in
+these particular tests, and both installed-replay output counts matched ODM.
+Instrumentation can alter timing and the upstream spacing estimate is
+randomized; this does not prove deterministic or general equivalence.
+
+As a separate controlled synthetic test with those settings, 16 input points
+produced zero output in both installed and instrumented filters: all 16 queries
+returned only 16 of 17 requested neighbors, all distances equaled the finite
+threshold, and the strict less-than test retained none. A 17-point synthetic
+fixture returned all 17 requested neighbors and retained all 17 points. These
+fixtures demonstrate a concrete failure mode, not the cause of the earlier
+16-point ODM failure: its original cloud and raw log were discarded and its
+actual filter settings cannot be recovered. Upstream's handling of short
+neighbor results warrants investigation before proposing a production fix.
+
+Both new DSMs passed structural checks but had only 15/3,339 (~0.45%) and
+29/3,162 (~0.92%) valid pixels in their raster rectangles; this is not
+surveyed footprint coverage or independent accuracy. Known inconsistent GCP
+heights remain unchanged. No imagery, cloud, raster, package, source data or
+raw log was uploaded. These results do not establish repeatability, usability,
+legal clearance or release readiness.
+[Aggregate evidence](odm-boruszyn-fpc-evidence.json).
