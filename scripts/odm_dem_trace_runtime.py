@@ -54,7 +54,8 @@ def trace_raster(stage, path, scope='unknown'):
         record = {'stage': stage, 'scope': safe_scope(scope), 'summary': raster_summary(path)}
     except Exception:
         record = {'stage': stage, 'scope': safe_scope(scope), 'error': True}
-    print(PREFIX + json.dumps(record, sort_keys=True, allow_nan=False), flush=True)
+    # Native GDAL progress can leave stdout mid-line; start a fresh record.
+    print('\n' + PREFIX + json.dumps(record, sort_keys=True, allow_nan=False), flush=True)
 
 
 def safe_scope(scope):
@@ -84,4 +85,5 @@ def trace_tiles(tiles, scope='unknown'):
         record = {'stage': 'renderdem_tiles', 'scope': safe_scope(scope), 'groups': [groups[k] for k in sorted(groups)]}
     except Exception:
         record = {'stage': 'renderdem_tiles', 'scope': safe_scope(scope), 'error': True}
-    print(PREFIX + json.dumps(record, sort_keys=True, allow_nan=False), flush=True)
+    # Native GDAL progress can leave stdout mid-line; start a fresh record.
+    print('\n' + PREFIX + json.dumps(record, sort_keys=True, allow_nan=False), flush=True)

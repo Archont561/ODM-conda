@@ -130,3 +130,9 @@ only allowlisted failure reasons. The failed workflow was not retried.
 ### Isolated reporting trace (run 53189077433)
 
 The redesigned reporting returned separately scoped DSM aggregates after a failure. The first ODM baseline exited successfully and passed structural DSM validation, but the study stopped with `trace_incomplete`: the final DSM `small_after_fill` record was not recovered. Its cause is unknown; the private log was discarded. The second baseline and spacing comparisons did not run. See `research/odm-dem-trace-v2-evidence.json`. The nonconstant DSM and rectangle pixel counts do not establish footprint coverage, accuracy, or repeatability.
+
+### Trace framing investigation
+
+A local reproduction using `GDALTermProgress` from the installed development GDAL library followed immediately by a Python trace print showed native progress output ending mid-line: the trace prefix followed `0...10...…90...` rather than starting a new line. The existing parser accepts records only at the beginning of a line, so it would drop such a record. The GDAL progress callback is used by the pinned ODM `gdal_fillnodata` code unless quiet mode is selected, and the missing record in run 53189077433 was emitted immediately after that call. The discarded private log prevents confirmation that this was the actual cause in that run.
+
+The private trace runtime now inserts a newline before each aggregate record. A local reproduction using the same GDAL progress callback returned one correctly parsed trace, and a regression test exercises unterminated native output for both raster and tile traces. This change modifies diagnostic output framing only; it does not change ODM algorithms or suppress trace completeness checks. No hosted rerun was performed after the failed study.

@@ -79,3 +79,24 @@ def test_trace_scope_and_pack_notice_budget(monkeypatch, capsys):
         instrument.pack_traces('repeat_1', records, limit=350, max_parts=1)
     runtime.trace_raster('tiles_vrt', '/private', '/path-not-allowed')
     assert instrument.parse_trace(capsys.readouterr().out)[0]['scope'] == 'unknown'
+
+
+def test_trace_framing_survives_unterminated_native_output(tmp_path):
+    import os
+    import subprocess
+    import sys
+    from pathlib import Path
+    scripts = Path(__file__).resolve().parents[1] / 'scripts'
+    program = """import os
+import odm_dem_trace_runtime as r
+os.write(1, b'0...10...90...')
+r.raster_summary = lambda _: {'dimensions':[1,1], 'valid':1, 'masked':0, 'nonfinite':0, 'minimum':2., 'maximum':2., 'constant':True, 'scan_skipped':False}
+r.trace_raster('small_after_fill', '/private', 'dsm')
+os.write(1, b'0...10...')
+r.trace_tiles([], 'mesh_dsm')
+"""
+    env = os.environ.copy(); env['PYTHONPATH'] = str(scripts)
+    result = subprocess.run([sys.executable, '-c', program], text=True, capture_output=True, env=env, check=True)
+    records = instrument.parse_trace(result.stdout)
+    assert [(r['stage'], r['scope']) for r in records] == [('small_after_fill', 'dsm'), ('renderdem_tiles', 'mesh_dsm')]
+    assert '/private' not in result.stdout
