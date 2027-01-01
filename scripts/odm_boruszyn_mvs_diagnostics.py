@@ -22,7 +22,8 @@ def summarize_scene(scene):
         for view in vertex['views']:
             ident = view['image_id']
             counts[ident] = counts.get(ident, 0) + 1
-    observed_ids = {i.get('id', index) for index, i in enumerate(images)}
+    # Vertex view imageID indexes the scene images array; Image.id is an external ID.
+    observed_ids = set(range(len(images)))
     per_view = [counts.get(i, 0) for i in observed_ids]
     return {'image_count': len(images), 'vertex_count': len(vertices),
             'vertex_view_count': distribution(lengths), 'vertices_with_two_or_more_views': sum(n >= 2 for n in lengths),

@@ -845,3 +845,36 @@ particularly with only 27 source cloud points; nor does a small fraction
 measure a surveyed footprint. Neither acceptance threshold nor surveyed
 accuracy is established. The original controls retain the inconsistent
 height; no data, images, cloud, raster, package or raw logs were uploaded.
+
+### OpenMVS input and depth-map inspection
+
+[Run 53057037358](https://github.com/Archont561/ODM-conda/actions/runs/53057037358)
+failed on the second case at the DSM validator: it classified the surface as
+constant, with min=max 1.612. Fresh full OpenSfM candidate SHA256
+`5d6d3dc4d503239ca6b903364c6040d3cc6db72869cd1c6ce77c9e0f252da559`.
+Both cases used independent project directories with the same installed prefix
+and settings. Their OpenMVS input scenes were parsed privately using the
+verified upstream parser from openMVS commit
+`0aebb63a7dc72f2831615b441fdf2f474d7a0ea0` (archive SHA256
+`4701b4490c8036bc548f23b949d871bd2c133386051aad051d1f3de912b26014`).
+Both had 46 scene images and respectively 20,070 and 20,079 input vertices;
+20,059 and 20,066 had two or more view records, with a median of three views
+per vertex. These aggregate record counts do not establish geometric correctness.
+
+Depthmaps at 320×240 were readable for 44 and 46 files respectively; they
+contained 651,855/3,379,200 (19.29%) and 782,197/3,532,800 (22.14%) finite
+positive depth pixels. Their OpenMVS PLY outputs had only 117 and 307 points.
+These results locate a difference between retained positive depth samples and
+final point count, but positive samples can be inconsistent, redundant,
+filtered or otherwise unsuitable for fusion; this is not a fusion yield or a
+confirmed root cause. The first DSM had 17 valid pixels out of 6,930; the
+second failed the nonconstant check. No accuracy or release claim follows.
+
+**Diagnostic correction:** the original workflow annotations for per-image
+observation counts incorrectly matched external `Image.id` to vertex view
+array indexes. Those fields are invalid and must be ignored. The reusable
+helper is corrected; the discarded intermediate scene prevents reconstructing
+the true per-image distributions for this run. Other reported counts do not
+use that mapping. Input controls remain unchanged, including the height
+inconsistency. No imagery, clouds, rasters, packages, source data or raw logs
+were uploaded. [Aggregate evidence](odm-boruszyn-mvs-evidence.json).
