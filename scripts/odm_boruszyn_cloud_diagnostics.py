@@ -10,6 +10,7 @@ CLOUDS = {
     'filtered_ply': 'odm_filterpoints/point_cloud.ply',
     'unfiltered_ply': 'odm_filterpoints/point_cloud_unfiltered.ply',
     'openmvs_ply': 'opensfm/undistorted/openmvs/scene_dense.ply',
+    'openmvs_visibility_filtered_ply': 'opensfm/undistorted/openmvs/scene_dense_dense_filtered.ply',
 }
 
 
@@ -27,6 +28,12 @@ def cloud_summary(summary):
     return {'point_count': count, 'axis_spans': spans}
 
 
+def pdal_summary(summary):
+    if type(summary.get('num_points')) is int and summary['num_points'] == 0:
+        return {'point_count': 0, 'empty': True}
+    return cloud_summary(summary)
+
+
 def inspect(project, prefix, env):
     report = {'clouds': {}}
     for label, relative in CLOUDS.items():
@@ -40,7 +47,7 @@ def inspect(project, prefix, env):
             report['clouds'][label] = {'present': True, 'pdal_read_failed': True}
             continue
         try:
-            summary = cloud_summary(json.loads(result.stdout)['summary'])
+            summary = pdal_summary(json.loads(result.stdout)['summary'])
         except (KeyError, TypeError, ValueError, json.JSONDecodeError):
             report['clouds'][label] = {'present': True, 'summary_invalid': True}
             continue

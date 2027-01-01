@@ -1,6 +1,6 @@
 """Aggregate-only cloud diagnostics reject unusable bounds."""
 import pytest
-from odm_boruszyn_cloud_diagnostics import cloud_summary
+from odm_boruszyn_cloud_diagnostics import cloud_summary, pdal_summary
 
 
 def test_cloud_summary_reports_only_spans():
@@ -14,3 +14,9 @@ def test_cloud_summary_rejects_invalid_bounds():
         cloud_summary({'num_points': 0})
     with pytest.raises(ValueError):
         cloud_summary({'num_points': 2, 'bounds': {'minx': 0, 'maxx': float('inf')}})
+
+
+def test_empty_cloud_is_observed_not_falsely_validated():
+    assert pdal_summary({'num_points': 0}) == {'point_count': 0, 'empty': True}
+    with pytest.raises(ValueError):
+        cloud_summary({'num_points': 0})

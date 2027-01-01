@@ -45,7 +45,22 @@ def instrument_text(text):
     if head.count('#include <atomic>') != 1:
         raise ScaffoldError('Unexpected fusion include')
     head = head.replace('#include <atomic>', '#include <atomic>\n#include <cstdio>', 1)
-    return head + block + tail
+    # Trace the actual Scene::DenseReconstruction crop without changing the branch.
+    scene_start = tail.index('bool Scene::DenseReconstruction(')
+    scene_end = tail.index('} // DenseReconstruction', scene_start)
+    before, scene, after = tail[:scene_start], tail[scene_start:scene_end], tail[scene_end:]
+    def scene_swap(old, replacement):
+        nonlocal scene
+        if scene.count(old) != 1:
+            raise ScaffoldError('Unexpected ROI instrumentation anchor')
+        scene = scene.replace(old, replacement, 1)
+    scene_swap('\tif (!pointcloud.IsEmpty()) {',
+               '\tconst size_t trace_roi_before = pointcloud.GetSize();\n\tbool trace_roi_applied = false;\n\tif (!pointcloud.IsEmpty()) {')
+    scene_swap('\t\tif (bCrop2ROI && IsBounded()) {',
+               '\t\tif (bCrop2ROI && IsBounded()) {\n\t\t\ttrace_roi_applied = true;')
+    scene_swap('\tif (OPTDENSE::bRemoveDmaps) {',
+               '\tstd::fprintf(stderr, "BORUSZYN_ROI_TRACE_V1 before=%llu requested=%u applied=%u after=%llu\\n", (unsigned long long)trace_roi_before, (unsigned)bCrop2ROI, (unsigned)trace_roi_applied, (unsigned long long)pointcloud.GetSize());\n\tstd::fflush(stderr);\n\tif (OPTDENSE::bRemoveDmaps) {')
+    return head + block + before + scene + after
 
 
 def instrument(source):
@@ -63,3 +78,13 @@ def parse_trace(text):
     rows = [{name: int(value) for name, value in zip(FIELDS, row)} for row in matches]
     return {'present': True, 'runs': rows,
             'scope': 'Probe counts include recursive calls and overlap; candidate rejection categories can overlap. Instrumented build, not release binary.'}
+
+
+def parse_roi_trace(text):
+    pattern = r'BORUSZYN_ROI_TRACE_V1 before=(\d+) requested=([01]) applied=([01]) after=(\d+)'
+    matches = re.findall(pattern, text)
+    if not matches:
+        return {'present': False}
+    return {'present': True, 'runs': [{'before': int(a), 'requested': bool(int(b)),
+                                      'applied': bool(int(c)), 'after': int(d)}
+                                     for a, b, c, d in matches]}
