@@ -1065,3 +1065,47 @@ neighbor counts, nonfinite inputs and the pre-existing OpenMP RNG race remain
 unresolved. Synthetic checks now reject matching empty ordinary outputs and
 verify output-record multiplicities.
 [Detailed findings and next tests](fpcfilter-small-cloud-review.md).
+
+### Private real-cloud filter and downstream counterfactual
+
+[Run 53173589301](https://github.com/Archont561/ODM-conda/actions/runs/53173589301)
+completed a fresh reconstruction with unchanged controls and an installed
+FPCFilter baseline. Its visibility-filtered cloud held 134,083 points and ODM
+filtering retained 133,687; its DSM had 3,606/6,208 valid pixels (~58.1% of
+its rectangle). Separate installed and candidate filter replays of the full
+cloud both retained 133,687 points and had byte-identical PLY outputs in that
+test. Their statistics were not covered by the PLY equality comparison.
+
+Deterministic, evenly record-index-spaced subsets were taken from that same
+cloud; they are not independent reconstructions or representative samples.
+With the logged meanK 16, std 5 and concurrency 2, installed versus candidate
+retention was 0 vs 1 for the one-point subset, 0 vs 2 for two points, and
+0 vs 16 for 16 points. For the 17-, 26- and 27-point subsets, both retained
+all points with byte-identical PLYs in each comparison. This real-derived
+16-point input is not the earlier discarded 16-point cloud and does not
+establish why that run failed.
+
+For a counterfactual only, the 16-point subset was placed in the private
+project and ODM was rerun from filterpoints through DEM with the experimental
+binary overlaid in a disposable prefix; prior downstream outputs were removed.
+It retained 16 points, georeferenced 16, and reported a finite, nonconstant
+64×42 DSM with **2,688/2,688 valid pixels**. That structural pass and 100%
+raster-rectangle fraction do not demonstrate surveyed footprint coverage,
+independent accuracy, or a usable DSM from 16 points. The one-point subset was
+only replayed through the filter, not downstream.
+
+Spacing varied markedly across separate executions: for the same 16-point
+subset the installed filter replay reported 0.83, the experimental replay
+5.94, and the subsequent experimental ODM rerun 0.83. These are distinct
+executions, not evidence identifying the cause: the spacing estimator samples
+randomly and shares its RNG in a parallel loop, and reproducibility and thread
+safety remain unresolved. Do not infer that candidate spacing is 5.94 or that
+the apparent full raster is accurate. The installed FPCFilter package SHA256
+was `ece134f7157877a1a720c3eb6e66ae0dde6e8b9f1b08e4f240d2506cda128c7c`;
+full OpenSfM candidate SHA256 was
+`7a94476c7341907faaa7eefc7ae2063b3eb069797a35154fbff176f6541bc479`.
+No imagery, clouds, rasters, packages, source data or raw logs were uploaded.
+No production gate or binary was changed; the
+[interim research policy](fpcfilter-tiny-cloud-policy.md) retains the existing
+empty-cloud failure and treats tiny-cloud outcomes as inconclusive.
+[Aggregate evidence](odm-fpc-real-counterfactual-evidence.json).
