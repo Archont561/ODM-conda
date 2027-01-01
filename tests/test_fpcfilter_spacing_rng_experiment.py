@@ -32,6 +32,10 @@ def test_transform_is_pinned_and_variants_are_separate(monkeypatch):
     tie = experiment.transform(TEXT, 'fixed_presampled_tiebreak')
     assert 'it.second == max_val && it.first < static_cast<uint64_t>(d)' in tie
     assert 'SPACING_RNG_TRACE' in tie
+    random_tie = experiment.transform(TEXT, 'unseeded_presampled_tiebreak')
+    assert 'gen(rd())' in random_tie
+    assert 'trace_samples[i] = randomDis(gen)' in random_tie
+    assert 'it.second == max_val' in random_tie
     with pytest.raises(ScaffoldError):
         experiment.transform(TEXT, 'unknown')
     missing = TEXT.replace('            double spacing = static_cast<double>(d) / 100.0;', '')

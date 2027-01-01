@@ -17,7 +17,8 @@ from common import ScaffoldError
 from fpcfilter_small_cloud_experiment import PINNED, write_ply
 from odm_boruszyn_fpc_replay import ply_count
 
-VARIANTS = ('unseeded_shared', 'fixed_shared', 'fixed_presampled', 'fixed_presampled_tiebreak')
+VARIANTS = ('unseeded_shared', 'fixed_shared', 'fixed_presampled', 'fixed_presampled_tiebreak',
+            'unseeded_presampled_tiebreak')
 
 
 def transform(text, variant):
@@ -29,7 +30,7 @@ def transform(text, variant):
             raise ScaffoldError('Unexpected FPCFilter spacing anchor')
         text = text.replace(old, new, 1)
     replace('#include <iostream>', '#include <iostream>\n#include <cstdio>\n#include <algorithm>')
-    if variant != 'unseeded_shared':
+    if variant.startswith('fixed_'):
         replace('            std::mt19937_64 gen(rd());', '            std::mt19937_64 gen(123456789ULL);')
     marker = '''            std::uniform_int_distribution<size_t> randomDis(
                 0, np - 1
@@ -37,15 +38,15 @@ def transform(text, variant):
     vectors = '''
             std::vector<size_t> trace_samples(SAMPLES, 0);
 '''
-    if variant.startswith('fixed_presampled'):
+    if 'presampled' in variant:
         vectors += '''            for (size_t i = 0; i < SAMPLES; ++i) trace_samples[i] = randomDis(gen);
 '''
     replace(marker, marker + vectors)
     original = '                    const size_t idx = randomDis(gen);'
-    replacement = ('                    const size_t idx = trace_samples[i];' if variant.startswith('fixed_presampled') else
+    replacement = ('                    const size_t idx = trace_samples[i];' if 'presampled' in variant else
                    '                    const size_t idx = randomDis(gen);\n                    trace_samples[i] = idx;')
     replace(original, replacement)
-    if variant == 'fixed_presampled_tiebreak':
+    if variant.endswith('_tiebreak'):
         replace('                if (it.second > max_val){',
                 '                if (it.second > max_val || (it.second == max_val && it.first < static_cast<uint64_t>(d))){')
     anchor = '            double spacing = static_cast<double>(d) / 100.0;'
